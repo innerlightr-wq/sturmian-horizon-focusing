@@ -188,6 +188,47 @@ word, counting its ones, or summing their positions.
 `figure.png` shows the `q = 65` and `q = 84` cases, forward and reversed, with the energy
 centroid marked against the window midpoint.
 
+## License and citation
+
+This notice covers only material owned by the author of this repository.
+
+| material | licence |
+|---|---|
+| source code and scripts — `predict.py`, `verify.py`, `figure.py`, `model.py`, `words.py`, `run_all.sh`, `.gitignore`, `CITATION.cff` | **MIT** (`LICENSE`) |
+| documentation, figures and tables — `README.md`, `figure.png`, `predictions.csv`, `comparison.csv`, `run.log` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
+
+Copyright © 2026 Elias De Jesús.
+
+**Third-party works retain their own terms.** Nothing here relicenses any cited paper,
+including Jacobson (1995), López–Stoll (2009), Lothaire (2002) and Morse–Hedlund (1940).
+The author's **separately deposited Zenodo papers keep the terms of their own deposits** and are
+not covered by this notice; this applies in particular to
+[doi:10.5281/zenodo.23108370](https://doi.org/10.5281/zenodo.23108370) and
+[doi:10.5281/zenodo.23167068](https://doi.org/10.5281/zenodo.23167068), which are cited here as
+sources, not redistributed.
+
+### Preferred citation
+
+> Elias De Jesús. *Sturmian convergent parity and the two first-order horizon weightings.*
+> Software and documentation, 2026. GitHub repository
+> `innerlightr-wq/sturmian-horizon-focusing`.
+> <https://github.com/innerlightr-wq/sturmian-horizon-focusing>
+
+```bibtex
+@software{DeJesus2026SturmianHorizon,
+  author  = {De Jes{\'u}s, Elias},
+  title   = {Sturmian convergent parity and the two first-order horizon weightings},
+  year    = {2026},
+  url     = {https://github.com/innerlightr-wq/sturmian-horizon-focusing},
+  note    = {Software and documentation. ORCID 0009-0007-0190-9143}
+}
+```
+
+If you cite the convergent-parity theorem specifically, please also cite the two sources it
+rests on: López–Stoll (2009) for the Christoffel form `1z0`, and De Jesús v3,
+[doi:10.5281/zenodo.23108370](https://doi.org/10.5281/zenodo.23108370), for the direct mismatch
+lemma.
+
 ## Sources
 
 - **T. Jacobson**, *Thermodynamics of Spacetime: The Einstein Equation of State*,
@@ -231,3 +272,4 @@ centroid marked against the window midpoint.
 | `predictions.csv` | the prediction table |
 | `comparison.csv` | the three-way verification |
 | `run.log` | the archived run |
+| `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `CITATION.cff` | licensing and citation metadata |

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: >-
+  Sturmian convergent parity and the two first-order horizon weightings
+message: "If you use this repository, please cite it as below."
+type: software
+authors:
+  - family-names: "De Jesús"
+    given-names: "Elias"
+    orcid: "https://orcid.org/0009-0007-0190-9143"
+    email: "dejesuselias10@gmail.com"
+year: 2026
+url: "https://github.com/innerlightr-wq/sturmian-horizon-focusing"
+repository-code: "https://github.com/innerlightr-wq/sturmian-horizon-focusing"
+abstract: >-
+  A finite-window Raychaudhuri calculation. For a pulse train crossing a local
+  Rindler horizon with the endpoint condition theta(0) = 0, the first-order area
+  response and the boost-heat flux weight the same stress profile with different
+  kernels. Their difference vanishes exactly when the energy centroid sits at the
+  window midpoint, time reversal exchanges them, and for mechanical words of slope
+  log_3 2 the difference is fixed by the parity of the convergent index.
+license: MIT
+license-url: "https://github.com/innerlightr-wq/sturmian-horizon-focusing/blob/main/LICENSE"
+keywords:
+  - Raychaudhuri equation
+  - horizon thermodynamics
+  - Sturmian words
+  - Christoffel words
+  - continued fractions
