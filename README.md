@@ -39,8 +39,9 @@ word.
 PY=/path/to/python ./run_all.sh
 ```
 
-About two minutes. Ends with `HORIZON CLOCK (release candidate): 65 / 65 checks passed` and
-writes `predictions.csv`, `comparison.csv` and `figure.png`.
+About three minutes. Ends with `HORIZON CLOCK (release candidate): 321 / 321 checks passed`
+(51 in `predict.py`, 14 in `verify.py`, 256 in `balance.py`) and writes `predictions.csv`,
+`comparison.csv`, `balance_table.csv`, `figure.png` and `balance-figure.png`.
 
 **Dependencies:** Python 3.10+, `numpy`, `scipy`, `matplotlib`. No network access, no external
 checkout, no data files.
@@ -188,14 +189,81 @@ word, counting its ones, or summing their positions.
 `figure.png` shows the `q = 65` and `q = 84` cases, forward and reversed, with the energy
 centroid marked against the window midpoint.
 
+## How much contrast does a delivery budget allow?
+
+A reader running this repository is likely to ask an operational question: *if my energy
+delivery must stay within `B` pulses of an even schedule at every step, how large a
+forward–reverse focusing signal can I produce, and which schedule achieves it?* The answer is
+exact, and it is a statement about binary schedules rather than about gravity.
+
+**Setup.** `k` high pulses in `N` slots, `gcd(k,N) = 1`, `ρ = k/N`; `C_n` is the number of high
+pulses among the first `n` slots, `C₀ = 0`, `C_N = k`. The two-sided **delivery budget** is
+`|C_n − nρ| ≤ B` at every prefix. Contrast is measured in units of `h·Δa` and, in those units,
+is an integer.
+
+**Theorem.** For coprime `0 < k < N` and every feasible `B < 1`:
+
+```
+B_min = ⌊N/2⌋ / N ,
+max |Δ| / (h Δa) = 2⌊NB⌋ − (N − 1) ,
+```
+
+and `C_n = ⌊nρ + B⌋` is the most front-loaded admissible schedule — it is admissible, its
+increments are the **rational mechanical word of slope `ρ` and phase `B`**, and it **uniquely
+minimises** signed `Δ`; its reversal uniquely maximises signed `Δ`. When the maximum is
+positive those two words are the two optimisers of `|Δ|`. When it is zero — odd `N` at
+`B = B_min` — every admissible schedule has `Δ = 0` and there is nothing to be unique.
+
+The proof is in the module docstring of [`balance.py`](balance.py): the contrast identity
+`Δ/(hΔa) = −2 Σₙ (C_n − nρ)`, the half-pulse lower bound from `max_n dist(nρ, ℤ) = ⌊N/2⌋/N`,
+and the count of `n ≤ N` with `kn mod N ≥ N − ⌊NB⌋`, which is `⌊NB⌋` because `gcd(k,N) = 1`.
+`B < 1` is needed twice, for `C_N = k` and for the caps `C_n ≤ min(n,k)`.
+
+**Endpoints, by an independent integer dynamic program.** `balance.py` recomputes the signed
+extrema and their witness words without using the closed form anywhere inside the search, at
+all 42 effective budget levels `B = t/84`, `t = 42…83`:
+
+| B | signed extrema | formula |
+|---|---|---|
+| 1/2 (`= B_min`, the half-pulse design) | −1, +1 | 1 |
+| 3/4 | −43, +43 | 43 |
+| 83/84 | **−83, +83** | 83 |
+
+**At the boundary, outside the proved range.** The published 84-slot word is *not* feasible at
+`B = 82/84`; it first becomes feasible at `83/84` and attains the signed minimum there. It
+remains optimal throughout `[83/84, 85/84)`: at `B = 1` the maximum is still 83, where the
+closed form would say 85, and at `B = 85/84` the maximum becomes 85 and the published word
+loses. **The rows at `B = 1` and `B = 85/84` are numerical results of the dynamic program, not
+consequences of the theorem**, whose range is `B < 1`. All feasibility is decided in exact
+integers (`v|C_n N − nk| ≤ uN` for `B = u/v`), so no decimal rounding enters.
+
+**Two different word families.** The theorem concerns the *rational* mechanical words of slope
+`k/N`, one per phase `B`. That is not the same object as the prefix of the *irrational* word
+`1c_β` used elsewhere in this repository: the two coincide at `N = 84`, where `1c_β[0:84]` is
+the Christoffel word `w₅₃,₈₄` and the phase-`83/84` member, and they differ at `N = 65`, where
+`1c_β[0:65]` carries 42 ones against the 41 of `w₄₁,₆₅`.
+
+**Why this is the relevant optimisation.** The gravitational model supplies the first-order
+weighting `λ + L`, hence `H` and `Δ = H_fwd − H_rev`. The scheduling theorem then gives the
+strongest forward–reverse endpoint difference compatible with a delivery budget. That matters
+for one specific measurement design: two endpoint measurements carrying a **common unknown
+additive readout offset**, where the offset is removed by differencing and the estimator's
+uncertainty scales as `1/|Δ|`. It says nothing about a measurement with a calibrated zero, and
+nothing about the accuracy of any physical constant.
+
+![balance–contrast frontier](balance-figure.png)
+
+`balance_table.csv` lists every budget level with its signed extrema, the closed form, and
+whether the row lies inside the proved range.
+
 ## License and citation
 
 This notice covers only material owned by the author of this repository.
 
 | material | licence |
 |---|---|
-| source code and scripts — `predict.py`, `verify.py`, `figure.py`, `model.py`, `words.py`, `run_all.sh`, `.gitignore`, `CITATION.cff` | **MIT** (`LICENSE`) |
-| documentation, figures and tables — `README.md`, `figure.png`, `predictions.csv`, `comparison.csv`, `run.log` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
+| source code and scripts — `predict.py`, `verify.py`, `balance.py`, `figure.py`, `balance_figure.py`, `model.py`, `words.py`, `run_all.sh`, `.gitignore`, `CITATION.cff` | **MIT** (`LICENSE`) |
+| documentation, figures and tables — `README.md`, `figure.png`, `balance-figure.png`, `predictions.csv`, `comparison.csv`, `balance_table.csv`, `run.log` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
 
 Copyright © 2026 Elias De Jesús.
 
@@ -271,5 +339,8 @@ lemma.
 | `words.py` | `1c_β`, Christoffel words, moment-preserving moves |
 | `predictions.csv` | the prediction table |
 | `comparison.csv` | the three-way verification |
+| `balance.py` | the balance–contrast theorem, its proof, and an independent integer dynamic program (256 checks) |
+| `balance_figure.py` | produces `balance-figure.png` |
+| `balance_table.csv` | every budget level: signed extrema, closed form, proved-range flag |
 | `run.log` | the archived run |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `CITATION.cff` | licensing and citation metadata |
