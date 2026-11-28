@@ -1,0 +1,147 @@
+################ predict.py
+== A. the parity rule at every convergent ==
+PASS  A n=1, q=1: D/(h*Delta a) = 0 = predicted 0
+PASS  A n=1: prefix IS the Christoffel word w_(1,1)
+PASS  A n=1: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+PASS  A n=2, q=2: D/(h*Delta a) = 0 = predicted 0
+PASS  A n=2: prefix is NOT the Christoffel word w_(1,2)
+PASS  A n=2: the only difference is the last letter (1 against 0), as Lemma 5.2(2) says
+PASS  A n=2: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+PASS  A n=3, q=3: D/(h*Delta a) = -2 = predicted -2
+PASS  A n=3: prefix IS the Christoffel word w_(2,3)
+PASS  A n=3: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+PASS  A n=4, q=8: D/(h*Delta a) = 0 = predicted 0
+PASS  A n=4: prefix is NOT the Christoffel word w_(5,8)
+PASS  A n=4: the only difference is the last letter (1 against 0), as Lemma 5.2(2) says
+PASS  A n=4: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+PASS  A n=5, q=19: D/(h*Delta a) = -18 = predicted -18
+PASS  A n=5: prefix IS the Christoffel word w_(12,19)
+PASS  A n=5: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+PASS  A n=6, q=65: D/(h*Delta a) = 0 = predicted 0
+PASS  A n=6: prefix is NOT the Christoffel word w_(41,65)
+PASS  A n=6: the only difference is the last letter (1 against 0), as Lemma 5.2(2) says
+PASS  A n=6: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+PASS  A n=7, q=84: D/(h*Delta a) = -83 = predicted -83
+PASS  A n=7: prefix IS the Christoffel word w_(53,84)
+PASS  A n=7: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+PASS  A n=8, q=485: D/(h*Delta a) = 0 = predicted 0
+PASS  A n=8: prefix is NOT the Christoffel word w_(306,485)
+PASS  A n=8: the only difference is the last letter (1 against 0), as Lemma 5.2(2) says
+PASS  A n=8: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+PASS  A n=9, q=1054: D/(h*Delta a) = -1053 = predicted -1053
+PASS  A n=9: prefix IS the Christoffel word w_(665,1054)
+PASS  A n=9: 2M1 + L M0 = h*Delta a*[2S - k(N-1)]
+
+    n  par   q     p    k      S     D/(h*da)   H_heat     H_area        D      contrast
+    1 odd      1     1    1       0         0        1.0        1.0      0.0 +0.000000
+    2 even     2     1    2       1         0        4.0        4.0      0.0 +0.000000
+    3 odd      3     2    2       1        -2        8.5        6.5     -2.0 -0.133333
+    4 even     8     5    6      21         0       56.0       56.0      0.0 +0.000000
+    5 odd     19    12   12      99       -18      303.5      285.5    -18.0 -0.030560
+    6 even    65    41   42    1344         0     3477.5     3477.5      0.0 +0.000000
+    7 odd     84    53   53    2158       -83     5795.5     5712.5    -83.0 -0.007212
+    8 even   485   306  307   74294         0   192060.0   192060.0      0.0 +0.000000
+    9 odd   1054   665  665  349596     -1053   906439.5   905386.5  -1053.0 -0.000581
+
+== B. reversal exchanges the two weightings ==
+PASS  B q=65: reversal sends (H_heat, H_area) = (3477.5, 3477.5) to (3477.5, 3477.5)
+PASS  B q=65: D(reversed) = +0.0 = -D = -0.0
+PASS  B q=65: reversal preserves the total energy M0
+PASS  B q=84: reversal sends (H_heat, H_area) = (5795.5, 5712.5) to (5712.5, 5795.5)
+PASS  B q=84: D(reversed) = +83.0 = -D = +83.0
+PASS  B q=84: reversal preserves the total energy M0
+PASS  B q=84: reversal CHANGES the boost heat M1 (unlike the 1001<->0110 controls)
+
+== C. every train with the same energy and centroid has the same D ==
+PASS  C the control word is not the Sturmian one
+PASS  C the control has the same (k, S) = (53, 2158)
+PASS  C and therefore the same D/(h*da) = -83
+PASS  C identical weightings: D = -83.0, contrast = -0.007212
+      Sturmian  : 110110110101101101011011011010110110101101101101 ...
+      control   : 111010101111111111000101111101001001111001101001 ...
+
+== D. scaling of the contrast ==
+   C = (H_area - H_heat)/(H_area + H_heat) = (2*lambda_bar + L)/L, independent of h.
+   At N = q_n with n ODD, C = -(q-1) * Delta a / (q * M0), M0 = q*a0 + p*Delta a, so
+   |C| ~ 1/(q (a0 + beta*Delta a)) -> 0 like 1/q.  The RAW integer grows like q while the
+   FRACTIONAL effect shrinks like 1/q.
+PASS  D n=1: closed form contrast +0.00000000 matches
+      q=    1:  raw D/(h da) =       0,  contrast = +0.00000000,  q*|C| = 0.000000  (-> 1/(1+beta) = 0.613147)
+PASS  D n=3: closed form contrast -0.13333333 matches
+      q=    3:  raw D/(h da) =      -2,  contrast = -0.13333333,  q*|C| = 0.400000  (-> 1/(1+beta) = 0.613147)
+PASS  D n=5: closed form contrast -0.03056027 matches
+      q=   19:  raw D/(h da) =     -18,  contrast = -0.03056027,  q*|C| = 0.580645  (-> 1/(1+beta) = 0.613147)
+PASS  D n=7: closed form contrast -0.00721237 matches
+      q=   84:  raw D/(h da) =     -83,  contrast = -0.00721237,  q*|C| = 0.605839  (-> 1/(1+beta) = 0.613147)
+PASS  D n=9: closed form contrast -0.00058118 matches
+      q= 1054:  raw D/(h da) =   -1053,  contrast = -0.00058118,  q*|C| = 0.612565  (-> 1/(1+beta) = 0.613147)
+
+== E. two different limits, both sending the contrast to zero ==
+   (i) WEAK DRIVE AT FIXED WINDOW: eps -> 0 with N, h, L fixed.  The first-order terms
+       dominate, D is a FIXED number and C a FIXED fraction; the two kernels genuinely
+       differ.  At q = 84 the contrast is -0.0072125, whatever eps is.
+   (ii) JACOBSON'S LOCAL LIMIT: L -> 0 around P with a fixed smooth profile R(lambda).
+       Then M0 = R(0)L + O(L^2), M1 = -R(0)L^2/2 + O(L^3), so D = O(L^3) while
+       H_area + H_heat = R(0)L^2 + O(L^3): the contrast vanishes LINEARLY in L.
+      L =  1.0000:  contrast = +0.08888889,  C/L = +0.088889
+      L =  0.5000:  contrast = +0.05392157,  C/L = +0.107843
+      L =  0.2500:  contrast = +0.02834467,  C/L = +0.113379
+      L =  0.1250:  contrast = +0.01441001,  C/L = +0.115280
+      L =  0.0625:  contrast = +0.00725216,  C/L = +0.116035
+       Expanding R(lambda) = R(0) + R'(0) lambda + ... gives, exactly,
+           D = R'(0) L^3/6 + O(L^4),   H_area + H_heat = R(0) L^2 + O(L^3),
+           C = [R'(0)/(6 R(0))] L + O(L^2).
+       So the contrast is controlled by the GRADIENT of the stress profile -- precisely
+       what Jacobson's 'sufficiently small lambda' assumption sets aside.
+PASS  E L=0.25000: C/L = 0.113379 -> R'(0)/(6R(0)) = 0.116667 (error 3.29e-03, O(L) as predicted)
+PASS  E L=0.12500: C/L = 0.115280 -> R'(0)/(6R(0)) = 0.116667 (error 1.39e-03, O(L) as predicted)
+PASS  E L=0.06250: C/L = 0.116035 -> R'(0)/(6R(0)) = 0.116667 (error 6.32e-04, O(L) as predicted)
+PASS  E L=0.03125: C/L = 0.116366 -> R'(0)/(6R(0)) = 0.116667 (error 3.01e-04, O(L) as predicted)
+
+51 checks, all passed.
+wrote predictions.csv
+
+################ verify.py
+== three-way comparison ==
+   case              D int-arith     D quadrature    H_area quad    H_area solver    D solver       |solver-int|
+   q=65 forward           +0.0000       +0.000000     3477.49996     3477.49964      -0.000321   3.21e-04
+PASS  q=65 forward: quadrature agrees with the integer prediction
+PASS  q=65 forward: the SOLVER agrees with the integer prediction
+PASS  q=65 forward: solver H_area agrees with the quadrature kernel (lambda+L)
+   q=65 reversed          +0.0000       +0.000000     3477.49996     3477.49964      -0.000321   3.21e-04
+PASS  q=65 reversed: quadrature agrees with the integer prediction
+PASS  q=65 reversed: the SOLVER agrees with the integer prediction
+PASS  q=65 reversed: solver H_area agrees with the quadrature kernel (lambda+L)
+   q=84 forward          -83.0000      -82.999976     5712.49998     5712.49856     -83.001395   1.39e-03
+PASS  q=84 forward: quadrature agrees with the integer prediction
+PASS  q=84 forward: the SOLVER agrees with the integer prediction
+PASS  q=84 forward: solver H_area agrees with the quadrature kernel (lambda+L)
+   q=84 reversed         +83.0000      +82.999976     5795.49995     5795.49847     +82.998495   1.50e-03
+PASS  q=84 reversed: quadrature agrees with the integer prediction
+PASS  q=84 reversed: the SOLVER agrees with the integer prediction
+PASS  q=84 reversed: solver H_area agrees with the quadrature kernel (lambda+L)
+
+== weak-drive extraction (delta A / eps at three amplitudes) ==
+   q=65 forward      3473.47108389  3476.29090629  3477.09690525   ->  3477.49964190
+   q=65 reversed     3473.47108389  3476.29090629  3477.09690525   ->  3477.49964190
+PASS  weak-drive limit extracted by linear extrapolation in eps
+
+== finite pulse width: the one modelling subtlety ==
+   The slots nearest the two ends lose a little mass to truncation at lambda = 0 and
+   lambda = -L.  Removing mass delta at the near edge shifts D by +L*delta and at the far
+   edge by -L*delta, so the net shift is  L * Phi(-h/2w) * (a_last - a_first).  It
+   CANCELS when the first and last letters agree, which is why q=65 is unaffected while
+   q=84 (a Christoffel word 1z0, first letter 1 and last letter 0) is not.
+   width h/6                 : predicted shift  q=65: +0.000e+00   q=84: -1.134e-01
+   width h/10 (this release) : predicted shift  q=65: +0.000e+00   q=84: -2.408e-05
+PASS  at width h/10 the quadrature reproduces 0 and -83 to 2.4e-05
+
+14 checks, all passed.
+wrote comparison.csv
+
+################ figure.py
+wrote figure.png
+
+========================================================================
+HORIZON CLOCK (release candidate): 65 / 65 checks passed
+========================================================================
