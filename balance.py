@@ -24,8 +24,13 @@ THEOREM.  For coprime 0 < k < N and every feasible B < 1,
     (iii) C_n = floor(n rho + B) is the most front-loaded admissible schedule, it is admissible,
           its increments are the rational mechanical word of slope rho and phase B, and it
           uniquely MINIMISES signed Delta; its reversal uniquely MAXIMISES signed Delta.
-          When the maximum in (ii) is positive the two are the two optimisers of |Delta|;
-          when it is zero (odd N at B = B_min) every admissible schedule has Delta = 0.
+          When the maximum in (ii) is positive the two are the two optimisers of |Delta|.
+          When it is zero -- N odd and (N-1)/(2N) <= B < (N+1)/(2N) -- there is EXACTLY ONE
+          admissible schedule: N|C_n - n rho| <= NB < (N+1)/2 forces every prefix count to its
+          unique nearest integer, and the admissible set does not move inside the interval
+          because N|C_n - n rho| is an integer.  Reversal preserves feasibility, so that sole
+          word is its own reversal and has Delta = 0, and it uniquely optimises both signed
+          objectives and |Delta|.
 
 PROOF.
   Contrast identity.  H = h sum_{n=0}^{N-1} a_n (n + 1/2) weights a pulse by how late it falls,
@@ -40,17 +45,29 @@ PROOF.
   C_n = round(n rho) has increments in {0,1} (because 0 < rho < 1), ends at C_N = k, and
   attains that value; hence B_min = floor(N/2)/N.
 
-  (ii)+(iii)  Sum_n D_n is maximised by maximising every C_n, and C_n = floor(n rho + B) is the
-  pointwise-largest integer meeting the upper half of (BUD).  It meets the LOWER half because
-  floor(n rho + B) > n rho + B - 1 >= n rho - B whenever 2B >= 1, which holds since
-  B >= B_min >= (N-1)/(2N) and, for N even, B >= 1/2.  Its increments lie in {0,1} because
-  0 < rho < 1, and C_N = floor(k + B) = k because B < 1; the caps C_n <= min(n, k) never bind
-  for B < 1.  So it is admissible and pointwise maximal, hence the unique maximiser of sum D_n.
-  Writing r_n = kn mod N, floor(n rho + B) = floor(n rho) + [r_n >= N - floor(NB)], and that
-  indicator fires exactly floor(NB) times as n runs over 1..N.  With
+  (ii)+(iii)  Sum_n D_n is maximised by maximising every C_n, and the pointwise-largest integer
+  meeting the upper half of (BUD) is C_n = floor(n rho + B).
+  ADMISSIBILITY.  Let B < 1 be feasible and let C^0 be ANY admissible schedule.  Since C^0_n is
+  an integer bounded above by n rho + B,
+        n rho - B  <=  C^0_n  <=  floor(n rho + B)  <=  n rho + B ,                       (FEAS)
+  so floor(n rho + B) satisfies BOTH budget inequalities: the upper one by the floor, the lower
+  one because it dominates C^0_n, which already satisfies it.  (An earlier draft argued the
+  lower bound from 2B >= 1.  That is sound only for B >= 1/2 and misses the feasible odd-N
+  budgets below 1/2, so it is replaced by (FEAS), which assumes nothing beyond the existence of
+  one admissible schedule.)  Endpoints: C_0 = floor(B) = 0 and C_N = floor(k + B) = k, both
+  because 0 <= B < 1.  Increments: 0 < rho < 1 makes floor((n+1) rho + B) - floor(n rho + B)
+  lie in {0, 1}, so the increments form a binary word, and the caps C_n <= min(n, k) never bind
+  for B < 1.
+  UNIQUENESS.  (FEAS) says every admissible schedule is pointwise <= this one.  A different
+  admissible schedule must therefore be STRICTLY smaller at some prefix, and it cannot
+  compensate by being larger at any other, so its sum_n C_n is strictly smaller, its sum_n D_n
+  is strictly smaller, and by (ID) its signed Delta is strictly larger.  Hence
+  C_n = floor(n rho + B) is the UNIQUE minimiser of signed Delta; reversal negates (ID), so its
+  reversal is the unique maximiser.
+  VALUE.  Writing r_n = kn mod N, floor(n rho + B) = floor(n rho) + [r_n >= N - floor(NB)], and
+  that indicator fires exactly floor(NB) times as n runs over 1..N.  With
   sum_n (floor(n rho) - n rho) = -(N-1)/2 this gives sum_n D_n = floor(NB) - (N-1)/2 and, by
-  (ID), Delta = -(2 floor(NB) - (N-1)).  Reversal negates (ID), so the reversed word is the
-  unique maximiser of signed Delta, at +(2 floor(NB) - (N-1)).                              []
+  (ID), Delta = -(2 floor(NB) - (N-1)), its reversal +(2 floor(NB) - (N-1)).                []
 
 RANGE.  The argument needs B < 1 twice: for C_N = k and for the caps.  Outside that range the
 formula is only an upper bound, and the script reports the dynamic program instead.
@@ -64,6 +81,7 @@ ones rather than the 41 of w_{41,65}.
 """
 import csv
 from fractions import Fraction as F
+from itertools import combinations
 from math import gcd, floor
 
 import model                                   # the repository's own pulse model
@@ -152,6 +170,25 @@ def mechanical_phase(N, k, B):
     return [int(f(n+1) - f(n)) for n in range(N)]
 
 
+def count_admissible(N, k, B, cap=None):
+    """Number of admissible schedules, counted by layered DP (no words materialised)."""
+    layer = {0: 1}
+    for n in range(N):
+        nxt = {}
+        for C, cnt in layer.items():
+            for step in (0, 1):
+                C2 = C + step
+                if C2 > k or (k - C2) > (N - n - 1):
+                    continue
+                if not admissible(C2, n+1, N, k, B):
+                    continue
+                nxt[C2] = nxt.get(C2, 0) + cnt
+                if cap is not None and nxt[C2] > cap:
+                    nxt[C2] = cap + 1
+        layer = nxt
+    return layer.get(k, 0)
+
+
 def closed_form(N, B):
     return 2*int(B*N) - (N - 1)
 
@@ -184,26 +221,36 @@ def main():
        f"1 Delta = H_fwd - H_rev = {Hf-Hr:+.0f} = -2 sum_n (C_n - n rho), sign NEGATIVE")
 
     # --------------------------------------------------------------------- 2. the DP
-    print("\n== 2. independent dynamic program: all 42 effective levels below B = 1 ==")
+    print("\n== 2. independent dynamic program: all 44 effective levels, 42/84 .. 85/84 ==")
     rows, headline = [], {}
-    for t in range(N//2, N):                         # B = t/N, t = 42 .. 83 -> 42 levels
+    for t in range(N//2, 86):                        # B = t/84, t = 42 .. 85  ->  44 levels
         B = F(t, N)
         res = dp_signed_extrema(N, K, B)
         ok(res is not None, f"2 B = {t}/84 is feasible")
         d_min, w_min, d_max, w_max = res
         cf = closed_form(N, B)
-        ok(int(d_min) == -cf and int(d_max) == +cf,
-           f"2 B = {t:2d}/84: DP signed extrema {int(d_min):+5d}, {int(d_max):+5d} = -+({cf})")
+        proved = B < 1
         ok(w_max == w_min[::-1], f"2 B = {t:2d}/84: the two witnesses are reversals of each other")
-        fl = front_loaded(N, K, B)
-        ok(w_min == fl, f"2 B = {t:2d}/84: the DP witness IS floor(n rho + B)")
-        ok(fl == mechanical_phase(N, K, B),
-           f"2 B = {t:2d}/84: its increments are the rational mechanical word of phase B")
+        if proved:
+            ok(int(d_min) == -cf and int(d_max) == +cf,
+               f"2 B = {t:2d}/84: DP signed extrema {int(d_min):+5d}, {int(d_max):+5d} = -+({cf})")
+            fl = front_loaded(N, K, B)
+            ok(w_min == fl, f"2 B = {t:2d}/84: the DP witness IS floor(n rho + B)")
+            ok(fl == mechanical_phase(N, K, B),
+               f"2 B = {t:2d}/84: its increments are the rational mechanical word of phase B")
+        else:
+            ok(int(d_max) <= cf,
+               f"2 B = {t:2d}/84 (beyond the proved range): DP {int(d_max):+5d} <= formula {cf}")
         rows.append(dict(k=K, N=N, B=f"{t}/84", B_float=float(B), floor_NB=t,
                          delta_min=int(d_min), delta_max=int(d_max), closed_form=cf,
-                         within_proved_range=True, witness_is_published=(fl == PUBLISHED)))
+                         within_proved_range=proved,
+                         witness_is_published=(w_min == PUBLISHED)))
         if t in (42, 63, 83):
             headline[t] = (int(d_min), int(d_max), cf)
+    ok(len(rows) == 44 and len({r["B"] for r in rows}) == 44,
+       "2 the table carries exactly one row per (k, N, B) over all 44 levels")
+    ok(all(rows[i]["B_float"] < rows[i+1]["B_float"] for i in range(len(rows)-1)),
+       "2 and the rows are sorted by increasing budget")
     print("\n   representative levels")
     for t, (dmn, dmx, cf) in headline.items():
         print(f"      B = {t}/84 = {F(t,84)}   signed extrema {dmn:+d}, {dmx:+d}   "
@@ -219,9 +266,6 @@ def main():
         feas_pub = all(admissible(c, n, N, K, B) for n, c in enumerate(word_prefix_counts(PUBLISHED)))
         pub_opt = feas_pub and signed_delta(PUBLISHED) == d_min
         inrange = B < 1
-        rows.append(dict(k=K, N=N, B=f"{t}/84", B_float=float(B), floor_NB=t,
-                         delta_min=int(d_min), delta_max=int(d_max), closed_form=closed_form(N, B),
-                         within_proved_range=inrange, witness_is_published=(w_min == PUBLISHED)))
         print(f"      B = {t:2d}/84 = {float(B):.4f}  DP {int(d_min):+5d}/{int(d_max):+5d}   "
               f"formula {closed_form(N,B):+5d}   proved range: {str(inrange):5s}   "
               f"published feasible {str(feas_pub):5s}  published optimal {pub_opt}")
@@ -239,8 +283,10 @@ def main():
     ok(int(dp_signed_extrema(N, K, F(85, N))[0]) == -85,
        "2b at B = 85/84 it becomes 85, and the published word is no longer optimal")
     print("      So the published word is optimal exactly on [83/84, 85/84), which straddles the")
-    print("      boundary B = 1 of the proved formula; the two rows at 84/84 and 85/84 are")
-    print("      NUMERICAL results of the dynamic program, not consequences of the theorem.")
+    print("      boundary B = 1 of the proved formula; the rows at 84/84 and 85/84 are NUMERICAL")
+    print("      results of the dynamic program, not consequences of the theorem.  This section")
+    print("      re-checks the two boundary levels explicitly and appends no table rows: every")
+    print("      level already has exactly one row from section 2.")
 
     # --------------------------------------------------------------------- 3. uniqueness
     print("\n== 3. uniqueness, including the degenerate case ==")
@@ -249,13 +295,56 @@ def main():
     ok(w_min == PUBLISHED, "3 at B = 83/84 the unique signed minimiser is the published word")
     ok(w_max == PUBLISHED[::-1], "3 and the unique signed maximiser is its reversal")
     ok(abs(int(d_min)) > 0, "3 the maximum absolute contrast is positive, so both optimise |Delta|")
-    for (kk, nn) in ((3, 7), (2, 5), (41, 65)):
-        Bm = B_min(nn)
-        r = dp_signed_extrema(nn, kk, Bm)
-        ok(int(r[0]) == 0 and int(r[2]) == 0,
-           f"3 odd N: (k,N)=({kk},{nn}) at B_min={Bm} has Delta = 0 for EVERY admissible schedule")
-    print("      With N odd and B = B_min the signed extrema coincide at zero, so there is no")
-    print("      optimiser to be unique: every admissible schedule ties.")
+    print("\n   odd N: on [(N-1)/2N, (N+1)/2N) EXACTLY ONE schedule is admissible")
+    for (kk, nn) in ((3, 7), (2, 5), (41, 65), (12, 19)):
+        lo, hi = F(nn-1, 2*nn), F(nn+1, 2*nn)
+        probes = [lo] + ([F(1, 2)] if lo < F(1, 2) < hi else [])
+        for Bq in probes:
+            r = dp_signed_extrema(nn, kk, Bq)
+            ok(int(r[0]) == 0 and int(r[2]) == 0,
+               f"3 (k,N)=({kk},{nn}) at B={Bq}: signed extrema are both 0")
+            ok(r[1] == r[3] and r[1] == r[1][::-1],
+               f"3 (k,N)=({kk},{nn}) at B={Bq}: both witnesses are the SAME word, and it is its "
+               f"own reversal")
+            ok(count_admissible(nn, kk, Bq, cap=4) == 1,
+               f"3 (k,N)=({kk},{nn}) at B={Bq}: exactly one admissible schedule exists")
+        rhi = dp_signed_extrema(nn, kk, hi)
+        ok(int(rhi[2]) > 0,
+           f"3 (k,N)=({kk},{nn}) at the OPEN upper endpoint B={hi} the contrast opens to "
+           f"{int(rhi[2])}, so the interval is half-open")
+        wd = "".join(map(str, dp_signed_extrema(nn, kk, lo)[1]))
+        print(f"      (k,N) = ({kk:2d},{nn:3d}):  sole word on [{str(lo):7s}, {str(hi):7s}) = "
+              f"{wd[:22]}{'...' if nn > 22 else '':3s}  at B = {hi} extrema open to "
+              f"{int(rhi[0]):+d}, {int(rhi[2]):+d}")
+    print("      So the degenerate case is not 'every schedule ties' -- there is nothing to tie")
+    print("      with.  The single admissible word uniquely optimises both signed objectives")
+    print("      and |Delta|.")
+
+    print("\n== 3b. independent exhaustive check, k = 3, N = 7 ==")
+    allw = []
+    for pos in combinations(range(7), 3):
+        w = [0]*7
+        for p in pos:
+            w[p] = 1
+        allw.append(w)
+    ok(len(allw) == 35, "3b enumerated all 35 words with three high pulses in seven slots")
+    for Bq in (F(3, 7), F(1, 2), F(4, 7)):
+        adm = [w for w in allw
+               if all(admissible(c, n, 7, 3, Bq) for n, c in enumerate(word_prefix_counts(w)))]
+        ds = sorted(int(signed_delta(w, 7, 3)) for w in adm)
+        r = dp_signed_extrema(7, 3, Bq)
+        if Bq < F(4, 7):
+            ok(len(adm) == 1 and adm[0] == [0, 1, 0, 1, 0, 1, 0],
+               f"3b B = {Bq}: the only admissible word is 0101010")
+            ok(ds == [0] and adm[0] == adm[0][::-1],
+               f"3b B = {Bq}: its signed contrast is 0 and it is its own reversal")
+        else:
+            ok((ds[0], ds[-1]) == (-2, +2),
+               f"3b B = {Bq}: at the open upper endpoint the signed extrema become -2 and +2")
+        ok((ds[0], ds[-1]) == (int(r[0]), int(r[2])),
+           f"3b B = {Bq}: brute force over 35 words agrees with the dynamic program")
+        print(f"      B = {str(Bq):4s}: {len(adm):2d} of 35 admissible, signed extrema "
+              f"{ds[0]:+d}, {ds[-1]:+d}")
 
     # --------------------------------------------------------------------- 4. general (k, N)
     print("\n== 4. the general statement, odd and even N ==")

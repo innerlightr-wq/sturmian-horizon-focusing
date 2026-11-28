@@ -39,8 +39,8 @@ word.
 PY=/path/to/python ./run_all.sh
 ```
 
-About three minutes. Ends with `HORIZON CLOCK (release candidate): 321 / 321 checks passed`
-(51 in `predict.py`, 14 in `verify.py`, 256 in `balance.py`) and writes `predictions.csv`,
+About three minutes. Ends with `HORIZON CLOCK (release candidate): 363 / 363 checks passed`
+(51 in `predict.py`, 14 in `verify.py`, 298 in `balance.py`) and writes `predictions.csv`,
 `comparison.csv`, `balance_table.csv`, `figure.png` and `balance-figure.png`.
 
 **Dependencies:** Python 3.10+, `numpy`, `scipy`, `matplotlib`. No network access, no external
@@ -211,13 +211,33 @@ max |Δ| / (h Δa) = 2⌊NB⌋ − (N − 1) ,
 and `C_n = ⌊nρ + B⌋` is the most front-loaded admissible schedule — it is admissible, its
 increments are the **rational mechanical word of slope `ρ` and phase `B`**, and it **uniquely
 minimises** signed `Δ`; its reversal uniquely maximises signed `Δ`. When the maximum is
-positive those two words are the two optimisers of `|Δ|`. When it is zero — odd `N` at
-`B = B_min` — every admissible schedule has `Δ = 0` and there is nothing to be unique.
+positive those two words are the two optimisers of `|Δ|`.
+
+When it is zero — `N` odd and `(N−1)/(2N) ≤ B < (N+1)/(2N)` — **exactly one schedule is
+admissible**. There, `N|C_n − nρ| ≤ NB < (N+1)/2` forces every prefix count to its unique
+nearest integer, and the admissible set does not move inside the interval because
+`N|C_n − nρ|` is an integer. Reversal preserves feasibility, so that sole word is its own
+reversal and has `Δ = 0`; it uniquely optimises both signed objectives and `|Δ|`. (An earlier
+draft said "every admissible schedule ties", which understates the case: there is nothing to
+tie with.)
 
 The proof is in the module docstring of [`balance.py`](balance.py): the contrast identity
 `Δ/(hΔa) = −2 Σₙ (C_n − nρ)`, the half-pulse lower bound from `max_n dist(nρ, ℤ) = ⌊N/2⌋/N`,
 and the count of `n ≤ N` with `kn mod N ≥ N − ⌊NB⌋`, which is `⌊NB⌋` because `gcd(k,N) = 1`.
 `B < 1` is needed twice, for `C_N = k` and for the caps `C_n ≤ min(n,k)`.
+
+Admissibility of `⌊nρ + B⌋` follows from the existence of *any* admissible schedule `C⁰`:
+since `C⁰_n` is an integer bounded above by `nρ + B`,
+
+```
+nρ − B  ≤  C⁰_n  ≤  ⌊nρ + B⌋  ≤  nρ + B ,
+```
+
+so `⌊nρ + B⌋` meets both budget inequalities — the upper by the floor, the lower because it
+dominates `C⁰_n`, which already meets it. The same chain gives uniqueness: every admissible
+schedule is pointwise `≤ ⌊nρ + B⌋`, so a different one is strictly smaller at some prefix and
+can never be larger at another, making its `Σₙ C_n`, its `Σₙ D_n` and hence (by the identity)
+its signed `Δ` strictly worse.
 
 **Endpoints, by an independent integer dynamic program.** `balance.py` recomputes the signed
 extrema and their witness words without using the closed form anywhere inside the search, at
@@ -228,6 +248,11 @@ all 42 effective budget levels `B = t/84`, `t = 42…83`:
 | 1/2 (`= B_min`, the half-pulse design) | −1, +1 | 1 |
 | 3/4 | −43, +43 | 43 |
 | 83/84 | **−83, +83** | 83 |
+
+An independent exhaustive check at `k = 3`, `N = 7` enumerates all 35 words: at `B = 3/7` and
+at `B = 1/2` the only admissible word is `0101010`, which is its own reversal and has `Δ = 0`;
+at the open upper endpoint `B = 4/7` the signed extrema become `−2` and `+2`. Brute force and
+the dynamic program agree at all three budgets.
 
 **At the boundary, outside the proved range.** The published 84-slot word is *not* feasible at
 `B = 82/84`; it first becomes feasible at `83/84` and attains the signed minimum there. It
@@ -253,8 +278,11 @@ nothing about the accuracy of any physical constant.
 
 ![balance–contrast frontier](balance-figure.png)
 
-`balance_table.csv` lists every budget level with its signed extrema, the closed form, and
-whether the row lies inside the proved range.
+`balance_table.csv` carries exactly one row per `(k, N, B)`, sorted by increasing budget, over
+all 44 distinct levels from `42/84` through `85/84`, each with its signed extrema, the closed
+form, whether the row lies inside the proved range, and whether the optimiser is the published
+word. The boundary levels `82/84` and `83/84` are re-checked separately in `balance.py` without
+adding duplicate rows.
 
 ## License and citation
 
@@ -339,7 +367,7 @@ lemma.
 | `words.py` | `1c_β`, Christoffel words, moment-preserving moves |
 | `predictions.csv` | the prediction table |
 | `comparison.csv` | the three-way verification |
-| `balance.py` | the balance–contrast theorem, its proof, and an independent integer dynamic program (256 checks) |
+| `balance.py` | the balance–contrast theorem, its proof, an independent integer dynamic program, and an exhaustive 35-word regression check (298 checks) |
 | `balance_figure.py` | produces `balance-figure.png` |
 | `balance_table.csv` | every budget level: signed extrema, closed form, proved-range flag |
 | `run.log` | the archived run |
