@@ -139,9 +139,367 @@ PASS  at width h/10 the quadrature reproduces 0 and -83 to 2.4e-05
 14 checks, all passed.
 wrote comparison.csv
 
+################ balance.py
+== 1. the theorem, at k = 53, N = 84 ==
+PASS  1 gcd(53, 84) = 1
+PASS  1 B_min = floor(N/2)/N = 1/2
+PASS  1 nearest-integer rounding is a legal schedule
+PASS  1 and attains B_min exactly, so the bound is tight
+PASS  1 the bound is forced at n = N/2, where n*rho = 53/2 is a half-integer
+
+   the repository's H, and the contrast identity
+PASS  1 H_forward = 5712.5, H_reverse = 5795.5, as published
+PASS  1 Delta = H_fwd - H_rev = -83 = -2 sum_n (C_n - n rho), sign NEGATIVE
+
+== 2. independent dynamic program: all 44 effective levels, 42/84 .. 85/84 ==
+PASS  2 B = 42/84 is feasible
+PASS  2 B = 42/84: the two witnesses are reversals of each other
+PASS  2 B = 42/84: DP signed extrema    -1,    +1 = -+(1)
+PASS  2 B = 42/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 42/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 43/84 is feasible
+PASS  2 B = 43/84: the two witnesses are reversals of each other
+PASS  2 B = 43/84: DP signed extrema    -3,    +3 = -+(3)
+PASS  2 B = 43/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 43/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 44/84 is feasible
+PASS  2 B = 44/84: the two witnesses are reversals of each other
+PASS  2 B = 44/84: DP signed extrema    -5,    +5 = -+(5)
+PASS  2 B = 44/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 44/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 45/84 is feasible
+PASS  2 B = 45/84: the two witnesses are reversals of each other
+PASS  2 B = 45/84: DP signed extrema    -7,    +7 = -+(7)
+PASS  2 B = 45/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 45/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 46/84 is feasible
+PASS  2 B = 46/84: the two witnesses are reversals of each other
+PASS  2 B = 46/84: DP signed extrema    -9,    +9 = -+(9)
+PASS  2 B = 46/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 46/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 47/84 is feasible
+PASS  2 B = 47/84: the two witnesses are reversals of each other
+PASS  2 B = 47/84: DP signed extrema   -11,   +11 = -+(11)
+PASS  2 B = 47/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 47/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 48/84 is feasible
+PASS  2 B = 48/84: the two witnesses are reversals of each other
+PASS  2 B = 48/84: DP signed extrema   -13,   +13 = -+(13)
+PASS  2 B = 48/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 48/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 49/84 is feasible
+PASS  2 B = 49/84: the two witnesses are reversals of each other
+PASS  2 B = 49/84: DP signed extrema   -15,   +15 = -+(15)
+PASS  2 B = 49/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 49/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 50/84 is feasible
+PASS  2 B = 50/84: the two witnesses are reversals of each other
+PASS  2 B = 50/84: DP signed extrema   -17,   +17 = -+(17)
+PASS  2 B = 50/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 50/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 51/84 is feasible
+PASS  2 B = 51/84: the two witnesses are reversals of each other
+PASS  2 B = 51/84: DP signed extrema   -19,   +19 = -+(19)
+PASS  2 B = 51/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 51/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 52/84 is feasible
+PASS  2 B = 52/84: the two witnesses are reversals of each other
+PASS  2 B = 52/84: DP signed extrema   -21,   +21 = -+(21)
+PASS  2 B = 52/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 52/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 53/84 is feasible
+PASS  2 B = 53/84: the two witnesses are reversals of each other
+PASS  2 B = 53/84: DP signed extrema   -23,   +23 = -+(23)
+PASS  2 B = 53/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 53/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 54/84 is feasible
+PASS  2 B = 54/84: the two witnesses are reversals of each other
+PASS  2 B = 54/84: DP signed extrema   -25,   +25 = -+(25)
+PASS  2 B = 54/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 54/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 55/84 is feasible
+PASS  2 B = 55/84: the two witnesses are reversals of each other
+PASS  2 B = 55/84: DP signed extrema   -27,   +27 = -+(27)
+PASS  2 B = 55/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 55/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 56/84 is feasible
+PASS  2 B = 56/84: the two witnesses are reversals of each other
+PASS  2 B = 56/84: DP signed extrema   -29,   +29 = -+(29)
+PASS  2 B = 56/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 56/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 57/84 is feasible
+PASS  2 B = 57/84: the two witnesses are reversals of each other
+PASS  2 B = 57/84: DP signed extrema   -31,   +31 = -+(31)
+PASS  2 B = 57/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 57/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 58/84 is feasible
+PASS  2 B = 58/84: the two witnesses are reversals of each other
+PASS  2 B = 58/84: DP signed extrema   -33,   +33 = -+(33)
+PASS  2 B = 58/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 58/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 59/84 is feasible
+PASS  2 B = 59/84: the two witnesses are reversals of each other
+PASS  2 B = 59/84: DP signed extrema   -35,   +35 = -+(35)
+PASS  2 B = 59/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 59/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 60/84 is feasible
+PASS  2 B = 60/84: the two witnesses are reversals of each other
+PASS  2 B = 60/84: DP signed extrema   -37,   +37 = -+(37)
+PASS  2 B = 60/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 60/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 61/84 is feasible
+PASS  2 B = 61/84: the two witnesses are reversals of each other
+PASS  2 B = 61/84: DP signed extrema   -39,   +39 = -+(39)
+PASS  2 B = 61/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 61/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 62/84 is feasible
+PASS  2 B = 62/84: the two witnesses are reversals of each other
+PASS  2 B = 62/84: DP signed extrema   -41,   +41 = -+(41)
+PASS  2 B = 62/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 62/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 63/84 is feasible
+PASS  2 B = 63/84: the two witnesses are reversals of each other
+PASS  2 B = 63/84: DP signed extrema   -43,   +43 = -+(43)
+PASS  2 B = 63/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 63/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 64/84 is feasible
+PASS  2 B = 64/84: the two witnesses are reversals of each other
+PASS  2 B = 64/84: DP signed extrema   -45,   +45 = -+(45)
+PASS  2 B = 64/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 64/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 65/84 is feasible
+PASS  2 B = 65/84: the two witnesses are reversals of each other
+PASS  2 B = 65/84: DP signed extrema   -47,   +47 = -+(47)
+PASS  2 B = 65/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 65/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 66/84 is feasible
+PASS  2 B = 66/84: the two witnesses are reversals of each other
+PASS  2 B = 66/84: DP signed extrema   -49,   +49 = -+(49)
+PASS  2 B = 66/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 66/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 67/84 is feasible
+PASS  2 B = 67/84: the two witnesses are reversals of each other
+PASS  2 B = 67/84: DP signed extrema   -51,   +51 = -+(51)
+PASS  2 B = 67/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 67/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 68/84 is feasible
+PASS  2 B = 68/84: the two witnesses are reversals of each other
+PASS  2 B = 68/84: DP signed extrema   -53,   +53 = -+(53)
+PASS  2 B = 68/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 68/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 69/84 is feasible
+PASS  2 B = 69/84: the two witnesses are reversals of each other
+PASS  2 B = 69/84: DP signed extrema   -55,   +55 = -+(55)
+PASS  2 B = 69/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 69/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 70/84 is feasible
+PASS  2 B = 70/84: the two witnesses are reversals of each other
+PASS  2 B = 70/84: DP signed extrema   -57,   +57 = -+(57)
+PASS  2 B = 70/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 70/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 71/84 is feasible
+PASS  2 B = 71/84: the two witnesses are reversals of each other
+PASS  2 B = 71/84: DP signed extrema   -59,   +59 = -+(59)
+PASS  2 B = 71/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 71/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 72/84 is feasible
+PASS  2 B = 72/84: the two witnesses are reversals of each other
+PASS  2 B = 72/84: DP signed extrema   -61,   +61 = -+(61)
+PASS  2 B = 72/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 72/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 73/84 is feasible
+PASS  2 B = 73/84: the two witnesses are reversals of each other
+PASS  2 B = 73/84: DP signed extrema   -63,   +63 = -+(63)
+PASS  2 B = 73/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 73/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 74/84 is feasible
+PASS  2 B = 74/84: the two witnesses are reversals of each other
+PASS  2 B = 74/84: DP signed extrema   -65,   +65 = -+(65)
+PASS  2 B = 74/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 74/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 75/84 is feasible
+PASS  2 B = 75/84: the two witnesses are reversals of each other
+PASS  2 B = 75/84: DP signed extrema   -67,   +67 = -+(67)
+PASS  2 B = 75/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 75/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 76/84 is feasible
+PASS  2 B = 76/84: the two witnesses are reversals of each other
+PASS  2 B = 76/84: DP signed extrema   -69,   +69 = -+(69)
+PASS  2 B = 76/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 76/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 77/84 is feasible
+PASS  2 B = 77/84: the two witnesses are reversals of each other
+PASS  2 B = 77/84: DP signed extrema   -71,   +71 = -+(71)
+PASS  2 B = 77/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 77/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 78/84 is feasible
+PASS  2 B = 78/84: the two witnesses are reversals of each other
+PASS  2 B = 78/84: DP signed extrema   -73,   +73 = -+(73)
+PASS  2 B = 78/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 78/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 79/84 is feasible
+PASS  2 B = 79/84: the two witnesses are reversals of each other
+PASS  2 B = 79/84: DP signed extrema   -75,   +75 = -+(75)
+PASS  2 B = 79/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 79/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 80/84 is feasible
+PASS  2 B = 80/84: the two witnesses are reversals of each other
+PASS  2 B = 80/84: DP signed extrema   -77,   +77 = -+(77)
+PASS  2 B = 80/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 80/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 81/84 is feasible
+PASS  2 B = 81/84: the two witnesses are reversals of each other
+PASS  2 B = 81/84: DP signed extrema   -79,   +79 = -+(79)
+PASS  2 B = 81/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 81/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 82/84 is feasible
+PASS  2 B = 82/84: the two witnesses are reversals of each other
+PASS  2 B = 82/84: DP signed extrema   -81,   +81 = -+(81)
+PASS  2 B = 82/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 82/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 83/84 is feasible
+PASS  2 B = 83/84: the two witnesses are reversals of each other
+PASS  2 B = 83/84: DP signed extrema   -83,   +83 = -+(83)
+PASS  2 B = 83/84: the DP witness IS floor(n rho + B)
+PASS  2 B = 83/84: its increments are the rational mechanical word of phase B
+PASS  2 B = 84/84 is feasible
+PASS  2 B = 84/84: the two witnesses are reversals of each other
+PASS  2 B = 84/84 (beyond the proved range): DP   +83 <= formula 85
+PASS  2 B = 85/84 is feasible
+PASS  2 B = 85/84: the two witnesses are reversals of each other
+PASS  2 B = 85/84 (beyond the proved range): DP   +85 <= formula 87
+PASS  2 the table carries exactly one row per (k, N, B) over all 44 levels
+PASS  2 and the rows are sorted by increasing budget
+
+   representative levels
+      B = 42/84 = 1/2   signed extrema -1, +1   formula 1
+      B = 63/84 = 3/4   signed extrema -43, +43   formula 43
+      B = 83/84 = 83/84   signed extrema -83, +83   formula 83
+PASS  2 B = 1/2 gives signed extrema -1, +1
+PASS  2 B = 3/4 gives signed extrema -43, +43
+PASS  2 B = 83/84 gives signed extrema -83, +83
+
+== 2b. the boundary, OUTSIDE the proved range B < 1 ==
+      B = 82/84 = 0.9762  DP   -81/  +81   formula   +81   proved range: True    published feasible False  published optimal False
+      B = 83/84 = 0.9881  DP   -83/  +83   formula   +83   proved range: True    published feasible True   published optimal True
+      B = 84/84 = 1.0000  DP   -83/  +83   formula   +85   proved range: False   published feasible True   published optimal True
+      B = 85/84 = 1.0119  DP   -85/  +85   formula   +87   proved range: False   published feasible True   published optimal False
+PASS  2b the published 84-slot word is NOT feasible at B = 82/84
+PASS  2b it first becomes feasible at B = 83/84
+PASS  2b and attains the signed minimum -83 at B = 83/84
+PASS  2b and attains the signed minimum -83 at B = 84/84
+PASS  2b at B = 1 the maximum absolute contrast is still 83, where the formula would say 85
+PASS  2b at B = 85/84 it becomes 85, and the published word is no longer optimal
+      So the published word is optimal exactly on [83/84, 85/84), which straddles the
+      boundary B = 1 of the proved formula; the rows at 84/84 and 85/84 are NUMERICAL
+      results of the dynamic program, not consequences of the theorem.  This section
+      re-checks the two boundary levels explicitly and appends no table rows: every
+      level already has exactly one row from section 2.
+
+== 3. uniqueness, including the degenerate case ==
+PASS  3 at B = 83/84 the unique signed minimiser is the published word
+PASS  3 and the unique signed maximiser is its reversal
+PASS  3 the maximum absolute contrast is positive, so both optimise |Delta|
+
+   odd N: on [(N-1)/2N, (N+1)/2N) EXACTLY ONE schedule is admissible
+PASS  3 (k,N)=(3,7) at B=3/7: signed extrema are both 0
+PASS  3 (k,N)=(3,7) at B=3/7: both witnesses are the SAME word, and it is its own reversal
+PASS  3 (k,N)=(3,7) at B=3/7: exactly one admissible schedule exists
+PASS  3 (k,N)=(3,7) at B=1/2: signed extrema are both 0
+PASS  3 (k,N)=(3,7) at B=1/2: both witnesses are the SAME word, and it is its own reversal
+PASS  3 (k,N)=(3,7) at B=1/2: exactly one admissible schedule exists
+PASS  3 (k,N)=(3,7) at the OPEN upper endpoint B=4/7 the contrast opens to 2, so the interval is half-open
+      (k,N) = ( 3,  7):  sole word on [3/7    , 4/7    ) = 0101010     at B = 4/7 extrema open to -2, +2
+PASS  3 (k,N)=(2,5) at B=2/5: signed extrema are both 0
+PASS  3 (k,N)=(2,5) at B=2/5: both witnesses are the SAME word, and it is its own reversal
+PASS  3 (k,N)=(2,5) at B=2/5: exactly one admissible schedule exists
+PASS  3 (k,N)=(2,5) at B=1/2: signed extrema are both 0
+PASS  3 (k,N)=(2,5) at B=1/2: both witnesses are the SAME word, and it is its own reversal
+PASS  3 (k,N)=(2,5) at B=1/2: exactly one admissible schedule exists
+PASS  3 (k,N)=(2,5) at the OPEN upper endpoint B=3/5 the contrast opens to 2, so the interval is half-open
+      (k,N) = ( 2,  5):  sole word on [2/5    , 3/5    ) = 01010     at B = 3/5 extrema open to -2, +2
+PASS  3 (k,N)=(41,65) at B=32/65: signed extrema are both 0
+PASS  3 (k,N)=(41,65) at B=32/65: both witnesses are the SAME word, and it is its own reversal
+PASS  3 (k,N)=(41,65) at B=32/65: exactly one admissible schedule exists
+PASS  3 (k,N)=(41,65) at B=1/2: signed extrema are both 0
+PASS  3 (k,N)=(41,65) at B=1/2: both witnesses are the SAME word, and it is its own reversal
+PASS  3 (k,N)=(41,65) at B=1/2: exactly one admissible schedule exists
+PASS  3 (k,N)=(41,65) at the OPEN upper endpoint B=33/65 the contrast opens to 2, so the interval is half-open
+      (k,N) = (41, 65):  sole word on [32/65  , 33/65  ) = 1011010110110101101101...  at B = 33/65 extrema open to -2, +2
+PASS  3 (k,N)=(12,19) at B=9/19: signed extrema are both 0
+PASS  3 (k,N)=(12,19) at B=9/19: both witnesses are the SAME word, and it is its own reversal
+PASS  3 (k,N)=(12,19) at B=9/19: exactly one admissible schedule exists
+PASS  3 (k,N)=(12,19) at B=1/2: signed extrema are both 0
+PASS  3 (k,N)=(12,19) at B=1/2: both witnesses are the SAME word, and it is its own reversal
+PASS  3 (k,N)=(12,19) at B=1/2: exactly one admissible schedule exists
+PASS  3 (k,N)=(12,19) at the OPEN upper endpoint B=10/19 the contrast opens to 2, so the interval is half-open
+      (k,N) = (12, 19):  sole word on [9/19   , 10/19  ) = 1011010110110101101     at B = 10/19 extrema open to -2, +2
+      So the degenerate case is not 'every schedule ties' -- there is nothing to tie
+      with.  The single admissible word uniquely optimises both signed objectives
+      and |Delta|.
+
+== 3b. independent exhaustive check, k = 3, N = 7 ==
+PASS  3b enumerated all 35 words with three high pulses in seven slots
+PASS  3b B = 3/7: the only admissible word is 0101010
+PASS  3b B = 3/7: its signed contrast is 0 and it is its own reversal
+PASS  3b B = 3/7: brute force over 35 words agrees with the dynamic program
+      B = 3/7 :  1 of 35 admissible, signed extrema +0, +0
+PASS  3b B = 1/2: the only admissible word is 0101010
+PASS  3b B = 1/2: its signed contrast is 0 and it is its own reversal
+PASS  3b B = 1/2: brute force over 35 words agrees with the dynamic program
+      B = 1/2 :  1 of 35 admissible, signed extrema +0, +0
+PASS  3b B = 4/7: at the open upper endpoint the signed extrema become -2 and +2
+PASS  3b B = 4/7: brute force over 35 words agrees with the dynamic program
+      B = 4/7 :  4 of 35 admissible, signed extrema -2, +2
+
+== 4. the general statement, odd and even N ==
+PASS  4 (k,N)=(12,19): at B_min = 9/19 the maximum is 0
+PASS  4 (k,N)=(12,19): at B = (N-1)/N the maximum is N-1 = 18
+PASS  4 (k,N)=(12,19): the witness is floor(n rho + B)
+      (k,N) = (12, 19)  N odd   B_min = 9/19     max|Delta| at B_min =  0   at (N-1)/N =  18
+PASS  4 (k,N)=(41,65): at B_min = 32/65 the maximum is 0
+PASS  4 (k,N)=(41,65): at B = (N-1)/N the maximum is N-1 = 64
+PASS  4 (k,N)=(41,65): the witness is floor(n rho + B)
+      (k,N) = (41, 65)  N odd   B_min = 32/65    max|Delta| at B_min =  0   at (N-1)/N =  64
+PASS  4 (k,N)=(5,8): at B_min = 1/2 the maximum is 1
+PASS  4 (k,N)=(5,8): at B = (N-1)/N the maximum is N-1 = 7
+PASS  4 (k,N)=(5,8): the witness is floor(n rho + B)
+      (k,N) = ( 5,  8)  N even  B_min = 1/2      max|Delta| at B_min =  1   at (N-1)/N =   7
+PASS  4 (k,N)=(3,7): at B_min = 3/7 the maximum is 0
+PASS  4 (k,N)=(3,7): at B = (N-1)/N the maximum is N-1 = 6
+PASS  4 (k,N)=(3,7): the witness is floor(n rho + B)
+      (k,N) = ( 3,  7)  N odd   B_min = 3/7      max|Delta| at B_min =  0   at (N-1)/N =   6
+PASS  4 (k,N)=(2,5): at B_min = 2/5 the maximum is 0
+PASS  4 (k,N)=(2,5): at B = (N-1)/N the maximum is N-1 = 4
+PASS  4 (k,N)=(2,5): the witness is floor(n rho + B)
+      (k,N) = ( 2,  5)  N odd   B_min = 2/5      max|Delta| at B_min =  0   at (N-1)/N =   4
+PASS  4 (k,N)=(7,12): at B_min = 1/2 the maximum is 1
+PASS  4 (k,N)=(7,12): at B = (N-1)/N the maximum is N-1 = 11
+PASS  4 (k,N)=(7,12): the witness is floor(n rho + B)
+      (k,N) = ( 7, 12)  N even  B_min = 1/2      max|Delta| at B_min =  1   at (N-1)/N =  11
+PASS  4 (k,N)=(9,16): at B_min = 1/2 the maximum is 1
+PASS  4 (k,N)=(9,16): at B = (N-1)/N the maximum is N-1 = 15
+PASS  4 (k,N)=(9,16): the witness is floor(n rho + B)
+      (k,N) = ( 9, 16)  N even  B_min = 1/2      max|Delta| at B_min =  1   at (N-1)/N =  15
+      N even -> B_min = 1/2 and the maximum there is 1; N odd -> B_min = (N-1)/(2N)
+      and the maximum there is 0.
+
+== 5. rational mechanical words versus the irrational prefix ==
+PASS  5 at N = 84 the phase-83/84 rational word, the Christoffel word w_{53,84} and the
+PASS     prefix 1c_beta[0:84] of the irrational word all coincide
+PASS  5 at N = 65 they do NOT: 1c_beta[0:65] carries 42 ones against the 41 of w_{41,65}
+      The theorem is about the rational family, one word per phase B.  The original
+      horizon experiment used prefixes of the irrational word 1c_beta; the two agree
+      at odd convergent index and part company at even index.
+
+298 checks, all passed.
+wrote balance_table.csv
+
 ################ figure.py
 wrote figure.png
+################ balance_figure.py
+wrote balance-figure.png
 
 ========================================================================
-HORIZON CLOCK (release candidate): 65 / 65 checks passed
+HORIZON CLOCK (release candidate): 363 / 363 checks passed
 ========================================================================
