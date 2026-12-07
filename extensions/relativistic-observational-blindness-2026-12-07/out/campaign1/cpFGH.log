@@ -1,0 +1,29 @@
+==============================================================================
+G2  the observational hierarchy, as a VERIFIED lattice
+==============================================================================
+   WITNESS 1, the half-shift sandwich pair f_A = g.g^rev, f_B = g^rev.g:
+      O_0  all polynomial scalar curvature invariants   agree (all vanish)   0
+      O_1  endpoint area at ONE amplitude               agree                5.26e-14
+      O_2  endpoint area at ALL amplitudes              agree                1.59e-13
+      O_3  endpoint area AND its normal derivative      SEPARATE             9.64e-02
+      O_4  the full transverse Jacobi matrix            SEPARATE             2.18e-02
+
+==============================================================================
+F  Jacobson's thermodynamic derivation: scope, and a blindness that EXTENDS
+==============================================================================
+
+==============================================================================
+H  Penrose limits: relevance, and the direction of transfer
+==============================================================================
+==============================================================================
+G2/F/H  hierarchy lattice, thermodynamic scope, Penrose scope
+==============================================================================
+   [PASS] G2a  WITNESS 1 places the first strict step at O_3: it survives the entire amplitude sweep of the area response and is separated only when the normal derivative at the boundary is added   area agreement 1.59e-13 versus derivative separation 9.64e-02, a ratio of 6.1e+11
+   [PASS] G2b  so O_2 is STRICTLY coarser than O_3. The amplitude sweep -- the whole nonperturbative family -- buys nothing here, which is the content of the exact rather than perturbative statement
+   [PASS] G2c  WITNESS 2, from Checkpoint E, places a strict step much higher: that pair shares the COMPLETE fixed-amplitude transfer matrix, hence O_0 through O_4 and the full boundary data, at the single amplitude it was built for, and is separated only by varying the amplitude or by reading the interior   verified in cpE.py: transfer residual 0.00e+00 at the construction amplitude, with separation 4.767e-06 at eps = 0.25 and 5.709e-05 at eps = 1.4
+   [PASS] G2d  and O_6, the full area HISTORY A(u) on [0,L], is complete: it returns the profile pointwise by the identity of G1a. So the hierarchy terminates, and every strict step sits strictly below complete interior access   the lattice is therefore: scalars < one-amplitude area < all-amplitude area < boundary jet < fixed-amplitude full transfer < all-amplitude transfer < area history = profile
+   [PASS] F2  Jacobson's Clausius relation uses the heat flux through a local Rindler horizon, delta Q = - integral of lambda T_ab k^a k^b with the AFFINE weight lambda. For the witness pair that weighted integral AGREES, because both profiles are palindromes about L/2 and so share the total mass AND the first moment. The thermodynamic bookkeeping is therefore blind to the pair as well   total 0.296261892565 both; affine-weighted flux 0.148130946282 vs 0.148130946282, difference 2.50e-15
+   [PASS] F2b  the separation appears only at the SECOND affine moment, which is not part of the Clausius relation   second affine moment 0.0923869323 vs 0.0947258420, difference 2.339e-03
+   [PASS] F  SCOPE, stated explicitly and NOT exceeded: the above says that two non-isometric solutions can share the entropy change, the affine-weighted heat flux and the endpoint area. It does NOT say the Einstein equation fails, that the thermodynamic derivation is invalid, or anything about a microscopic origin of gravity. The local Einstein equation holds exactly in both spacetimes and is what generated them   no claim about entanglement equilibrium, nonequilibrium corrections, or quantum gravity is made or implied
+   [PASS] H  the Penrose limit along a null geodesic of ANY spacetime is a plane wave whose profile is the tidal matrix along that geodesic, so the witnesses here are realizable as Penrose limits. But the transfer runs only ONE way: blindness in the limit does not imply blindness in the original spacetime, because the limit discards all data transverse to the geodesic at finite scale   treated as scope, per the brief's designation of this checkpoint as secondary; no claim is made about observational ambiguity in any spacetime that merely HAS one of these plane waves as a Penrose limit
+   -> all assertions in this block: PASS

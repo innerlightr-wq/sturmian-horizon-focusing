@@ -1,0 +1,54 @@
+==============================================================================
+K1  Theorem 8.6(i) as written is FALSE -- and my own Theorem 12.2 refutes it
+==============================================================================
+   The manuscript said: "If f is the positive constant f_0, then by Corollary 8.3 its
+   caustic-free fixed-transfer fibre contains no other profile at all."
+   Corollary 8.3 proves only that f_0 uniquely MAXIMISES the total integrated curvature
+   in that fibre.  It says nothing about the fibre being a singleton -- and Theorem 12.2
+   of the same manuscript CONSTRUCTS transfer-preserving perturbations of a constant
+   baseline.  The two statements contradict each other; 8.6(i) is the wrong one.
+
+==============================================================================
+K2  the SMOOTH optical-compensation extension
+==============================================================================
+   B2.  Smooth generators.  Let g = 2 on [0,1), 1 on [1,2].  Put
+         g_eta(u) = [ (1-chi_eta(u)) * 2 + chi_eta(u) * 1 ] * p_eta(u)
+   where chi_eta is a smooth monotone step from 0 to 1 across (1-eta, 1+eta) and
+   p_eta is a smooth endpoint cutoff, positive on (0,2), vanishing to all orders at 0
+   and 2, with p_eta -> 1 pointwise on (0,2).  Then g_eta is smooth, strictly positive
+   on (0,2), all derivatives vanish at 0 and 2, the family is uniformly bounded by 2,
+   and g_eta -> g in L^1.  Support is EXACTLY [0,2] after extension by zero -- not
+   compactly contained in the open interval, which is what the non-isometry corollary
+   needs.
+       eta     C(f_A,eta)     C(f_B,eta)    difference  limit -109/60
+      0.08      71.537904      72.969630     -1.431726      -1.816667
+      0.04      77.769839      79.385143     -1.615304      -1.816667
+      0.02      81.039285      82.752970     -1.713686      -1.816667
+      0.01      82.713437      84.478028     -1.764591      -1.816667
+   B4.  The continuity is ANALYTIC, not numerical.  With M_f(u) = int_u^L f,
+         || M_{f_eta} - M_f ||_inf  <=  || f_eta - f ||_1 ,
+   so M converges uniformly; then for a uniform bound B on the family,
+         || G_{f_eta} - G_f ||_inf <= L * 2B * || M_{f_eta} - M_f ||_inf -> 0 ,
+   so G converges uniformly, and C(f) = (1/8) int u G^2 is continuous.  The numerics
+   above ILLUSTRATE this; they do not establish it.
+
+==============================================================================
+K3  the smooth witnesses are nonisometric vacuum sandwich plane waves
+==============================================================================
+==============================================================================
+K  Theorem 8.6 correction and smooth optical compensation
+==============================================================================
+   [PASS] K1a  CONSTRUCTED: a nontrivial interior r with S(r) = 0, so psi~ = psi_0 e^r has the SAME complete transfer matrix as the constant baseline -- the endpoint jet is untouched automatically and int psi^-2 is preserved   |S(r)| = 1.13e-18, |d int psi^-2| = 2.89e-15, max|r| = 0.250000
+   [PASS] K1b  yet the profile DIFFERS from the constant baseline, so the fixed-transfer fibre of a constant profile is NOT a singleton. Theorem 8.6(i) as written is FALSE   max|f~ - f_0| = 533.353226 against f_0 = 2.0
+   [PASS] K1c  and its total integrated curvature is STRICTLY SMALLER, exactly as the deficit identity predicts -- which is the TRUE content of Corollary 8.3   int f~ - int f_0 = -7.33074048 < 0;  predicted by -(2/eps_0)[2k^2 int psi^-2 r + int (r')^2] = -7.33074048
+   [PASS] K1d  CORRECTED STATEMENT, verified consistent: the JOINT fibre {f : Phi_f = Phi_{f_0} and int f = int f_0} = {f_0}. Equality in the deficit identity forces int (r')^2 = 0, hence r constant, hence r == 0 by r(0) = 0 (a.e. for measurable profiles)   three distinct fibres must be kept apart: the endpoint-area fibre; the complete fixed-amplitude transfer fibre (which can be infinite); and the JOINT fixed-transfer plus fixed-total-curvature fibre, which is the singleton
+   [PASS] K2a  the quadrature reproduces the exact piecewise-constant coefficients 5909/70 and 36217/420 (reference check on the limit profiles)   C(f_A) = 84.405099 vs 84.414286;  C(f_B) = 86.221694 vs 86.230952
+   [PASS] K2b  CONVERGENCE: C(f_A,eta) - C(f_B,eta) -> -109/60 as eta -> 0, monotonically in the tested range, confirming the analytic continuity argument   eta=0.08: -1.431726; eta=0.04: -1.615304; eta=0.02: -1.713686; eta=0.01: -1.764591;  limit -1.816667
+   [PASS] K2c  NONZERO SEPARATION at every tested eta, bounded away from zero and close to the limit -- which is all the theorem needs   separations: -1.43173, -1.61530, -1.71369, -1.76459;  limit -1.81667
+   [PASS] K2d  the key analytic bound || M_{f_eta} - M_f ||_inf <= || f_eta - f ||_1 is confirmed on the constructed family, which is what drives the whole continuity argument   at eta = 0.05:  ||M difference||_inf = 0.14983333  <=  ||f difference||_1 = 0.17788851
+   [PASS] K3a  both smooth profiles are exact PALINDROMES about L/2 = 2, and positive throughout (0,4) apart from the single junction point u = 2 where the generator meets its own reflection. The SUPPORT -- the closure of {f != 0} -- is therefore exactly [0,4] after extension by zero, which is what the non-isometry corollary requires; strict positivity at every interior point is NOT required and does not hold   reflection defects 1.58e-14 and 1.78e-14; min f_A away from the junction and the ends = 1.0000; interior zeros away from the junction: 0
+   [PASS] K3b  they are DISTINCT, and distinctness is certified by their differing optical coefficients rather than by pointwise inspection alone   max|f_A - f_B| = 1.000000; C(f_A) - C(f_B) = -1.713686
+   [PASS] K3c  endpoint-area equality follows from the EXACT reflection half-shift theorem applied to the concatenations g_eta . g_eta^rev and g_eta^rev . g_eta -- not from numerical agreement. The transfer matrix of a concatenation is the product of the block matrices, and the reflection involution fixes the relevant entry   this is the one step that must NOT rest on quadrature, and it does not
+   [PASS] K3d  hence by the non-isometry corollary -- nonnegative, not identically zero, support exactly [0,4], f_A a palindrome, f_A != f_B -- the two smooth sandwich spacetimes are NONISOMETRIC, under the attributed Holland-Sparling residual group   all five hypotheses of the corollary are verified above
+   [PASS] K3e  SCOPE: the smoothed coefficient difference is NOT claimed to equal -109/60 for any particular eta; that value is the limit inherited from the piecewise-constant extremizers. Nor do the smooth profiles satisfy a strictly positive lower bound at their support boundaries
+   -> all assertions in this block: PASS

@@ -190,6 +190,33 @@ centroid marked against the window midpoint.
 
 ## Extension: horizon observational blindness (2026-12-06)
 
+## Extension: relativistic observational ambiguity (v1.1.0)
+
+`extensions/relativistic-observational-blindness-2026-12-07/` carries
+*Sharp Boundary Observational Ambiguity in Exact Relativistic Plane Waves: Ricci
+Focusing, Weyl Curvature, and Gravitational Memory* (27 pages), archived at
+[doi:10.5281/zenodo.24950033](https://doi.org/10.5281/zenodo.24950033).
+
+It takes the finite-window focusing model into general relativity: the shortcut
+Raychaudhuri equation is realized as an exact Einstein spacetime twice over — as
+conformally flat null radiation and as a Ricci-flat vacuum wave — and the blindness is
+then measured against that geometry. The two headline results are an **optical
+compensation theorem** (distinct profiles sharing the complete endpoint-area response
+while their weighted shear and expansion contributions differ and compensate exactly, with
+`S_A − S_B = +(109/60)ε⁴ + O(ε⁶)` for an explicit pair) and a **quantitative curvature
+rigidity theorem** (the positive constant affine curvature profile uniquely maximizes
+total integrated curvature on its caustic-free fixed-transfer fibre, with an exact
+nonnegative deficit identity and a Poincaré bound on `log(ψ/ψ₀)`).
+
+Start at
+[`extensions/relativistic-observational-blindness-2026-12-07/README.md`](extensions/relativistic-observational-blindness-2026-12-07/README.md),
+or go straight to
+[`manuscript/main.pdf`](extensions/relativistic-observational-blindness-2026-12-07/manuscript/main.pdf).
+
+This extension is additive. It does not modify the original model or the
+`horizon-observational-blindness-2026-12-06` extension, and nothing in either is
+retracted.
+
 `extensions/horizon-observational-blindness-2026-12-06/` is **additive**: the
 first-order results above, their scripts, `figure.png` and `run.log` are unchanged, and
 nothing in the extension revises a published claim.
@@ -231,7 +258,7 @@ This notice covers only material owned by the author of this repository.
 |---|---|
 | source code and scripts — `predict.py`, `verify.py`, `figure.py`, `model.py`, `words.py`, `run_all.sh`, `.gitignore`, `CITATION.cff` | **MIT** (`LICENSE`) |
 | documentation, figures and tables — `README.md`, `figure.png`, `predictions.csv`, `comparison.csv`, `run.log` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
-| extension **source code** — everything under `extensions/horizon-observational-blindness-2026-12-06/code/` and `lean/` | **MIT** (`LICENSE`) |
+| extension **source code** — everything under `extensions/horizon-observational-blindness-2026-12-06/code/` and `lean/`, and under `extensions/relativistic-observational-blindness-2026-12-07/code/` and `lean/` | **MIT** (`LICENSE`) |
 | extension **manuscript, documentation and author-owned research data** — `manuscript/`, `docs/`, `certificates/`, `out/`, `README.md`, `REPRODUCIBILITY.md`, `SHA256SUMS.txt` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
 
 Copyright © 2026 Elias De Jesús.

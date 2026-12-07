@@ -1,0 +1,1745 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Sharp Boundary Observational Ambiguity in Exact Relativistic Plane Waves:
+            Ricci Focusing, Weyl Curvature, and Gravitational Memory},
+  pdfauthor={Elias De Jesus},
+  pdfsubject={General relativity; plane wave spacetimes; observational ambiguity},
+  pdfkeywords={plane waves; pp-waves; Raychaudhuri; optical scalars; gravitational
+               memory; Krein string; transfer matrix; rigidity}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{scope}[theorem]{Scope}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\e}[1]{\times 10^{#1}}
+
+\title{\textbf{Sharp Boundary Observational Ambiguity in Exact Relativistic
+Plane Waves: Ricci Focusing, Weyl Curvature, and Gravitational Memory}}
+\author{Elias De Jes\'us\\
+\small Independent Researcher\\
+\small ORCID: \href{https://orcid.org/0009-0007-0190-9143}{0009-0007-0190-9143}\\
+\small Archived at \href{https://doi.org/10.5281/zenodo.24950033}%
+{doi:10.5281/zenodo.24950033}\ \ (concept
+\href{https://doi.org/10.5281/zenodo.24950032}{10.5281/zenodo.24950032})}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We quantify, within exact plane-wave solutions of Einstein's field equations, the gap
+between what two cross-sections of a null-radiation spacetime can carry and what an
+interior history can. Two results are central. First, an \emph{optical compensation}
+theorem: distinct nonnegative curvature profiles can produce identical complete
+endpoint-area responses while their weighted integrated shear and expansion contributions
+\emph{differ}, the differences compensating exactly---for an explicit piecewise-constant
+pair, $S_A-S_B=-(E_A-E_B)=+\tfrac{109}{60}\varepsilon^4+O(\varepsilon^6)$, computed in
+exact rational arithmetic, and surviving smoothing, so that it occurs among genuinely
+smooth non-isometric vacuum sandwich waves. Second, a \emph{quantitative rigidity}
+theorem: throughout its caustic-free fixed-amplitude transfer fibre the positive constant
+curvature \emph{profile} uniquely maximizes the total integrated curvature---so the
+\emph{joint} fixed-transfer and fixed-total-curvature fibre is a single point, while the
+fixed-transfer fibre alone need not be--- with the exact deficit identity
+$\tfrac{\varepsilon_0}{2}\int(f_0-f)=\int(r')^2+k^2\int(e^{-2r}-1+2r)/\psi_0^2$ for
+$r=\log(\psi/\psi_0)$, whence
+$\int(f_0-f)\ge(2\pi^2/\varepsilon_0L^2)\int(\log(\psi/\psi_0))^2$; by contrast a suitable
+smooth nonconstant baseline admits families of arbitrarily large finite dimension
+preserving both the transfer matrix and the total curvature. We further prove that the
+isotropic Ricci and fixed-polarization vacuum endpoint observers induce \emph{identical}
+equivalence relations on bounded measurable nonnegative profiles, so every sharp ambiguity
+modulus of the antecedent work transfers to the vacuum setting, and we identify the exact
+failure mode on sign-indefinite profiles; that the complete amplitude-resolved endpoint
+Jacobi matrix is \emph{equivalent} to the scalar amplitude-resolved area, not complete;
+that the complete interior area trajectory determines the fixed-polarization Weyl profile
+uniquely on a caustic-free interval, as a third-order functional of the area history; and
+that the resulting observational hierarchy is a partial, not total, order, with analytic
+witnesses on both sides of an incomparable pair. Throughout, the residual Brinkmann
+isometry group is attributed to Holland and Sparling, whose companion theorem establishes
+a separate and broader obstruction to Borel classification of plane waves; and the growth
+and factorization input to the fibre theorem is attributed to classical Krein-string
+theory.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+\section{Introduction and principal results}
+
+\subsection{The governing question}
+
+A collective geometric response may be exactly predictable while concealing a great deal
+about the curvature distribution that produced it. Whether the concealed information is
+recoverable depends on the \emph{observation geometry}: on which projection of the
+geometry the observer has access to, and on what structural constraints the admissible
+physical domain carries.
+
+The antecedent of this paper \cite{DeJesus2026} established that phenomenon for a boundary
+value problem,
+\begin{equation}\label{eq:shortcut}
+  \psi'' = -\frac{\varepsilon}{2} f(u)\,\psi \quad\text{on } [0,L],
+  \qquad \psi(L)=1,\quad \psi'(L)=0,
+\end{equation}
+with endpoint area response $\Delta A_f(\varepsilon) = 1-\psi_f(0;\varepsilon)^2$: two
+distinct nonnegative profiles can produce the \emph{same} response at every amplitude
+$\varepsilon$, not merely to some perturbative order, and the maximal discrepancy in the
+second curvature moment compatible with that coincidence was computed exactly.
+
+That is a statement about an ordinary differential equation. The present paper asks what
+it becomes in general relativity, and the answer is more structured than a simple
+transfer. Our results fall into three groups: a \emph{negative} group identifying what
+boundary data cannot see, a \emph{positive} group identifying what suffices, and a
+\emph{rigidity} group identifying when the negative phenomenon cannot occur at all.
+
+\subsection{What is attributed, stated first}
+
+Two prior results bound the originality of this paper and are stated before our own, so
+that no reader has to reconstruct the boundary.
+
+First, the residual coordinate freedom of the Brinkmann form---which is what converts a
+statement about coordinate profiles into a statement about spacetimes---is classified by
+Holland and Sparling \cite[Thm.~7]{HollandSparling2024}: two Brinkmann plane waves are
+isometric if and only if their profiles are related by an affine reparametrization of the
+null coordinate together with a constant rotation, in the precise form recalled as
+Theorem~\ref{thm:HS} below. We re-derive the specialization we need, symbolically and
+independently, in \S\ref{sec:noniso}, but we claim no priority for it.
+
+Second, the \emph{same} paper \cite[Thm.~8]{HollandSparling2024} proves that plane-wave
+isometry admits \emph{no complete Borel invariant at all}: there is no Borel measurable
+map into a Polish space whose level sets are the isometry classes. The witnesses are
+vacuum families encoding the Bernoulli shift, following the incompleteness theorems of
+Panagiotopoulos, Sparling and Christodoulou \cite{PSC2023}. That is a separate and broader
+classification result, and the qualitative claim ``plane waves are not classifiable by
+observables'' belongs to that line of work rather than here. We do \emph{not} assert that
+it logically subsumes the observer-specific statements of this paper: a Borel
+non-classifiability theorem about the isometry \emph{relation} does not by itself say which
+explicitly specified observable fails on which explicit pair, by how much, or what
+suffices instead. The two are complementary rather than nested.
+
+What we contribute is the quantitative and constructive complement: \emph{which}
+explicitly specified observables fail, on \emph{which} explicit pairs, by \emph{how
+much}, which memory components survive, when the failure is impossible, and what
+observation geometry suffices instead.
+
+Third, the growth, zero-positivity and genus-zero factorization properties of the
+characteristic function used in \S\ref{sec:fibre} are classical Krein-string theory
+\cite{Krein,Tourigny2011}; only the final step of Theorem~\ref{thm:fibre} is ours.
+
+\subsection{Principal results}
+
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:fibre}} (fibre equivalence). On the class of bounded
+measurable $f$ with $0\le f\le a$, not a.e.\ zero, the isotropic Ricci endpoint observer
+$O_R(f)=P_f^2$ and the fixed-polarization vacuum endpoint observer
+$O_W(f)=P_f(z)P_f(-z)$ satisfy
+\[
+  O_R(f)=O_R(g) \iff P_f = P_g \iff O_W(f)=O_W(g).
+\]
+Consequently every sharp ambiguity modulus of \cite{DeJesus2026} transfers verbatim to the
+vacuum observer. On sign-indefinite profiles the theorem is \emph{false}, and we exhibit
+the mechanism: $O_W(f)=O_W(-f)$ identically.
+
+\item \textbf{Theorem~\ref{thm:recon}} (interior reconstruction). For fixed
+$\varepsilon>0$ and $f\ge 0$, the complete interior area trajectory determines the
+fixed-polarization Weyl profile uniquely on a caustic-free interval, by
+$f=-(A\delta)'/(\varepsilon A)$ with $\delta=+\sqrt{-2\theta'-\theta^2}$. Writing it with
+$(A\delta)'$ rather than $\delta'+\theta\delta$ avoids division by $\delta$, so terminal
+null intervals cause no breakdown.
+
+\item \textbf{Theorem~\ref{thm:comp}} (optical compensation). Distinct nonnegative
+profiles can share the complete endpoint-area response while their weighted integrated
+shear and expansion contributions differ, compensating exactly. For $f_A=(2,1,1,2)$ and
+$f_B=(1,2,2,1)$ on four unit intervals, $[\varepsilon^4]E_A=\tfrac{5909}{70}$,
+$[\varepsilon^4]E_B=\tfrac{36217}{420}$ and
+$S_A-S_B=-(E_A-E_B)=+\tfrac{109}{60}\varepsilon^4+O(\varepsilon^6)$. By
+\textbf{Corollary~\ref{cor:smooth}} the phenomenon survives smoothing: there are smooth,
+nonnegative, compactly supported profiles defining \emph{non-isometric} vacuum sandwich
+plane waves with identical amplitude-resolved endpoint-area responses and individually
+different weighted optical contributions.
+
+\item \textbf{Theorem~\ref{thm:deficit}} (exact curvature deficit) with
+\textbf{Corollaries~\ref{thm:rigid}} and \textbf{\ref{cor:poincare}}, and
+\textbf{Theorem~\ref{thm:dich}} (dichotomy). Throughout its caustic-free fixed-amplitude
+transfer fibre---with \emph{no} support restriction on the perturbation, the boundary
+values of $r=\log(\psi/\psi_0)$ vanishing as a consequence of the hypotheses---the
+positive constant-curvature profile uniquely maximizes the total integrated curvature,
+with an exact nonnegative deficit identity and the quantitative consequence
+$\int(f_0-f)\ge(2\pi^2/\varepsilon_0L^2)\int r^2$. A suitable smooth nonconstant baseline,
+by contrast, admits families of arbitrarily large finite dimension. The separating
+criterion is $(\psi''\psi-(\psi')^2)'=-\tfrac{\varepsilon_0}{2}f'\psi^2$.
+
+\item \textbf{Proposition~\ref{prop:memory}} (memory decomposition). The published
+observable is exactly one entry of a unimodular transfer matrix. For palindromic
+witnesses the fixed-cut displacement is \emph{also} blind, and unimodularity then forces
+the off-diagonal product to be shared; velocity memory separates the pair.
+
+\item \textbf{Proposition~\ref{prop:O2O4}} and \textbf{Theorem~\ref{thm:partial}} (the
+corrected hierarchy). The complete amplitude-resolved endpoint Jacobi matrix is
+\emph{equivalent} to the scalar amplitude-resolved endpoint area, $O_2\equiv O_4$, and
+neither is injective; the genuinely complementary observer is
+$O_{10}:\varepsilon\mapsto(P_f(\varepsilon),\psi_f'(0;\varepsilon))$. The all-amplitude
+endpoint area and the single-amplitude full transfer matrix are \emph{incomparable}, with
+analytic witnesses on both sides.
+\end{itemize}
+
+\subsection{Verification}
+
+The evidence supporting this paper is of five distinct kinds, kept apart throughout.
+(i) \emph{Analytical proofs}, given in the text: Theorems~\ref{thm:fibre},
+\ref{thm:comp}, \ref{thm:deficit}, \ref{thm:recon}, \ref{thm:dich}, \ref{thm:partial}
+and their corollaries. (ii) \emph{Symbolic identity checks} in \texttt{sympy}, for every
+curvature and optical identity. (iii) \emph{Exact rational verification} over $\QQ$, for
+the compensation coefficients, the discrete fibre partitions and the discrete energy
+identity. (iv) \emph{Numerical evidence}, used only for witness construction and for
+conditioning measurements, never to establish an identity. (v) \emph{Lean formalization of
+selected algebraic components}---fifteen theorems, core only, no Mathlib, zero
+\texttt{sorry}, with an inlined axiom audit. See \S\ref{sec:repro}.
+
+%=====================================================================
+\section{Exact null-radiation and vacuum realizations}\label{sec:exact}
+
+\subsection{The isotropic (null-radiation) realization}
+
+Take the Rosen form
+\begin{equation}\label{eq:rosen}
+  \dd s^2 = -2\,\dd u\,\dd v + \psi(u)^2(\dd x^2+\dd y^2).
+\end{equation}
+
+\begin{proposition}\label{prop:rosen}
+For \eqref{eq:rosen} the only nonvanishing Ricci component is
+$R_{uu} = -2\psi''/\psi$; the scalar curvature vanishes, $R=0$; the Einstein tensor has
+the single component $G_{uu}=R_{uu}$; and the Weyl tensor vanishes identically.
+\end{proposition}
+
+All four statements are verified symbolically for general $\psi$. The vanishing of the
+Weyl tensor is worth emphasizing: \emph{the isotropic Rosen wave is conformally flat pure
+radiation, not a vacuum gravitational wave}, and the two must not be conflated.
+
+Imposing the field equation \eqref{eq:shortcut} gives $R_{uu} = \varepsilon f(u)$ exactly,
+hence
+\begin{equation}\label{eq:T}
+  T_{\mu\nu} = \frac{\varepsilon f(u)}{8\pi G}\,(\dd u)_\mu (\dd u)_\nu,
+\end{equation}
+null radiation. With $k=\dd u$ null and covariantly constant, conservation is automatic:
+$T=\Phi\,k\otimes k$ with $k$ parallel and $\Phi=\Phi(u)$ gives
+$\nabla^\mu T_{\mu\nu} = k_\nu (k^\mu\partial_\mu\Phi)=0$ because
+$k^\mu\partial_\mu = -\partial_v$.
+
+\begin{proposition}\label{prop:energy}
+For any causal $t$, $T_{\mu\nu}t^\mu t^\nu = \Phi\,(k\cdot t)^2$, and the trace vanishes.
+Hence the null, weak, strong and dominant energy conditions all hold \emph{if and only if}
+$\varepsilon f\ge 0$.
+\end{proposition}
+
+This is exactly the nonnegativity that the source class of \cite{DeJesus2026} already
+assumed, so physical admissibility costs nothing new.
+
+The equivalent Brinkmann form is
+\begin{equation}\label{eq:brink}
+  \dd s^2 = -2\,\dd u\,\dd V + \dd X^2+\dd Y^2
+  - \frac{\varepsilon}{2} f(u)\,(X^2+Y^2)\,\dd u^2,
+\end{equation}
+with the same single Ricci component, related to \eqref{eq:rosen} by
+$X=\psi x$, $Y=\psi y$, $V=v+\tfrac12\psi\psi'(x^2+y^2)$.
+
+\subsection{Notation: two null directions that must not be confused}
+
+We write
+\begin{align*}
+  k &= -\partial_v && \text{(covariantly constant null direction of the radiation)},\\
+  \ell &= \partial_u && \text{(affinely parametrized focusing tangent)},
+\end{align*}
+the latter evaluated on the axis $X=Y=0$. Every contraction of the curvature on $k$
+vanishes identically, in both classes considered here; this is verified and retained
+deliberately as a control. \emph{That zero must not be read as absence of curvature.} The
+tidal matrix a falling detector measures is built from $\ell$:
+\[
+  -R_{AuBu}\big|_{X=Y=0} = -\frac{\varepsilon f}{2}\,\delta_{AB}
+  \quad\text{(isotropic)},
+  \qquad
+  -\frac{\varepsilon f}{2}\,\mathrm{diag}(1,-1)
+  \quad\text{(vacuum)},
+\]
+nonzero and physically detectable in both cases.
+
+\subsection{Caustics are not singularities}
+
+At a caustic $\psi\to 0$ the transverse area $A=\psi^2$ vanishes and the expansion
+$\theta=(\log A)'$ diverges, but $R_{uu}=\varepsilon f$ remains finite and the Brinkmann
+profile \eqref{eq:brink}, in which $\psi$ does not appear, is unaffected. A caustic is a
+breakdown of the Rosen chart, not a curvature singularity.
+
+\subsection{The vacuum realization}
+
+Replacing $X^2+Y^2$ by $X^2-Y^2$ in \eqref{eq:brink} gives $R_{\mu\nu}=0$ identically with
+eight nonvanishing Weyl components. In Rosen form,
+$\dd s^2 = -2\dd u\dd v+\psi_+^2\dd x^2+\psi_-^2\dd y^2$ has the single Ricci component
+$R_{uu}=-(\psi_+''/\psi_+ + \psi_-''/\psi_-)$, which vanishes precisely for the vacuum
+pair
+\begin{equation}\label{eq:vacpair}
+  \psi_+'' = -\frac{\varepsilon}{2}f\psi_+, \qquad
+  \psi_-'' = +\frac{\varepsilon}{2}f\psi_-,
+\end{equation}
+i.e.\ $\psi_-(\varepsilon)=\psi_+(-\varepsilon)$. In the vacuum setting $f$ is the
+fixed-polarization Weyl tidal amplitude, \emph{not} matter stress.
+
+Both classes realize the same scalar focusing equation \eqref{eq:shortcut}, which is why
+the results of \cite{DeJesus2026} reach both; but they are different physics, and
+\S\ref{sec:fibre} is where the precise relationship is established.
+
+%=====================================================================
+\section{Non-isometric observational collisions}\label{sec:noniso}
+
+\subsection{The residual group}
+
+\begin{theorem}[Holland--Sparling \cite{HollandSparling2024}]\label{thm:HS}
+The Brinkmann metrics $G=2\dd u\dd v + x^{T}p(u)x\,\dd u^2-\dd x^{T}\dd x$ and $\bar G$
+are isometric if and only if $\bar U$ is the image of $U$ under an affine transformation
+$\bar u = a(u-u_0)$ with $a\neq 0$ real, and there is a constant $\gamma\in O(n)$ with
+\[
+  a^2\,\gamma^{T} \bar p(\bar u)\,\gamma = p(u).
+\]
+\end{theorem}
+
+For the isotropic profile $p = -\tfrac{\varepsilon}{2}f\,I$ the rotation acts trivially,
+so the action on profiles is $f\mapsto \alpha^{-2}f((\cdot-\beta)/\alpha)$. For the
+fixed-polarization vacuum profile $p=-\tfrac{\varepsilon}{2}f\,\mathrm{diag}(1,-1)$ the
+rotation acts nontrivially: since
+$R(\theta)^{T}\mathrm{diag}(1,-1)R(\theta) = \cos 2\theta\,\mathrm{diag}(1,-1)
++ \sin 2\theta\,\mathrm{offdiag}$, the stabilizer of the polarization is
+$\{0,\pi/2\}$, acting as $f\mapsto\pm f$. \emph{The vacuum residual group is strictly
+larger.}
+
+\begin{remark}
+We verify independently, and symbolically, the two ingredients on which
+Theorem~\ref{thm:HS} rests in our setting. First, the space of covariantly constant
+vector fields is exactly $\RR\,\partial_v$: the curvature annihilation equations
+$R_{\mu\nu\rho\sigma}W^\sigma=0$ force the $u$ component (through $R_{AuBu}$) and both
+transverse components (through $R_{uAuB}$) to vanish wherever $f\neq 0$, while no equation
+involves $W^v$; and imposing $\nabla X=0$ in full on the resulting line forces the
+remaining component to be constant. This is checked \emph{separately} in the isotropic and
+vacuum classes, because in the latter the Ricci tensor vanishes and only the Weyl tensor is
+available---the full rank of the trace-free tidal matrix is what makes the argument work
+there. Second, $k_\mu\dd x^\mu = -\dd u$ is exact, so the affine parameter is canonical up
+to $u\mapsto\alpha u+\beta$; and in the isotropic class the entire Ricci tensor is
+$R_{\mu\nu}=\rho(u)k_\mu k_\nu$ with $\rho=\varepsilon f$, which makes $\rho$ an
+invariantly defined scalar function and yields
+$\rho_B(\alpha u+\beta)=\alpha^{-2}\rho_A(u)$ with no frame, axis or rotation entering.
+We claim no priority for this re-derivation.
+\end{remark}
+
+\subsection{Compact support and the non-isometry corollary}
+
+\begin{corollary}\label{cor:B}
+Let $f_A,f_B$ be continuous, nonnegative, not identically zero, with
+$\supp f_A=\supp f_B=[0,L]$ exactly. Suppose $f_A(u)=f_A(L-u)$ and $f_A\neq f_B$. Then the
+plane waves with profiles $f_A$ and $f_B$ are not isometric.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:HS} an isometry acts on profiles by
+$f\mapsto\alpha^{-2}f((\cdot-\beta)/\alpha)$, times a sign in the vacuum class. Such a map
+carries $[0,L]$ to $[\beta,\beta+\alpha L]$ or its reflection, so matching supports forces
+$|\alpha|=1$, leaving $\beta=0$ with $\alpha=1$ (the identity) or $\beta=L$ with
+$\alpha=-1$ (reflection about $L/2$). The reflection fixes the palindrome $f_A$. Hence the
+orbit of $f_A$ is $\{f_A\}$, or $\{f_A,-f_A\}$ in vacuum, and nonnegativity with $f_A$ not
+identically zero excludes $-f_A$. Neither orbit contains $f_B$.
+\end{proof}
+
+\begin{scope}\label{sc:B}
+Corollary~\ref{cor:B} uses six hypotheses, each of which is necessary for the argument as
+given: $f_A,f_B$ not identically zero; a common fixed nonzero amplitude (a normalization,
+since profile and amplitude enter only through $\varepsilon f$); smooth compact support
+with support \emph{exactly} $[0,L]$; the complete spacetime extended by zero outside
+$[0,L]$, not a finite-window truncation; nonnegativity; and reflection symmetry of $f_A$.
+Without equal supports $|\alpha|$ is unconstrained; without the palindrome the orbit has
+two elements and could contain $f_B$; without nonnegativity $-f_A$ survives in the vacuum
+class.
+\end{scope}
+
+\subsection{Smooth sandwich witnesses}\label{ss:witness}
+
+Let $g$ be a smooth, asymmetric, unit-peak generator supported in $(0,L/2)$, vanishing to
+high order at both ends, and set
+\begin{equation}\label{eq:witness}
+  f_A = g\cdot g^{\mathrm{rev}}, \qquad f_B = g^{\mathrm{rev}}\cdot g
+\end{equation}
+on $[0,L]$, extended by zero. Both are smooth, nonnegative, compactly supported with
+support exactly $[0,L]$---so both spacetimes are flat before and after the burst, genuine
+sandwich waves---and both are \emph{palindromes}, $f(u)=f(L-u)$ to machine precision.
+They are distinct, $\max|f_A-f_B|=0.177$, and they share the total integrated curvature
+$M_0 = 0.296261892565$ and the first moment, while differing in the second moment about
+the midpoint by $2.34\times 10^{-3}$.
+
+By the reflection theorem of \cite{DeJesus2026} applied to smooth compactly supported
+profiles, they share the endpoint area response: $|\psi_A(0)-\psi_B(0)|\le
+7.0\times 10^{-13}$ at $\varepsilon=0.5,2,8,25,60$. The complementary boundary datum
+separates them, $|\psi'_A(0)-\psi'_B(0)|$ rising to $0.470$ at $\varepsilon=60$.
+By Corollary~\ref{cor:B} they are non-isometric.
+
+\begin{scope}
+A smooth compactly supported profile vanishes at the endpoints, so it cannot satisfy a
+strictly positive lower bound $b\le f$ with $b>0$. The sharp fixed-positive-bound
+continuous theorem of \cite{DeJesus2026} therefore \emph{does not transfer} to the smooth
+sandwich class, and is not claimed for it. A family of smooth sandwich waves can approach
+the sharp normalized constant while remaining exactly observationally equivalent, but
+attainment within the compact-support class is not claimed; approximation and attainment
+are kept distinct.
+\end{scope}
+
+%=====================================================================
+\section{Ricci and vacuum observer-fibre equivalence}\label{sec:fibre}
+
+\subsection{The two observers}
+
+\begin{definition}
+For admissible $f$ let $P_f(z)=\psi_f(0;z)$ with $\psi$ as in \eqref{eq:shortcut}. The
+\emph{isotropic Ricci endpoint observer} is $O_R(f)(z)=P_f(z)^2$ and the
+\emph{fixed-polarization vacuum endpoint observer} is $O_W(f)(z)=P_f(z)P_f(-z)$, the latter
+by \eqref{eq:vacpair}.
+\end{definition}
+
+\begin{theorem}\label{thm:fibre}
+Let $f,g$ be bounded measurable on $[0,L]$ with $0\le f,g\le a$, neither a.e.\ zero. Then
+\[
+  O_R(f)=O_R(g) \iff P_f=P_g \iff O_W(f)=O_W(g).
+\]
+In particular the two observers induce the same equivalence relation on the admissible
+class, and their complete invariant is the zero multiset of $P_f$. For measurable
+profiles, $P_f=P_g$ determines $f$ only up to equality almost everywhere, and equality of
+profiles is to be read in that sense throughout.
+\end{theorem}
+
+The proof has four steps. Steps 1--3 are classical Krein-string theory
+\cite{Krein,Tourigny2011} and are reproduced because Step~4 depends on all of them.
+
+\paragraph{Step 1: growth, with the constant profile extremal.}
+The Volterra series for \eqref{eq:shortcut} is $\psi = 1-\tfrac{z}{2}K\psi$ with
+$(Kg)(u)=\int_u^L (t-u)f(t)g(t)\,\dd t$, so
+$P_f(z)=\sum_m (-z/2)^m J_m$ with $J_m=(K^m 1)(0)$, $J_0=1$. For $f\equiv a$ the problem
+solves in closed form, $\psi=\cos(\sqrt{za/2}\,(L-u))$, whence
+\begin{equation}\label{eq:Jconst}
+  J_m(a) = \frac{a^m L^{2m}}{(2m)!} \qquad\text{exactly.}
+\end{equation}
+Since the kernel $(t-u)f(t)$ is nonnegative and each $J_m$ is an iterated integral of
+nonnegative quantities, monotonicity gives $0\le J_m(f)\le J_m(a)$ for all $0\le f\le a$.
+Therefore
+\begin{equation}\label{eq:cosh}
+  |P_f(z)| \le \sum_m \frac{(|z|/2)^m J_m(f)}{1} \le \cosh\!\Big(L\sqrt{a|z|/2}\Big),
+\end{equation}
+so $P_f$ is entire of order at most $1/2$, and the constant profile attains it. The point
+worth stating is that \eqref{eq:Jconst} is not an estimate: it is the exact value of
+$J_m$ on the constant profile, and the bound follows from nonnegativity alone.
+
+\paragraph{Step 2: all zeros are real and positive.}
+Suppose $P_f(z)=0$, i.e.\ $\psi(0)=0$, where $\psi$ solves \eqref{eq:shortcut} for the
+possibly complex parameter $z$. Multiplying \eqref{eq:shortcut} by the complex conjugate
+$\overline{\psi}$ and integrating by parts, the boundary term
+$\big[\psi'\overline{\psi}\big]_0^L$ vanishes at $u=L$ because $\psi'(L)=0$ and at $u=0$
+because $\psi(0)=0$, so
+\begin{equation}\label{eq:star}
+  \int_0^L |\psi'|^2 = \frac{z}{2}\int_0^L f|\psi|^2.
+\end{equation}
+Both integrals are real and nonnegative. If $\int f|\psi|^2=0$ then $\int|\psi'|^2=0$, so
+$\psi$ is constant, so $\psi\equiv\psi(L)=1$, contradicting $\psi(0)=0$. Hence
+$\int f|\psi|^2>0$ and $z$ is a ratio of two positive reals. The argument uses only
+$f\ge0$ and $f$ not a.e.\ zero, so profiles vanishing on subintervals are covered.
+
+\paragraph{Step 3: Hadamard with no exponential factor.}
+$P_f$ is entire of order $\le 1/2<1$ with $P_f(0)=J_0=1$, so $0$ is not a zero. Hadamard's
+factorization gives $P_f(z)=z^q e^{g(z)}\prod(1-z/z_k)$ with $\deg g\le$ order; here
+$q=0$ and $\deg g\le 1/2$ force $g$ constant, and $P_f(0)=1$ forces $e^g=1$. The
+genus-zero product converges because $\sum 1/|z_k|<\infty$ for order $<1$. Hence
+\begin{equation}\label{eq:prod}
+  P_f(z) = \prod_k \Big(1-\frac{z}{r_k}\Big), \qquad r_k>0 \text{ for all } k.
+\end{equation}
+This is the step that excludes a hidden nonvanishing entire factor; mere separation of
+positive from negative zeros would not.
+
+\paragraph{Step 4: the even product determines the multiset.}
+By \eqref{eq:prod},
+\[
+  O_W(f)(z) = \prod_k\Big(1-\frac{z}{r_k}\Big)\Big(1+\frac{z}{r_k}\Big)
+            = \prod_k\Big(1-\frac{z^2}{r_k^2}\Big),
+\]
+which determines $\{r_k^2\}$; positivity recovers $\{r_k\}$, hence $P_f$ by
+\eqref{eq:prod}. Likewise $O_R=P_f^2$ determines $\{r_k\}$, the sign in $P_f=\pm P_g$
+being fixed by $P_f(0)=P_g(0)=1$. \qed
+
+\subsection{The discrete case, verified exhaustively}
+
+The hypotheses are stated for bounded measurable profiles because that is the class on
+which the sharp continuous ambiguity theorem of \cite{DeJesus2026} is formulated, and the
+proof covers it: the kernel $(t-u)f(t)$ is nonnegative and integrable for $f\in L^\infty$,
+the domination $J_m(f)\le J_m(a)$ needs only measurability and the bound, the energy
+identity \eqref{eq:star} needs $f\in L^1$, and Steps 3--4 concern the resulting entire
+function.
+
+For positive point-pulse trains $P_f$ is a polynomial, the product in \eqref{eq:prod} is
+finite, and Step~3 is automatic. Here Step~2 also has a direct proof, which replaces the
+finite census offered earlier: $\psi$ is piecewise linear with
+$\psi'(x_i^+)-\psi'(x_i^-)=-\tfrac{\varepsilon}{2}w_i\psi(x_i)$ at each mass, and summing
+by parts over the subintervals gives
+\[
+  \int_0^L|\psi'|^2 = \frac{\varepsilon}{2}\sum_i w_i|\psi(x_i)|^2
+                      - \psi'(0)\overline{\psi(0)},
+\]
+obtained by the same multiplication by $\overline\psi$ and summation by parts over the
+subintervals, and verified exactly on random rational configurations. At a characteristic root
+$\psi(0)=0$ the boundary term drops and the argument of Step~2 applies verbatim, so every
+root is real and positive for every $n$---with no appeal to a census. In exact rational arithmetic we verified: $P_f(0)=1$ for
+all binary words of length $1\ldots6$; strict sign alternation of all coefficients over all
+words of length $1\ldots7$ on $\{1,2,3\}$; and $P_f(\varepsilon)>0$ at
+$\varepsilon=-1,-3,-10$. The fibres of the two observers were then compared exhaustively.
+
+\begin{center}
+\begin{tabular}{llrrrc}
+\toprule
+alphabet & $n$ & words & $O_R$ classes & $O_W$ classes & partitions equal\\
+\midrule
+$\{1,2\}$ & 4 & 16 & 15 & 15 & yes\\
+$\{1,2\}$ & 6 & 64 & 60 & 60 & yes\\
+$\{1,2\}$ & 8 & 256 & 245 & 245 & yes\\
+$\{1,2,3\}$ & 6 & 729 & 714 & 714 & yes\\
+$\{1,2,3\}$ & 8 & 6561 & 6510 & 6510 & yes\\
+$\{1,3,7\}$ & 8 & 6561 & 6510 & 6510 & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Over all 21 (alphabet, length) cases, comprising $20182$ words, the two observers induce
+\emph{identical set partitions}. The test is not vacuous: nine of the cases exhibit genuine
+collisions, simultaneously for both observers.
+
+\subsection{Failure on sign-indefinite profiles}
+
+For any $f$, $P_{-f}(z)=P_f(-z)$ directly from \eqref{eq:shortcut}, hence
+\begin{equation}\label{eq:Wsign}
+  O_W(-f)(z) = P_f(-z)P_f(z) = O_W(f)(z) \qquad\text{identically.}
+\end{equation}
+The vacuum observer can never distinguish $f$ from $-f$; verified to $0.00\times10^{0}$,
+exactly. The Ricci observer can, and does: $O_R(f)-O_R(-f)$ reaches $0.4465$ on the tested
+profile. A sign-indefinite profile also acquires negative characteristic zeros, breaking
+Step~2. Hence on a sign-indefinite class the vacuum observer is \emph{strictly coarser}
+and Theorem~\ref{thm:fibre} is false. Nonnegativity is not a cosmetic hypothesis.
+
+\begin{scope}
+Theorem~\ref{thm:fibre} says two different \emph{observation maps} on a common admissible
+class induce the same equivalence relation. It does \emph{not} say that a Ricci spacetime
+and a vacuum spacetime are physically equivalent; they are not, one being conformally flat
+pure radiation and the other Ricci-flat with nonvanishing Weyl curvature. It is also an
+exact statement about the entire function $P_f$, and is not a claim of stable recovery
+from noisy finite-amplitude data: the recovery runs through the zero multiset, and
+restricting the amplitude range or adding noise is a separate question not addressed here.
+\end{scope}
+
+%=====================================================================
+\section{Sharp curvature-moment ambiguity in the vacuum setting}\label{sec:sharp}
+
+Theorem~\ref{thm:fibre} has an immediate consequence for the quantitative results of
+\cite{DeJesus2026}: wherever the admissible source classes coincide, every sharp modulus
+transfers verbatim to the vacuum observer, because the two observers have the same fibres
+and a modulus is a function of the fibre.
+
+\begin{corollary}\label{cor:sharp}
+On the nonnegative classes for which they were established, the sharp moduli of
+\cite{DeJesus2026} hold for $O_W$ with the same constants. In particular, for bounded
+profiles of fixed window, fixed integral and bounds $0<b<a$,
+\[
+  \omega_{\widehat\mu_2,O_W}(0) = \frac{(a-b)p(1-p)}{4[b+(a-b)p]},
+\]
+and for even-length binary point-pulse trains
+\[
+  \omega_{\mu_2,O_W}(0) = (a-b)h^2 n\left\lfloor \frac{n^2}{16}\right\rfloor,
+\]
+together with the composite-length theorem and the geometric-mean deficit identity.
+\end{corollary}
+
+Independently of Theorem~\ref{thm:fibre}, the discrete constants were recomputed directly
+for the vacuum observer by exhaustive $2^n$ census for $n=2,\dots,12$ with $a=2$, $b=1$,
+$h=1$, giving $4,12,32,60,108$---unchanged. The vacuum area response is an even polynomial
+in $\varepsilon$ of degree $2n$ with top coefficient $(-1)^n (J_n/2^n)^2$, the square of
+the top Volterra moment; since $J_n>0$ for positive masses its square still determines
+$\prod_i w_i$, so the first step of the sharp argument survives the loss of the odd powers.
+
+\begin{scope}
+In the vacuum setting $f$ denotes the fixed-polarization Weyl tidal amplitude, not matter
+stress. Impulsive waves are a distinct class and are not treated here. Where the sharp
+extremizers of \cite{DeJesus2026} are discontinuous, or violate compact-support boundary
+conditions, attainment within a smooth sandwich class is not claimed; see Scope~\ref{sc:B}
+and \S\ref{ss:witness}.
+\end{scope}
+
+%=====================================================================
+\section{Gravitational-memory decomposition}\label{sec:memory}
+
+\subsection{The transfer matrix is the memory}
+
+In Brinkmann coordinates the transverse geodesic deviation obeys the same equation as the
+focusing variable, $X''=-\tfrac{\varepsilon}{2}fX$. Let
+$\Phi(L,0)=\begin{pmatrix} c_{11} & c_{12}\\ c_{21} & c_{22}\end{pmatrix}$ carry $(X,X')$
+from $u=0$ to $u=L$; the Wronskian is constant so $\det\Phi=1$. Solving
+\eqref{eq:shortcut} \emph{backwards} gives
+\begin{equation}\label{eq:back}
+  (\psi(0),\psi'(0)) = \Phi^{-1}(1,0) = (c_{22},\,-c_{21}),
+\end{equation}
+so the published observable is exactly
+\begin{equation}\label{eq:DeltaA}
+  \Delta A = 1 - c_{22}^2 .
+\end{equation}
+
+The identifications, with the definitions used in the memory literature
+\cite{FGHN2020,Harte2024}, require care, since several distinct quantities are easily
+conflated. For incoming data $(X_0,V_0)$ the outgoing data are
+\[
+  X(L)=c_{11}X_0+c_{12}V_0,\qquad X'(L)=c_{21}X_0+c_{22}V_0 ,
+\]
+so that:
+\begin{itemize}
+\item the \emph{fixed-cut displacement} is $X(L)=c_{11}X_0+c_{12}V_0$, and for an
+      initially comoving pair ($V_0=0$) the fractional change is $c_{11}-1$;
+\item the \emph{final relative velocity} is $X'(L)=c_{21}X_0+c_{22}V_0$, whereas the
+      \emph{change} in relative velocity is
+      \begin{equation}\label{eq:DV}
+        \Delta V = c_{21}X_0+(c_{22}-1)V_0 ,
+      \end{equation}
+      which is \emph{not} the final velocity; for an initially comoving pair it reduces to
+      $c_{21}X_0$, the velocity memory;
+\item the \emph{displacement relative to unperturbed free propagation} is
+      $X(L)-(X_0+LV_0)$;
+\item for a sandwich wave the trajectory is affine beyond $L$, so the \emph{asymptotic}
+      velocity memory is $X'(L)$ and the asymptotic displacement grows linearly with that
+      slope.
+\end{itemize}
+By \eqref{eq:DeltaA} the endpoint area observable sees $c_{22}$, i.e. the final velocity
+of a pair launched from the axis with unit transverse velocity.
+
+\subsection{Which components are blind}
+
+\begin{proposition}\label{prop:memory}
+Let the two profiles be related by a \emph{cyclic exchange} of blocks, so that their
+transfer matrices are $QP$ and $PQ$ for some unimodular $P,Q$. Then
+$\operatorname{tr}(QP)=\operatorname{tr}(PQ)$, so $c_{11}+c_{22}$ agrees; if in addition
+$c_{22}$ agrees, then $c_{11}$ agrees, and $\det\Phi=1$ forces
+\[
+  c_{12}c_{21} = c_{11}c_{22}-1
+\]
+to be shared as well. The individual off-diagonal entries need not agree.
+\end{proposition}
+
+\begin{remark}
+Palindromicity is \emph{not} needed for this: trace equality under cyclic exchange is
+unconditional. For a palindrome one has the stronger statement $\tau\Phi=\Phi$ for the
+reflection involution $\tau M=SM^{-1}S$, $S=\operatorname{diag}(1,-1)$, which swaps the
+diagonal entries and fixes the off-diagonal ones, giving $c_{11}=c_{22}$ for each profile
+separately. No claim of fixed-cut displacement equivalence is made for endpoint
+collisions in which trace equality has not been established.
+\end{remark}
+
+For the witnesses \eqref{eq:witness} at $\varepsilon=0.5,2,8,25$: $c_{22}$, $c_{11}$ and
+$c_{12}c_{21}$ agree to $\lesssim 10^{-13}$, while $c_{21}$ differs by
+$4.3\times10^{-5}$ rising to $9.6\times10^{-2}$. So the fixed-cut displacement is blind
+\emph{as well as} the area, and what separates the pair is velocity memory.
+
+\begin{scope}
+Equality of a diagonal transfer entry is not equality of every conventional
+displacement-memory tensor. What is shared here is the fixed-cut displacement of an
+initially comoving pair, for this palindromic family. The full matrix separates the pair,
+so endpoint-area equivalence does \emph{not} imply equality of complete gravitational
+memory, and no such claim is made.
+\end{scope}
+
+\subsection{The preserved scale and the asymmetry coordinate}
+
+The entries $c_{12}$ and $c_{21}$ carry different dimensions, since $\Phi$ acts on
+$(X,X')$, so $\log|c_{12}/c_{21}|$ is dimensionally ill-formed. Introducing a reference
+affine length $\ell_0>0$ and assuming $c_{12}c_{21}\neq0$,
+Proposition~\ref{prop:memory} permits the parametrization
+\begin{equation}\label{eq:xi}
+  c_{12} = \ell_0\sqrt{|d^2-1|}\,e^{\xi},\qquad
+  c_{21} = \frac{\sgn(d^2-1)}{\ell_0}\sqrt{|d^2-1|}\,e^{-\xi},\qquad
+  \xi = \tfrac12\log\Big|\frac{c_{12}}{\ell_0^{\,2}c_{21}}\Big|,
+\end{equation}
+with $d=c_{11}=c_{22}$, on the branch $c_{12}>0$; the other sign branch carries an
+overall sign, and the degenerate case $c_{12}c_{21}=0$ forces $d^2=1$---that is $d=\pm1$,
+not $d=1$ alone unless positivity of the solution is separately assumed---and is excluded.
+Note also that \eqref{eq:xi} expresses an \emph{algebraic} freedom in the two off-diagonal
+entries at fixed product; it is not a claim that every value of $\xi$ is realized by an
+admissible curvature profile. The modulus $\sqrt{|d^2-1|}$ is fixed by $d$, hence by the
+endpoint area; $\xi$ is unconstrained by it. For the witnesses, $\xi$ differs by
+$10^{9}$--$10^{10}$ times the residual in the shared datum, and the gap grows with the
+drive---$5.9\times10^{-4}$ at $\varepsilon=0.5$, $1.1\times10^{-2}$ at $\varepsilon=8$---so
+at weak drive the spacetimes are nearly indistinguishable in $\xi$ as well.
+
+The degenerate cases are separate: $c_{12}=0$ or $c_{21}=0$ forces $d^2=1$, i.e.\ a trivial
+area response, and then \eqref{eq:xi} is unavailable.
+
+\begin{scope}
+$\xi$ is \emph{not} a physical Lorentz rapidity. It is a coordinate on the fibre of the
+observable, defined relative to a fixed affine normalization and a fixed transverse frame,
+and it changes under a change of either. The multiplicative structure $c_{12}c_{21}=d^2-1$
+is what is invariant; the split is not.
+\end{scope}
+
+%=====================================================================
+\section{Fixed-amplitude full-transfer degeneracy}\label{sec:fixedamp}
+
+Fix $\varepsilon_0>0$ and let $\psi$ be a positive terminal-normalized solution.
+Reduction of order gives the second solution $q=\psi\int_L^u \psi^{-2}$, so the complete
+fixed-amplitude transfer matrix is determined by the three numbers
+\begin{equation}\label{eq:three}
+  \psi(0),\qquad \psi'(0),\qquad \int_0^L \psi^{-2}.
+\end{equation}
+
+Perturb by $\widetilde\psi = \psi e^{r}$ with $r$ supported strictly inside $(0,L)$. Then
+$\widetilde Q = Q+r'$ with $Q=\psi'/\psi$, and
+\begin{equation}\label{eq:ftil}
+  \widetilde f = f - \frac{2}{\varepsilon_0}\Big[r''+2Qr'+(r')^2\Big],
+\end{equation}
+both verified symbolically. Because $r$ is interior, $\widetilde\psi(0)=\psi(0)$ and
+$\widetilde\psi'(0)=\psi'(0)$ \emph{automatically}, with no constraint, and $\int r''=0$.
+Exactly two scalar constraints remain:
+\begin{align}
+  \text{(S)}&& \int_0^L \psi^{-2}\big(e^{-2r}-1\big)\,\dd u &= 0,
+  && \text{preserve the transfer matrix},\label{eq:S}\\
+  \text{(T)}&& 2\int_0^L Q r' \,\dd u + \int_0^L (r')^2\,\dd u &= 0,
+  && \text{preserve total integrated curvature}.\label{eq:T2}
+\end{align}
+
+\begin{lemma}[independence criterion]\label{lem:F1d}
+Linearizing at $r=0$, the weights of \eqref{eq:S} and \eqref{eq:T2} are $\psi^{-2}$ and
+$Q'$ respectively. They are proportional on an open region if and only if $f$ is constant
+there, because
+\begin{equation}\label{eq:crit}
+  \big(\psi''\psi-(\psi')^2\big)' \;=\; \psi'''\psi-\psi'\psi''
+  \;=\; -\frac{\varepsilon_0}{2}\,f'\,\psi^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\psi^2 Q' = \psi''\psi-(\psi')^2$, so $Q'=c\psi^{-2}$ iff that expression is constant.
+Differentiating and substituting $\psi''=-\tfrac{\varepsilon_0}{2}f\psi$ and
+$\psi'''=-\tfrac{\varepsilon_0}{2}(f'\psi+f\psi')$ gives \eqref{eq:crit}, and $\psi\neq0$
+on a caustic-free window.
+\end{proof}
+
+Lemma~\ref{lem:F1d} is the hinge of the next section: it says the degeneracy problem and
+the rigidity problem are the same computation read in opposite directions.
+
+\subsection{The family, for nonconstant baselines}
+
+Take $f=f_0(1+0.55\sin\pi u)$ with $f_0=2$, $\varepsilon_0=0.5$; caustic-free, with
+$\min\psi=0.56$. Let $r=\sum_{j} c_j b_j$ with $b_j$ smooth bumps of \emph{disjoint}
+support tiling $(0.15,0.85)$, amplitudes scaled as $w^2$ so the profile deviation stays of
+fixed size as $N$ grows. Solving \eqref{eq:S}--\eqref{eq:T2} for two coefficients by damped
+Newton under continuation leaves $N-2$ free:
+
+\begin{center}
+\begin{tabular}{rrllllrr}
+\toprule
+$N$ & free & $|S|$ & $|T|$ & $\Delta\!\int\!\psi^{-2}$ & $\Delta\!\int\! f$
+ & $\max|\widetilde f-f|$ & $\min \widetilde f$\\
+\midrule
+4 & 2 & $1.2\e{-18}$ & $1.7\e{-20}$ & $1.6\e{-15}$ & $4.0\e{-15}$ & $0.240$ & $2.000$\\
+5 & 3 & $7.4\e{-19}$ & $4.2\e{-18}$ & $0$ & $1.0\e{-14}$ & $0.312$ & $2.000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So the complete fixed-amplitude transfer matrix \emph{and} the total integrated curvature
+are both preserved to machine precision while the profile moves by $0.24$--$0.31$ in sup
+norm against a base ranging over $[2.0,3.1]$---of order $10\%$---and every member remains
+strictly positive, so the whole family satisfies the null energy condition.
+
+\begin{remark}
+The residual attained by Newton depends strongly on which two coefficients are solved for,
+and at larger $N$ this particular compactly supported bump basis becomes ill conditioned,
+with residuals stalling near $10^{-9}$ instead of $10^{-19}$; solving on the two outermost
+bumps stalls for every $N$ tested. That is a property of the chosen basis. \emph{The
+dimension claim rests on Lemma~\ref{lem:F1d}, not on these numerics.}
+\end{remark}
+
+\subsection{The degeneracy is single-amplitude}
+
+At the construction amplitude the agreement is exact by construction, since $r$ vanishes
+near $u=0$ so $\widetilde\psi(0)=\psi(0)e^{r(0)}=\psi(0)$ identically. With base and
+perturbed profiles sampled and interpolated identically---so the comparison is not biased
+by sampling---the endpoint area separates elsewhere: $9.96\times10^{-13}$ at
+$\varepsilon_0=0.5$ against $7.2\times10^{-7}$ at $\varepsilon=0.2$ and
+$2.1\times10^{-6}$ at $\varepsilon=0.9$. Equality of transfer at one amplitude does
+\emph{not} imply equality at any other.
+
+\subsection{Non-isometry within the family}
+
+All members share support exactly $[0,L]$, so by Theorem~\ref{thm:HS} the only candidate
+identifications are the identity and the reflection about $L/2$. Each isometry class
+therefore contains at most two members, and the family contains infinitely many pairwise
+non-isometric spacetimes. This uses the residual group, not merely the observation that
+the coordinate profiles differ.
+
+%=====================================================================
+\section{Fixed-total-curvature constraints and rigidity}\label{sec:rigid}
+
+The rigidity theorem below is stronger than the compactly supported statement given in
+an earlier version: the support restriction turns out to be unnecessary, because the
+boundary values of $r$ vanish as a \emph{consequence} of the hypotheses.
+
+\begin{lemma}\label{lem:bdry}
+Let $f_0>0$ be constant with $\psi_0=\cos(k(L-u))$, $k^2=\varepsilon_0f_0/2$, $kL<\pi/2$,
+and let $f$ be admissible with positive terminal-normalized solution $\psi$ having the
+same complete transfer matrix at $\varepsilon_0$. Put $r=\log(\psi/\psi_0)$. Then
+$r(0)=r'(0)=r(L)=r'(L)=0$.
+\end{lemma}
+
+\begin{proof}
+Equality of the transfer matrix gives $\psi(0)=\psi_0(0)$ and $\psi'(0)=\psi_0'(0)$, so
+$r(0)=0$ and $r'(0)=Q(0)-Q_0(0)=0$. Terminal normalization gives $\psi(L)=\psi_0(L)=1$
+and $\psi'(L)=\psi_0'(L)=0$, so $r(L)=r'(L)=0$.
+\end{proof}
+
+Every integration by parts below is therefore legitimate without any support assumption,
+and the theorem applies throughout the caustic-free fixed-transfer fibre.
+
+\begin{theorem}[exact curvature deficit]\label{thm:deficit}
+Under the hypotheses of Lemma~\ref{lem:bdry},
+\begin{equation}\label{eq:deficit}
+  \frac{\varepsilon_0}{2}\int_0^L (f_0-f)\,\dd u
+  \;=\;
+  \int_0^L (r')^2\,\dd u
+  \;+\;
+  k^2\int_0^L \frac{e^{-2r}-1+2r}{\psi_0^{\,2}}\,\dd u ,
+\end{equation}
+and both terms on the right are nonnegative.
+\end{theorem}
+
+\begin{proof}
+From $f=-\tfrac{2}{\varepsilon_0}(Q'+Q^2)$ and $Q=Q_0+r'$,
+\[
+  \frac{\varepsilon_0}{2}\int_0^L (f_0-f)
+  = \int_0^L \big[r''+2Q_0r'+(r')^2\big].
+\]
+By Lemma~\ref{lem:bdry}, $\int r''=r'(L)-r'(0)=0$, and since $r(0)=r(L)=0$,
+\[
+  \int_0^L 2Q_0r' = -2\int_0^L Q_0'\,r = 2k^2\int_0^L \psi_0^{-2}r,
+\]
+using $Q_0'=-k^2\psi_0^{-2}$ for the constant baseline. The transfer constraint
+$\int\psi_0^{-2}(e^{-2r}-1)=0$ then permits the substitution
+\[
+  2k^2\!\int \psi_0^{-2}r
+  = k^2\!\int \psi_0^{-2}\big(e^{-2r}\!-1+2r\big) - k^2\!\int\psi_0^{-2}\big(e^{-2r}\!-1\big)
+  = k^2\!\int \psi_0^{-2}\big(e^{-2r}\!-1+2r\big),
+\]
+giving \eqref{eq:deficit}. Nonnegativity: $\int(r')^2\ge0$, and $e^{-x}-1+x\ge0$ for
+every real $x$ with equality only at $x=0$, since its derivative $1-e^{-x}$ changes sign
+only there; apply with $x=2r$ and note $\psi_0^2>0$.
+\end{proof}
+
+\begin{corollary}[rigidity and extremality]\label{thm:rigid}
+The positive constant-curvature profile uniquely maximizes the total integrated curvature
+throughout its caustic-free fixed-amplitude transfer fibre: $\int_0^L f\le\int_0^L f_0$,
+with equality if and only if $f=f_0$.
+\end{corollary}
+
+\begin{proof}
+Nonnegativity of the right side of \eqref{eq:deficit} gives the inequality. Equality
+forces $\int(r')^2=0$, so $r$ is constant, so $r\equiv0$ by $r(0)=0$, hence $\psi=\psi_0$
+and $f=f_0$.
+\end{proof}
+
+\begin{corollary}[quantitative rigidity]\label{cor:poincare}
+Under the same hypotheses,
+\begin{equation}\label{eq:quant}
+  \int_0^L (f_0-f)\,\dd u \;\ge\; \frac{2}{\varepsilon_0}\int_0^L (r')^2\,\dd u
+  \;\ge\; \frac{2\pi^2}{\varepsilon_0 L^2}\int_0^L \Big(\log\frac{\psi}{\psi_0}\Big)^{2}\dd u .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Discard the second term of \eqref{eq:deficit}, then apply the Poincar\'e--Wirtinger
+inequality $\int_0^L(r')^2\ge(\pi^2/L^2)\int_0^L r^2$, valid because $r(0)=r(L)=0$ by
+Lemma~\ref{lem:bdry} and attained by $r=\sin(\pi u/L)$.
+\end{proof}
+
+\begin{scope}
+Equation \eqref{eq:deficit} is an exact \emph{identity}; \eqref{eq:quant} is an
+inequality obtained by discarding a nonnegative term and then applying Poincar\'e, and
+its coercivity constant is \emph{not} claimed optimal. The statement concerns positive
+terminal-normalized solutions on the common observation interval and does not extend
+across caustics.
+\end{scope}
+
+The one-sided statement of an earlier version---that the total integrated curvature
+strictly decreases under a nontrivial transfer-preserving interior perturbation---is the
+special case of Corollary~\ref{thm:rigid} in which $r$ has compact support. It was tested
+adversarially over twenty-four constructed perturbations with $\max|r|$ up to $0.133$:
+every curvature change was strictly negative, with no violations.
+
+\begin{theorem}[dichotomy]\label{thm:dich}
+Let $f$ be admissible and caustic-free on $[0,L]$.
+\begin{enumerate}
+\item If $f$ is the positive constant $f_0$, then its caustic-free fixed-transfer fibre
+      contains no other profile \emph{having the same total integrated curvature}; every
+      distinct profile in that fibre has strictly smaller total integrated curvature. That
+      is, with $\Phi_f$ the complete scalar transfer matrix at $\varepsilon_0$,
+      \begin{equation}\label{eq:joint}
+        \Big\{\,f\ :\ \Phi_f=\Phi_{f_0},\ \ \int_0^L f=\int_0^L f_0\,\Big\}=\{f_0\}
+      \end{equation}
+      within the stated caustic-free admissible class, equality of profiles being
+      understood almost everywhere for measurable $f$.
+\item If $f$ is smooth and there is an open interval on which $f'$ has a strict sign and
+      $f$ has strict admissibility margins, then for every $N\ge3$ there is an
+      $(N-2)$-dimensional smooth family through $f$ preserving both the complete
+      fixed-amplitude transfer matrix and the total integrated curvature.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (ii)]
+Let $\mathcal C(c)=\big(\mathcal S(r_c),\mathcal T(r_c)\big)$ with
+$r_c=\sum_{j=1}^N c_jb_j$, the $b_j$ smooth and supported in the interior. Its
+differential at $c=0$ has entries $\partial_j\mathcal S=-2\int\psi^{-2}b_j$ and
+$\partial_j\mathcal T=-2\int Q'b_j$, the latter after integrating by parts. Writing
+$g:=\psi^2Q'=\psi''\psi-(\psi')^2$, so that $\int Q'b=\int\psi^{-2}g\,b$, the
+$2\times2$ minor in the first two coordinates is
+\[
+  4\Big[\Big(\int\psi^{-2}b_1\Big)\Big(\int\psi^{-2}g\,b_2\Big)
+       -\Big(\int\psi^{-2}b_2\Big)\Big(\int\psi^{-2}g\,b_1\Big)\Big].
+\]
+By Lemma~\ref{lem:F1d}, $g'=-\tfrac{\varepsilon_0}{2}f'\psi^2$, so $g$ is strictly
+monotone on the interval where $f'$ has a strict sign. Choose $b_1,b_2$ nonnegative with
+disjoint supports in that interval, concentrated near $x_1<x_2$. As the supports shrink,
+$\int\psi^{-2}g\,b_j=g(x_j)\int\psi^{-2}b_j+o\big(\int\psi^{-2}b_j\big)$, so the minor is
+$4\big(\int\psi^{-2}b_1\big)\big(\int\psi^{-2}b_2\big)\big[g(x_2)-g(x_1)\big]+o(\cdot)$,
+nonzero for sufficiently concentrated bumps since $g(x_2)\neq g(x_1)$. Adjoin any $N-2$
+further linearly independent interior directions. Then $\mathcal C$ is smooth,
+$\mathcal C(0)=0$ and $\dd\mathcal C(0)$ is surjective, so the finite-dimensional
+implicit function theorem yields a smooth $(N-2)$-dimensional zero set through the origin.
+
+Distinct members have distinct profiles: $\widetilde f$ determines $r''+2Qr'+(r')^2$ by
+\eqref{eq:ftil}, hence $\widetilde Q=Q+r'$, hence $r$ via $r(0)=0$. For sufficiently
+small $c$ every member retains positivity and remains caustic-free, since
+$\widetilde f\to f$ and $\widetilde\psi\to\psi$ in $C^2$ as $c\to0$ and the base has
+strict margins.
+\end{proof}
+
+\begin{remark}[three fibres, kept apart]\label{rem:fibres}
+Three different sets are in play and must not be conflated.
+\begin{enumerate}
+\item The \emph{endpoint-area fibre}: profiles sharing $A_f(0;\varepsilon)$ for all
+      $\varepsilon$. It contains the witnesses \eqref{eq:pair} and \eqref{eq:witness}.
+\item The \emph{complete fixed-amplitude transfer fibre}: profiles sharing
+      $\Phi_f$ at one $\varepsilon_0$. \emph{This can contain infinitely many distinct
+      profiles, even above a constant baseline}---Theorem~\ref{thm:partial} constructs
+      such perturbations explicitly.
+\item The \emph{joint} fixed-transfer and fixed-total-curvature fibre \eqref{eq:joint}.
+      \emph{This} is the set that collapses to $\{f_0\}$ at the constant profile.
+\end{enumerate}
+Corollary~\ref{thm:rigid} is a statement about (3) via an extremal property on (2): the
+constant profile uniquely \emph{maximizes} $\int f$ on (2), and therefore is the unique
+element of (3). It does not say that (2) is a singleton, and an earlier version of this
+paper wrongly asserted that it did.
+\end{remark}
+
+\begin{scope}
+Part (ii) requires a \emph{suitable smooth} nonconstant baseline in the stated sense; the
+unqualified phrase ``every nonconstant baseline'' is not used. All $N$ perturbation
+directions---not only the two used for the Jacobian minor---are chosen supported inside the
+region where the baseline has strict admissibility margins, which is what makes the final
+positivity and caustic-free statements valid. No infinite-dimensional manifold is claimed:
+only the finite-dimensional implicit function theorem is invoked, with $N$ arbitrary. The
+existence claim rests on the argument above; Newton iterations illustrate it and measure
+conditioning, and establish nothing.
+\end{scope}
+
+\begin{scope}
+Corollary~\ref{thm:rigid} requires $f_0>0$ (so $k^2>0$) and a caustic-free window. It
+requires \emph{no} support condition on $r$: by Lemma~\ref{lem:bdry} the four boundary
+values of $r$ vanish as a consequence of transfer equality and terminal normalization. It
+says nothing about perturbations that move the endpoint jet. For $f_0=0$ the base is flat,
+$k=0$, and \eqref{eq:T2} alone still forces $r\equiv0$, but for a different reason; that
+case is stated separately rather than absorbed.
+
+The phrase ``constant curvature'' throughout this section refers to the constant affine
+curvature \emph{profile} $f_0$ of the scalar focusing model \eqref{eq:shortcut}. It does
+\emph{not} mean that the Lorentzian spacetime has constant sectional curvature---it does
+not; the spacetime is a plane wave.
+\end{scope}
+
+%=====================================================================
+\section{Longitudinal geodesic scattering}\label{sec:long}
+
+Consider the general Brinkmann plane wave
+$\dd s^2 = -2\dd u\,\dd v+\dd \mathbf X^2+\mathbf X^{T}H(u)\mathbf X\,\dd u^2$ and a
+geodesic with $\dd u/\dd\tau$ constant and nonzero, parametrized by $u$. The transverse
+equation is $\mathbf X''=H\mathbf X$, and constancy of the tangent norm reads
+$-2v'+|\mathbf X'|^2+\mathbf X^{T}H\mathbf X=\kappa$. Since
+$\tfrac{\dd}{\dd u}(\mathbf X\cdot\mathbf X')=|\mathbf X'|^2+\mathbf X^{T}H\mathbf X$, we
+obtain the exact identity
+\begin{equation}\label{eq:long}
+  v(L)-v(0) = \tfrac12\big[\mathbf X\cdot\mathbf X'\big]_0^L - \frac{\kappa L}{2}.
+\end{equation}
+
+\begin{proposition}\label{prop:long}
+Let two marked sandwich plane waves have the same complete transverse transfer matrix
+$\Phi(L,0)$ at a fixed amplitude, with respect to a common affine normalization of $u$ and
+a common observation-window length $L$, and suppose both observation cuts lie in flat
+regions. Consider geodesics with $\dd u/\dd\tau\neq0$ whose initial data agree in
+\emph{all} of: transverse position $\mathbf X(0)$; transverse velocity $\mathbf X'(0)$;
+longitudinal coordinate $v(0)$; and longitudinal velocity $v'(0)$, equivalently the
+tangent norm $\kappa$. Then the final transverse position and velocity agree, and so do
+$v(L)$ and $v'(L)$.
+\end{proposition}
+
+\begin{proof}
+$(\mathbf X(L),\mathbf X'(L))=\Phi(\mathbf X(0),\mathbf X'(0))$ agrees by hypothesis.
+Because the cuts are flat, $H(0)=H(L)=0$, so $\kappa=-2v'(0)+|\mathbf X'(0)|^2$ is
+determined by the matched initial data and is the same for both spacetimes; this is why
+$\kappa$ need not be imposed separately once the flat-cut hypothesis is in force, and it
+is the reason that hypothesis is stated. Then \eqref{eq:long} gives the same
+$v(L)-v(0)$, and $v'(L)=(|\mathbf X'(L)|^2-\kappa)/2$ agrees.
+\end{proof}
+
+\begin{remark}
+The transfer matrix in question is the \emph{full} transverse one. The isotropic model has
+a single scalar sector and the vacuum model two, and equality in one sector does not give
+equality of the full matrix. If stress-free intervals are appended outside the support, the
+full transfer is preserved because the external propagation factors are common to both
+spacetimes.
+\end{remark}
+
+\begin{remark}
+Proposition~\ref{prop:long} is a direct consequence of \eqref{eq:long}, which is itself
+elementary; it is classified as such and no originality is claimed for it. Its role is to
+upgrade ``fixed-amplitude transfer blindness'' from a statement about a matrix to a
+statement about the physical endpoint scattering map.
+\end{remark}
+
+As a control, the witnesses \eqref{eq:witness} share $c_{22}$ but \emph{not} the full
+matrix, so Proposition~\ref{prop:long} does not apply to them---and indeed their
+longitudinal increments differ, confirming that its hypothesis is genuinely stronger than
+endpoint-area equality. The positive instance is the family of \S\ref{sec:fixedamp}.
+
+\begin{scope}
+Proposition~\ref{prop:long} concerns the endpoint scattering map only. It says nothing
+about interior trajectories---which do differ for the family of \S\ref{sec:fixedamp},
+whose profiles differ by up to $0.31$ in sup norm---nor about intermediate tidal
+measurements, spin transport, wave propagation and phase, quantum field scattering,
+caustic multiplicities, or global causal structure. Equality of all physical scattering
+observables is not inferred.
+\end{scope}
+
+%=====================================================================
+\section{Interior optical reconstruction}\label{sec:recon}
+
+\subsection{Exact optical identities}
+
+For the vacuum pair \eqref{eq:vacpair} put $A=\psi_+\psi_-$, $q_\pm=\psi_\pm'/\psi_\pm$,
+$\theta=q_++q_-$ and $\delta=q_+-q_-$. The following hold identically, verified
+symbolically for general $f$:
+\begin{align}
+  \theta &= (\log A)', &
+  \theta' &= -\tfrac12(\theta^2+\delta^2), \label{eq:opt1}\\
+  \delta' &= -\varepsilon f - \theta\delta, &
+  (A\delta)' &= -\varepsilon A f. \label{eq:opt2}
+\end{align}
+Since $\delta(L)=0$, the last identity integrates to
+\begin{equation}\label{eq:deltaint}
+  \delta(u) = \frac{\varepsilon}{A(u)}\int_u^L A(t)f(t)\,\dd t \;\ge\; 0
+  \qquad (\varepsilon>0,\ f\ge0),
+\end{equation}
+and \eqref{eq:opt1} rearranges to $\delta^2=-2\theta'-\theta^2$, so the shear magnitude is
+recoverable from the area history alone.
+
+\begin{theorem}[interior reconstruction]\label{thm:recon}
+Fix $\varepsilon>0$ known and nonzero. Within the fixed-polarization vacuum plane-wave
+class with $f\ge0$ bounded measurable, let $[u_0,L]$ be a caustic-free interval reaching
+the terminal cut, so $A>0$ on $[u_0,L]$. Then the interior area trajectory on $[u_0,L]$
+determines $f$ uniquely there (almost everywhere), by
+\begin{equation}\label{eq:reconf}
+  f(u) = -\frac{(A\delta)'(u)}{\varepsilon A(u)},
+  \qquad \delta = +\sqrt{-2\theta'-\theta^2},
+  \qquad \theta=(\log A)'.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$A$ gives $\theta$ and $\theta'$. The sign of $\delta$ is fixed by \eqref{eq:deltaint},
+which requires the interval to reach the terminal cut, where $\delta(L)=0$ supplies the
+constant of integration: on a disconnected caustic-free subinterval not containing $L$
+neither the sign nor that constant is available, and the conclusion fails. Given that,
+$\delta$ is the nonnegative square root with no ambiguity, and \eqref{eq:opt2} gives
+\eqref{eq:reconf}, every term of which is a functional of $A$.
+\end{proof}
+
+\begin{remark}
+Writing \eqref{eq:reconf} with $(A\delta)'$ rather than $\delta'+\theta\delta$ avoids
+\emph{explicit} division by $\delta$. This matters: $\delta(u)=0$ iff $f$ vanishes a.e.\
+on $[u,L]$, so $\delta>0$ on $[0,L)$ unless $f$ has a terminal null interval, and on such
+an interval $A\delta=\varepsilon\int_u^L Af$ is still $C^1$ and \eqref{eq:reconf}
+correctly returns $f=0$; a reconstruction verified on a profile with $f\equiv0$ on
+$[0.6,L]$ returned exactly $0$ there. It does \emph{not}, however, remove all instability
+near vanishing shear, since the square root still appears inside; the measured degradation
+is reported in the Scope note below rather than claimed away.
+\end{remark}
+
+Round trips $f\to A\to f$ on $[0.1L,0.9L]$ recover the profile to relative error
+$3.0\times10^{-5}$ to $2.7\times10^{-4}$ on strictly positive test profiles.
+
+\subsection{Comparison with Ricci reconstruction, and conditioning}
+
+In the isotropic class the corresponding statement is algebraically simpler: with
+$A=\psi^2$,
+\begin{equation}\label{eq:riccirec}
+  R_{uu} = -\frac{A''}{A}+\frac{(A')^2}{2A^2} = -\frac{2\psi''}{\psi},
+\end{equation}
+\emph{two} derivatives of $A$, with no square root and no sign choice. The vacuum formula
+uses \emph{three}: $\theta=(\log A)'$ is one, $\theta'$ two, $\delta$ two, and
+$(A\delta)'$ three. So the vacuum reconstruction is a third-order functional of the area
+history, against second order for $R_{uu}$---a point an earlier version of this paper got
+wrong by asserting ``the same two derivatives''. The two models therefore differ both in
+differential order and in conditioning, though not in identifiability; in both, endpoint
+blindness persists while interior access removes it.
+
+\begin{scope}[Identifiability is not stability]
+Two amplification mechanisms were measured rather than asserted. First, two numerical
+derivatives of $A$ admit an \emph{optimal} differentiation width $H$, since roundoff
+contributes $\sim\epsilon_{\mathrm{mach}}/H^2$ and truncation $\sim H^2$. Refining the
+integration grid while keeping a narrow stencil makes the reconstruction \emph{worse}: at
+a fixed grid, a one-step stencil gives error $4.9\times10^{-1}$ where a sixteen-step
+stencil gives $3.8\times10^{-4}$, a factor of $1300$. Second, the square root has infinite
+derivative in its argument where $\delta\to0$, and the error grows from $2.2\times10^{-4}$
+to $3.6\times10^{-2}$ as the window approaches the terminal cut. A refinement found by
+this test rather than assumed: this second mechanism is \emph{not} confined to the
+observation cut, but occurs wherever $\delta\to0$, including at interior junctions of a
+profile with a terminal null interval.
+\end{scope}
+
+\begin{scope}
+Theorem~\ref{thm:recon} does not reconstruct arbitrary vacuum spacetime curvature from one
+scalar area function. It is confined to the fixed-polarization, nonnegative-profile
+plane-wave class on a caustic-free interval. If the polarization rotates, the transverse
+problem no longer decouples into two scalar equations and the argument fails at its first
+step; if $f$ changes sign, the sign of $\delta$ is no longer fixed by \eqref{eq:deltaint}
+and the square root acquires a genuine branch ambiguity.
+\end{scope}
+
+%=====================================================================
+\section{Exact optical identities and Jacobson's framework}\label{sec:jacobson}
+
+\subsection{The integrated Raychaudhuri identity}
+
+For a twist-free null congruence, $\theta'=-\tfrac12\theta^2-\sigma^2-R_{kk}$ with
+$A(L)=1$, $\theta(L)=0$ and $\theta=(\log A)'$. Putting $W=-\log A$ gives $W(L)=W'(L)=0$
+and $W''=R_{kk}+\sigma^2+\tfrac12\theta^2=:S$, so Taylor with integral remainder yields
+$W(u)=\int_u^L (t-u)S(t)\dd t$ and hence the exact identity
+\begin{equation}\label{eq:intray}
+  -\log A(0) = \int_0^L u\Big(R_{kk}+\sigma^2+\tfrac12\theta^2\Big)\,\dd u .
+\end{equation}
+The optical machinery is classical \cite{Sachs} and is attributed; only the weighted
+finite-window form is used here.
+
+In the shear-free isotropic case \eqref{eq:intray} becomes
+$-\log A(0) = \varepsilon\int_0^L uf\,\dd u + \tfrac12\int_0^L u\theta^2\,\dd u$. Since the
+witnesses \eqref{eq:witness} share both the endpoint area and the first curvature moment,
+they must share the weighted integrated nonlinear expansion $\int u\theta^2\dd u$
+exactly---even though their interior expansion histories differ. This is verified.
+
+\subsection{Exact optical compensation}\label{ss:comp}
+
+A correction is required here. An earlier version of this paper observed that in the
+vacuum class the integrand of \eqref{eq:intray} is $-u\theta'$ by \eqref{eq:opt1}, so
+that integrating by parts returns $-\log A(0)$ identically, and concluded that the
+individual weighted contributions must therefore agree for endpoint-equivalent profiles.
+\emph{That conclusion is a non sequitur and is withdrawn.} The identity constrains the
+\emph{sum}; equality of a sum does not give equality of the parts.
+
+Define, for the fixed-polarization vacuum model,
+\begin{equation}\label{eq:SE}
+  S_f(\varepsilon) = \frac12\int_0^L u\,\delta_f(u;\varepsilon)^2\,\dd u,
+  \qquad
+  E_f(\varepsilon) = \frac12\int_0^L u\,\theta_f(u;\varepsilon)^2\,\dd u,
+\end{equation}
+so that $S_f+E_f=-\log A_f(0;\varepsilon)$ by \eqref{eq:intray}. Endpoint equivalence
+gives equality of the sum only.
+
+\begin{theorem}[optical compensation]\label{thm:comp}
+There exist distinct nonnegative curvature profiles producing identical complete
+endpoint-area responses whose weighted integrated shear and expansion contributions
+\emph{differ}, the differences compensating exactly:
+\[
+  S_A-S_B \;=\; -\,(E_A-E_B) \;=\; +\frac{109}{60}\,\varepsilon^4 + O(\varepsilon^6).
+\]
+\end{theorem}
+
+\begin{proof}
+Take $L=4$ and the piecewise-constant profiles on four consecutive unit intervals
+\begin{equation}\label{eq:pair}
+  f_A=(2,1,1,2), \qquad f_B=(1,2,2,1),
+\end{equation}
+which are reflection half-shifts of one another, so by the reflection theorem of
+\cite{DeJesus2026} their endpoint data $\psi(0;\varepsilon)$ coincide identically; this
+was verified independently in exact rational arithmetic through order $\varepsilon^{7}$.
+Both share the total integrated curvature $6$ and the first moment $J_1=12$.
+
+With $M_f(u)=\int_u^L f$, the vacuum optical equations \eqref{eq:opt2} give
+$\delta_f=\varepsilon M_f+O(\varepsilon^3)$, and then \eqref{eq:opt1} gives
+$\theta_f(u)=\tfrac{\varepsilon^2}{2}\int_u^L M_f(t)^2\dd t+O(\varepsilon^4)$. Hence
+\begin{equation}\label{eq:E4}
+  E_f(\varepsilon)=\frac{\varepsilon^4}{8}\int_0^L u\,G_f(u)^2\,\dd u+O(\varepsilon^6),
+  \qquad G_f(u)=\int_u^L M_f(t)^2\,\dd t .
+\end{equation}
+For \eqref{eq:pair} the tail functions are piecewise linear,
+\[
+  M_A=\begin{cases}6-2u,&[0,1]\\ 5-u,&[1,3]\\ 8-2u,&[3,4]\end{cases}
+  \qquad
+  M_B=\begin{cases}6-u,&[0,1]\\ 7-2u,&[1,3]\\ 4-u,&[3,4],\end{cases}
+\]
+so $G_f$ is piecewise cubic and the integrals in \eqref{eq:E4} are exact rationals:
+\[
+  [\varepsilon^4]E_A=\frac{5909}{70},\qquad
+  [\varepsilon^4]E_B=\frac{36217}{420},\qquad
+  [\varepsilon^4](E_A-E_B)=-\frac{109}{60}.
+\]
+Since the endpoint areas agree as formal power series, $-\log A_A=-\log A_B$, and
+$S_f+E_f=-\log A_f(0)$ forces $S_A-S_B=-(E_A-E_B)$.
+\end{proof}
+
+\begin{remark}
+The same pair separates the complementary boundary datum at second order,
+\[
+  \psi_A'(0;\varepsilon)-\psi_B'(0;\varepsilon) = -\tfrac32\,\varepsilon^2+O(\varepsilon^3),
+\]
+which follows from $\psi'(0)=\tfrac{\varepsilon}{2}M(0)-\tfrac{\varepsilon^2}{4}I
++O(\varepsilon^3)$ with $I=M(0)J_1-\int_0^L M^2$, obtained by integrating
+$I=\int_0^L f\big(\int_t^L M\big)$ by parts using $M'=-f$. Since the first moments agree,
+the separation is $-\tfrac14\big(\int M_B^2-\int M_A^2\big)=-\tfrac14\cdot 6$. This gives
+the analytic witness used in \S\ref{sec:hier}.
+\end{remark}
+
+\subsection{The smooth extension}\label{ss:smooth}
+
+Theorem~\ref{thm:comp} is proved for piecewise-constant profiles, where the coefficients
+are exact rationals. We now show the phenomenon survives smoothing, so that it occurs
+among genuinely smooth non-isometric vacuum sandwich waves.
+
+Write the fourth-order coefficient of \eqref{eq:E4} as
+\begin{equation}\label{eq:Cf}
+  C(f) = \frac18\int_0^L u\,G_f(u)^2\,\dd u,
+  \qquad G_f(u)=\int_u^L M_f(t)^2\,\dd t,
+  \qquad M_f(u)=\int_u^L f ,
+\end{equation}
+so that $E_f(\varepsilon)=\varepsilon^4C(f)+O(\varepsilon^6)$.
+
+\begin{lemma}[continuity of the optical coefficient]\label{lem:cont}
+Let $f_\eta\to f$ in $L^1[0,L]$ with $0\le f_\eta\le B$ uniformly. Then
+$C(f_\eta)\to C(f)$.
+\end{lemma}
+
+\begin{proof}
+For every $u$, $|M_{f_\eta}(u)-M_f(u)|=\big|\int_u^L(f_\eta-f)\big|\le\|f_\eta-f\|_{1}$,
+so $\|M_{f_\eta}-M_f\|_\infty\le\|f_\eta-f\|_1\to0$. Since $\|M_{f_\eta}\|_\infty$ and
+$\|M_f\|_\infty$ are bounded by $BL$,
+\[
+  \|G_{f_\eta}-G_f\|_\infty
+  \le \int_0^L\big|M_{f_\eta}^2-M_f^2\big|
+  \le 2BL^2\,\|M_{f_\eta}-M_f\|_\infty \longrightarrow 0 ,
+\]
+and then $|C(f_\eta)-C(f)|\le\tfrac18 L^2\big(\|G_{f_\eta}\|_\infty+\|G_f\|_\infty\big)
+\|G_{f_\eta}-G_f\|_\infty\to0$.
+\end{proof}
+
+\begin{lemma}[smooth generators]\label{lem:gen}
+Let $g=2$ on $[0,1)$ and $1$ on $[1,2]$. For $\eta>0$ put
+\[
+  g_\eta(u)=\Big[2\big(1-\chi_\eta(u)\big)+\chi_\eta(u)\Big]\,
+            \varphi\!\Big(\frac{u}{\eta}\Big)\varphi\!\Big(\frac{2-u}{\eta}\Big),
+\]
+where $\varphi$ is the standard $C^\infty$ transition equal to $0$ for $t\le0$, to $1$
+for $t\ge1$, and vanishing to all orders at $t=0$, and
+$\chi_\eta(u)=\varphi\big((u-1+\eta)/2\eta\big)$. Then $g_\eta$ is $C^\infty$, satisfies
+$0<g_\eta\le2$ on $(0,2)$, has all derivatives vanishing at $0$ and at $2$, equals $g$
+off a set of measure $O(\eta)$, and therefore $g_\eta\to g$ in $L^1$ with the family
+uniformly bounded by $2$.
+\end{lemma}
+
+The endpoint cutoff is identically $1$ on $[\eta,2-\eta]$, which is what makes the $L^1$
+rate $O(\eta)$. Note that $\supp g_\eta=[0,2]$ exactly, after extension by zero: the
+generator is positive throughout the \emph{open} interval and is not compactly contained
+in it. That distinction matters for Corollary~\ref{cor:B}.
+
+\begin{corollary}[smooth optical compensation]\label{cor:smooth}
+Put $f_{A,\eta}=g_\eta\cdot g_\eta^{\mathrm{rev}}$ and
+$f_{B,\eta}=g_\eta^{\mathrm{rev}}\cdot g_\eta$ on $[0,4]$, extended by zero. Then for all
+sufficiently small $\eta$ these are smooth, nonnegative, compactly supported profiles
+defining \emph{non-isometric} vacuum sandwich plane waves whose complete
+amplitude-resolved endpoint-area responses agree identically, while their weighted
+integrated shear and expansion contributions differ on a nonempty interval of small
+nonzero amplitudes, the differences compensating exactly.
+\end{corollary}
+
+\begin{proof}
+Because all derivatives of $g_\eta$ vanish at $0$ and $2$, both concatenations are
+$C^\infty$ across the junction $u=2$ and extend smoothly by zero outside $[0,4]$; both are
+nonnegative with $\supp f_{\cdot,\eta}=[0,4]$ exactly, and both are palindromes,
+$f(u)=f(4-u)$. Being reflection half-shifts of one another, the exact transfer-matrix
+reflection theorem of \cite{DeJesus2026} gives
+$P_{f_{A,\eta}}(\varepsilon)=P_{f_{B,\eta}}(\varepsilon)$ identically in $\varepsilon$,
+hence $O_W(f_{A,\eta})=O_W(f_{B,\eta})$; this is an exact algebraic statement about a
+product of block transfer matrices, not a numerical coincidence.
+
+Since $g_\eta\to g$ in $L^1$ with a uniform bound, the concatenations converge in $L^1$ to
+the piecewise-constant pair \eqref{eq:pair} with a uniform bound, so by
+Lemma~\ref{lem:cont}
+\[
+  C(f_{A,\eta})-C(f_{B,\eta}) \longrightarrow C(f_A)-C(f_B) = -\frac{109}{60}\neq0 .
+\]
+Hence the difference is nonzero for all sufficiently small $\eta$, and for such $\eta$ the
+weak-amplitude expansion \eqref{eq:E4} gives $E_{f_{A,\eta}}\neq E_{f_{B,\eta}}$ on a
+nonempty interval of small nonzero $\varepsilon$; the shared endpoint-area function then
+forces $S_{f_{A,\eta}}-S_{f_{B,\eta}}=-(E_{f_{A,\eta}}-E_{f_{B,\eta}})$ there. In
+particular $f_{A,\eta}\neq f_{B,\eta}$, their optical coefficients differing. Both have
+support exactly $[0,4]$ and $f_{A,\eta}$ is a palindrome, so Corollary~\ref{cor:B}---and
+with it the residual Brinkmann group of Theorem~\ref{thm:HS}---gives non-isometry.
+\end{proof}
+
+\begin{scope}
+The smoothed coefficient difference is \emph{not} claimed to equal $-109/60$ for any
+particular $\eta$; that value is the limit inherited from the piecewise-constant pair, and
+numerically the difference approaches it from above ($-1.43$, $-1.62$, $-1.71$, $-1.76$ at
+$\eta=0.08,0.04,0.02,0.01$). The smooth profiles do \emph{not} satisfy a strictly positive
+lower bound at their support boundaries, so the sharp fixed-positive-bound results are not
+available for them; and $f_{A,\eta}$ vanishes at the single interior junction $u=2$, which
+leaves $\supp f_{A,\eta}=[0,4]$ unaffected since the support is the closure of
+$\{f\neq0\}$. The common caustic-free amplitude interval is nonempty because
+$\psi_f(0;\varepsilon)\to1$ as $\varepsilon\to0$ uniformly over the bounded family.
+Finally, the compensating terms are \emph{optical}: they are not identified with
+thermodynamic entropy production.
+\end{scope}
+
+\subsection{Differential sensitivity}
+
+From \eqref{eq:deltaint}, $\delta=\varepsilon\int_u^L f+O(\varepsilon^3)$ while
+$\theta=O(\varepsilon^2)$, so
+\begin{equation}\label{eq:weak}
+  -\log A(0;\varepsilon)
+  = \frac{\varepsilon^2}{2}\int_0^L u\Big(\int_u^L f(t)\,\dd t\Big)^2 \dd u
+  + O(\varepsilon^4),
+\end{equation}
+confirmed by the near-constancy of the residual divided by $\varepsilon^4$ across a
+fourfold amplitude range. Comparing with
+$A(0;\varepsilon)=1+\tfrac{\varepsilon^2}{4}(2J_2-J_1^2)+O(\varepsilon^4)$ recovers the
+exact optical identity $2J_2-J_1^2=-2\int_0^L uM(u)^2\dd u$ of \cite{DeJesus2026}, with
+$M(u)=\int_u^L f$---an independent derivation agreeing term by term.
+
+The shear is therefore first order in $\varepsilon$ while the area deficit is second: a
+directional deformation is detectable at an amplitude where the collective area response is
+still quadratically small.
+
+\begin{scope}
+This is a statement about perturbative orders of \emph{different observables}. It is not a
+statement about different rates of physical time, and must not be read as one.
+\end{scope}
+
+\subsection{Scope relative to Jacobson}
+
+Jacobson's construction \cite{Jacobson1995} balances, to leading order, an
+affine-weighted boost-energy integral $\propto\int\lambda\,T_{ab}k^ak^b$ against an
+area-associated entropy response. For the witnesses the \emph{leading-order
+affine-weighted boost-energy integral} agrees: both profiles are palindromes about $L/2$,
+so they share the total mass and the first moment, and therefore any linear affine
+weighting of the source agrees---whether measured from $u=0$ or from the stationary
+endpoint $u=L$. Since the endpoint area is also shared, the \emph{assigned
+area-associated entropy response} agrees. Separation appears only at the \emph{second}
+affine moment, which does not enter the leading-order balance. The mechanism is the
+reflection symmetry that produces the endpoint-area blindness: a weight of degree at most
+one cannot see a reflection about the midpoint.
+
+\begin{scope}
+The \emph{exact finite-window optical focusing} identity \eqref{eq:intray} is \emph{not}
+Jacobson's local-equilibrium Clausius relation, and the two are not equated here.
+Jacobson's derivation uses a leading-order boost-energy weighting on a small local Rindler
+horizon; \eqref{eq:intray} is exact on a finite window and contains the nonlinear
+expansion term $\tfrac12\int u\theta^2$, which has no counterpart in the leading-order
+balance. Equating them would require a further proof, which is not supplied.
+
+The defensible interpretation is the one now established by Theorem~\ref{thm:comp} and
+Corollary~\ref{cor:smooth}: equal collective area responses can conceal
+\emph{individually different} optical contributions to the focusing, the shear and
+expansion parts differing while their sum is exactly preserved. This is the sharpest form
+of the principle that different underlying contributions can produce identical collective
+geometry.
+
+No claim is made of: equality of microscopic entropy; equality of quantum entanglement
+entropy; equality of thermodynamic entropy production; a derivation of Einstein's
+equations; different physical rates of time; a microscopic theory of gravity; or any
+contradiction of Jacobson's results \cite{EGJ2006,Jacobson2015}. The Einstein field
+equation holds exactly in both witness spacetimes and is what generated them. The
+distinction between first-order directional shear sensitivity and second-order collective
+area sensitivity, established in \eqref{eq:weak}, is retained.
+\end{scope}
+
+%=====================================================================
+\section{The observational hierarchy}\label{sec:hier}
+
+Consider the observers
+\[
+\begin{array}{ll}
+O_0: & \text{all polynomial scalar curvature invariants}\\
+O_1: & \text{one endpoint-area value at a fixed amplitude}\\
+O_2: & \text{the complete amplitude-resolved endpoint area}\\
+O_3: & \text{the complementary boundary derivative at one amplitude}\\
+O_4: & \text{the complete amplitude-resolved endpoint Jacobi matrix}\\
+O_5: & \text{the full transfer matrix at one fixed amplitude}\\
+O_6: & \text{the full geodesic endpoint scattering map at one amplitude}\\
+O_7: & \text{the complete interior area trajectory on }[0,L]\\
+O_8: & \text{the interior area and shear trajectories}\\
+O_9: & \text{the complete parallel-propagated tidal curvature history.}
+\end{array}
+\]
+
+A correction is required here too. An earlier version identified $O_4$ with the
+classical two-spectra datum of the inverse string problem and concluded that $O_4$ is
+complete. \emph{That is wrong.} In the fixed-polarization vacuum class the endpoint
+Jacobi matrix is diagonal,
+\[
+  J_f(0;\varepsilon)=\begin{pmatrix}P_f(\varepsilon)&0\\0&P_f(-\varepsilon)\end{pmatrix},
+  \qquad \det J_f(0;\varepsilon)=P_f(\varepsilon)P_f(-\varepsilon)=O_W(f)(\varepsilon),
+\]
+because the two transverse sectors obey \eqref{eq:vacpair}. So its entire information
+content is the pair $\big(P_f(\varepsilon),P_f(-\varepsilon)\big)$.
+
+\begin{proposition}\label{prop:O2O4}
+On the admissible class of Theorem~\ref{thm:fibre}, $O_2\equiv O_4$. Neither is
+injective.
+\end{proposition}
+
+\begin{proof}
+$O_4\ge O_2$ because the area is the determinant. Conversely $O_2=O_W$ determines $P_f$
+by Theorem~\ref{thm:fibre}, and $P_f$ determines both diagonal entries, so $O_2\ge O_4$.
+In the isotropic model the area is $P_f^2$ and $P_f(0)=1$ fixes the analytic square root,
+giving the same conclusion. Non-injectivity is witnessed by \eqref{eq:pair}.
+\end{proof}
+
+Consequently the implication $O_3\le O_4$ asserted earlier is \emph{false} and is
+removed: the pair \eqref{eq:pair} shares $P_f$ at every order, hence shares $O_4$ by
+Proposition~\ref{prop:O2O4}, while its complementary boundary derivative differs at order
+$\varepsilon^2$. The amplitude-resolved Jacobi matrix does not determine $\psi'(0)$. Nor
+is the converse claimed: a single complementary derivative at one amplitude does not
+resolve every endpoint fibre.
+
+The observer genuinely related to the classical inverse problem is instead
+\begin{equation}\label{eq:O10}
+  O_{10}(f):\ \varepsilon\mapsto\big(P_f(\varepsilon),\ \psi_f'(0;\varepsilon)\big),
+\end{equation}
+the pair of boundary responses of the mixed Dirichlet/Neumann string. Classical
+two-spectra uniqueness applies to this datum on the class of positive finite Krein
+strings of fixed total length with no terminal stress-free interval; the last proviso is
+needed because appending $f\equiv0$ on $[L,L']$ changes neither $\psi(L)$ nor $\psi'(L)$
+while lengthening the window, so the window length must be part of the datum.
+
+The implications that do hold are these. $O_0$ is \emph{trivial} on the whole pp-wave
+class, every polynomial scalar curvature invariant vanishing identically; non-polynomial
+Cartan invariants are a different observer, not in this list, and they do solve the
+equivalence problem \cite{MilsonMcNuttColey2012,CHP2009}. $O_1\le O_2\equiv O_4$ by
+Proposition~\ref{prop:O2O4}. $O_5\equiv O_6$ by Proposition~\ref{prop:long} in both
+directions. $O_7\equiv O_8\equiv O_9$, since the interior area trajectory alone is
+complete---by \eqref{eq:riccirec} in the isotropic class and by
+Theorem~\ref{thm:recon} in the vacuum class. And $O_{10}\ge O_2$ strictly, the pair
+\eqref{eq:pair} again being the witness.
+
+\begin{theorem}\label{thm:partial}
+The observers above do not form a total order: $O_2$ and $O_5$ are incomparable, within
+the isotropic Ricci profile class.
+\end{theorem}
+
+\begin{proof}
+Both directions are now analytic rather than numerical.
+
+\emph{Same $O_2$, different $O_5$.} For the pair \eqref{eq:pair}, $\psi(0;\varepsilon)$
+agrees identically while
+$\psi_A'(0;\varepsilon)-\psi_B'(0;\varepsilon)=-\tfrac32\varepsilon^2+O(\varepsilon^3)$
+by the Remark in \S\ref{ss:comp}. The transfer matrices therefore differ for all
+sufficiently small nonzero $\varepsilon$.
+
+\emph{Same $O_5$, different $O_2$.} Take the constant baseline $f_0>0$ with
+$\psi_0=\cos(k(L-u))$, $k^2=\varepsilon_0f_0/2$, $kL<\pi/2$, and
+$\widetilde\psi=\psi_0e^{r}$ with $r$ supported in the interior. Preserving the complete
+transfer requires $\mathcal S(r)=\int_0^L\psi_0^{-2}(e^{-2r}-1)=0$. The first-order
+endpoint coefficient is governed by $J_1(f)=\int_0^L uf$, and multiplying
+\eqref{eq:ftil} by $u$ and integrating by parts,
+\[
+  J_1(\widetilde f)-J_1(f_0)
+  = \frac{4}{\varepsilon_0}\int_0^L (Q+uQ')\,r\,\dd u
+  - \frac{2}{\varepsilon_0}\int_0^L u\,(r')^2\,\dd u .
+\]
+The two linearized weights are $\psi_0^{-2}$ and $Q+uQ'$, and their ratio is
+\[
+  \frac{Q+uQ'}{\psi_0^{-2}} = Q\psi_0^2-uk^2,
+  \qquad
+  \frac{\dd}{\dd u}\big(Q\psi_0^2-uk^2\big) = -2k^2\psi_0^2 < 0
+\]
+on a caustic-free window, so the ratio is strictly monotone and the weights are linearly
+independent. The implicit function theorem applied to
+$(\mathcal S, J_1)$ on a two-parameter family of interior bumps therefore yields an exact
+transfer-preserving perturbation for which $J_1$ changes, hence for which $O_2$ changes.
+\end{proof}
+
+\begin{scope}
+The second construction preserves the \emph{scalar} transfer of the isotropic Ricci
+model. It is not extended to equality of the complete vacuum transfer matrix, which would
+require preserving both polarization sectors simultaneously.
+\end{scope}
+
+The strict separations, each with a witness, are
+\[
+  O_0<O_1<O_2\equiv O_4<O_{10},\qquad O_5<O_2{+}O_5,\qquad O_5<O_7,
+  \qquad O_2\parallel O_5 ,
+\]
+the central strict step being $O_2<O_{10}$: the entire nonperturbative amplitude family
+of area measurements buys nothing on the witness pair, and only the complementary
+boundary response separates it.
+
+\subsection{Interpretation, stated narrowly}
+
+The strongest defensible conclusion is not that spacetime is unpredictable. It is that
+particular \emph{projections} of the geometry are insufficient to reconstruct particular
+curvature properties, and that which projections suffice depends on the observation
+geometry: two cross-sections do not suffice, an interior history does, and the gap between
+them is explicitly measured. Collective geometric responses remain exactly
+predictable---the endpoint area is an exact, computable function of the amplitude---while
+concealing the distribution that produced them.
+
+%=====================================================================
+\section{Prior art and limitations}\label{sec:prior}
+
+\subsection{What is attributed}
+
+Beyond Theorem~\ref{thm:HS} and \cite[Thm.~8]{HollandSparling2024}, discussed in
+\S1.2: the vanishing of all polynomial scalar curvature invariants for pp-waves is the
+classical VSI property, and non-polynomial local scalar invariants need \emph{not} vanish
+in VSI spacetimes \cite{CHP2009}---so every scalar-blindness statement here is scoped to
+polynomial invariants. The equivalence problem for vacuum pp-waves is solved by the
+Karlhede algorithm, requiring at most fourth-order covariant derivatives with that bound
+sharp \cite{MilsonMcNuttColey2012}. The growth, zero-positivity and genus-zero
+factorization used in \S\ref{sec:fibre} are classical Krein-string theory
+\cite{Krein,Tourigny2011}, as is classical two-spectra uniqueness for $O_{10}$. The optical
+scalars and Sachs equations are classical \cite{Sachs}. Penrose limits and the geometry of
+wavelike spacetimes with parallel rays are surveyed in
+\cite{RocheAazamiCederbaum2023,Blau}. Fixed-energy non-uniqueness in inverse scattering is
+a well-known general phenomenon.
+
+On the memory side, Flanagan, Grant, Harte and Nichols \cite{FGHN2020} describe a
+degeneracy of persistent observables in nonlinear plane waves and emphasize the Wronskian
+$W=a\dot b-\dot a b$ as the nonlinear relation replacing the linear-order degeneracies.
+That Wronskian \emph{is} the constraint $\det\Phi=1$ used in \S\ref{sec:memory}. The two
+notions must not be conflated: theirs concerns relations \emph{among different observables
+within a single spacetime}; ours concerns \emph{two non-isometric spacetimes sharing one
+observable}.
+
+\subsection{Classification of the present results}
+
+\emph{Classical, re-verified:} the exact Einstein realizations; VSI; the Rosen--Brinkmann
+correspondence; the optical identities \eqref{eq:opt1}--\eqref{eq:opt2}; the integrated
+form \eqref{eq:intray}; Steps 1--3 of Theorem~\ref{thm:fibre}.
+
+\emph{Direct consequences of established results:} Corollary~\ref{cor:B};
+Proposition~\ref{prop:long}; $O_5\equiv O_6$; $O_7\equiv O_8\equiv O_9$ in the isotropic
+class.
+
+\emph{New specializations:} Step 4 of Theorem~\ref{thm:fibre} and hence the fibre
+equivalence itself; Theorem~\ref{thm:recon} as a stated uniqueness theorem with the
+$(A\delta)'$ form; the family of \S\ref{sec:fixedamp} preserving transfer and total
+curvature simultaneously; Proposition~\ref{prop:memory} with the coordinate \eqref{eq:xi}.
+
+\emph{Potentially original sharp results:} Theorem~\ref{thm:rigid} with
+Corollaries~\ref{thm:rigid} and \ref{cor:poincare}, and Lemma~\ref{lem:F1d}.
+
+\emph{Computational findings:} the exhaustive discrete fibre equality; the unchanged sharp
+vacuum constants; the adversarial rigidity check; Theorem~\ref{thm:partial}; and
+Theorem~\ref{thm:comp}.
+
+\emph{Open:} the complete classification of endpoint-degenerate pairs---their
+\emph{existence} beyond the palindromic case is already established in
+\cite{DeJesus2026}, and by Proposition~\ref{prop:memory} non-palindromicity alone does not
+give unequal fixed-cut displacement, since cyclic exchange preserves the trace; whether
+Corollary~\ref{thm:rigid} extends to perturbations that move the endpoint jet; whether the
+coercivity constant in \eqref{eq:quant} is optimal; whether optical compensation survives
+smoothing of the half-shift pair; and stable, as opposed to exact, recovery in
+Theorem~\ref{thm:recon}.
+
+We make no claim of exhaustive priority. Where a result was not found in the literature we
+reviewed, we say so in exactly those terms.
+
+%=====================================================================
+\section{Reproducibility}\label{sec:repro}
+
+All computations are in the accompanying repository, released as
+\texttt{v1.1.0} of \href{https://github.com/innerlightr-wq/sturmian-horizon-focusing}%
+{\texttt{innerlightr-wq/sturmian-horizon-focusing}} and archived at
+\href{https://doi.org/10.5281/zenodo.24950033}{doi:10.5281/zenodo.24950033}. They were produced in three
+successive campaigns, whose assertion counts are reported separately rather than merged:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+campaign & assertions\\
+\midrule
+initial relativistic realization and non-isometry & 94\\
+theorem consolidation (fibres, reconstruction, rigidity, hierarchy) & 102\\
+release audit (corrections of this and the preceding version) & 73\\
+\midrule
+total & 269\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every printed assertion is a computed boolean. Each suite's runner resolves paths against
+its own location and was verified from two different working directories, and two full runs
+produce byte-identical logs. These totals are separate from, and do not include, the
+verification of the antecedent repository \cite{DeJesus2026}.
+
+\emph{Fifteen} elementary algebraic cores are formalized in Lean~4.36.0, core only with no
+Mathlib and zero \texttt{sorry}, all in the single file
+\texttt{lean/BoundaryBlindness.lean}: the reflection involution and its fixing of the
+off-diagonal entries; the exchange criterion; the cyclic trace identity and its consequence
+for the diagonal, underlying Proposition~\ref{prop:memory}; the consequences of $\det=1$;
+the nonnegativity step of Corollary~\ref{thm:rigid} and its one-sided form; the
+positive-root recovery of Theorem~\ref{thm:fibre}; and the support and orbit steps of
+Corollary~\ref{cor:B}. There is no double counting: the fifteen are distinct theorems in
+one file. An axiom audit is inlined in the Lean source and runs on every compile; this is
+not decoration, since two theorems in this work initially compiled without error while
+depending on \texttt{sorryAx} after a tactic failed silently.
+
+\begin{scope}
+Formalizing those cores does \emph{not} constitute formal verification of this
+manuscript, of the differential geometry, of the entire-function arguments, of the
+quadrature, or of the Einstein equations. Each is the finite algebraic step on which a
+larger analytic proof turns, and nothing more is claimed.
+\end{scope}
+
+Numerical agreement is never used to establish an exact identity: every exact identity
+above is verified symbolically in \texttt{sympy}, and the discrete fibre theorem in exact
+rational arithmetic over $\QQ$. Numerics establish only the existence and distinctness of
+witnesses and the stated residual-to-separation ratios, every one of which exceeds $10^6$.
+
+%=====================================================================
+\section*{Disclosure of AI assistance}
+\addcontentsline{toc}{section}{Disclosure of AI assistance}
+
+The research direction, the governing principle, the choice of problems and all final
+decisions are the author's. Several candidate theorems and proof strategies---in particular
+the proposal to study vacuum interior reconstruction and longitudinal geodesic scattering,
+and the suggested route to the constant-curvature obstruction---were proposed by ChatGPT
+(OpenAI). Independent verification, the symbolic and exact-rational computations, the
+corrections recorded in \S\ref{sec:prior} and in the accompanying
+\texttt{FAILED\_HYPOTHESES.md}, the Lean formalization, several additional results, and
+the preparation of this manuscript were carried out by Claude (Anthropic). In particular,
+the attribution correction concerning \cite{HollandSparling2024} was made during
+verification, after an earlier draft had wrongly presented the residual isometry group as
+derived rather than cited.
+
+A subsequent review round, conducted by ChatGPT on the compiled manuscript, identified two
+substantive mathematical errors corrected in this version: the non sequitur in the earlier
+treatment of the vacuum optical split, now replaced by Theorem~\ref{thm:comp}; and the
+incorrect identification of the amplitude-resolved endpoint Jacobi matrix with classical
+two-spectra data, now Proposition~\ref{prop:O2O4}. That review also proposed the
+counterexample \eqref{eq:pair}, the removal of the support restriction in the rigidity
+theorem, and the exact deficit identity \eqref{eq:deficit}. The coefficients, identities
+and inequalities so proposed were verified independently by Claude in exact rational and
+symbolic arithmetic, together with the bibliographic corrections recorded in
+\S\ref{sec:prior}.
+
+A final consistency review, again by ChatGPT on the compiled manuscript, identified a
+residual statement error in Theorem~\ref{thm:dich}---the assertion that the fixed-transfer
+fibre of a constant profile is a singleton, which contradicted Theorem~\ref{thm:partial}
+of the same paper---and proposed the continuity argument now given as Lemma~\ref{lem:cont}
+and Corollary~\ref{cor:smooth}, closing the smooth extension left open in the preceding
+version. Both were verified independently by Claude: the first by explicitly constructing a
+transfer-preserving perturbation of a constant baseline, the second by the uniform bounds
+of Lemma~\ref{lem:cont} together with numerical confirmation of the limit. The author is
+responsible for the content.
+
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{DeJesus2026} E.~De Jes\'us,
+\emph{Exact Observational Blindness in Horizon Focusing: Transfer-Matrix Symmetry and
+Sharp Limits on Source Reconstruction}, release v1.0.0, 7 December 2026.
+\href{https://github.com/innerlightr-wq/sturmian-horizon-focusing/releases/tag/v1.0.0}%
+{github.com/innerlightr-wq/sturmian-horizon-focusing/releases/tag/v1.0.0}, commit
+\texttt{51c0f0212512d645a498cea5c253d1531c8d114f}. (No Zenodo record for this work could
+be located at the time of writing. The DOI \texttt{10.5281/zenodo.24909194} cited in an
+earlier draft belongs to a different manuscript by the same author, on Boolean solution
+spaces; that citation is withdrawn.)
+
+\bibitem{HollandSparling2024} J.~Holland and G.~Sparling,
+\emph{Sachs equations and plane waves II: Isometries and conformal isometries},
+arXiv:2405.12748 [math-ph], 2024.
+
+\bibitem{PSC2023} A.~Panagiotopoulos, G.~Sparling and M.~Christodoulou,
+\emph{Incompleteness theorems for observables in general relativity},
+Phys.\ Rev.\ Lett.\ \textbf{131} (2023) 171402.
+
+\bibitem{MilsonMcNuttColey2012} R.~Milson, D.~McNutt and A.~Coley,
+\emph{Invariant classification of vacuum pp-waves}, arXiv:1209.5081 [gr-qc], 2012.
+
+\bibitem{CHP2009} A.~Coley, S.~Hervik and N.~Pelavas,
+\emph{Nonvanishing local scalar invariants even in VSI spacetimes with all polynomial
+curvature scalar invariants vanishing},
+Class.\ Quantum Grav.\ \textbf{26} (2009) 055016.
+
+\bibitem{FGHN2020} \'E.~\'E.~Flanagan, A.~M.~Grant, A.~I.~Harte and D.~A.~Nichols,
+\emph{Persistent gravitational wave observables: Nonlinear plane wave spacetimes},
+Phys.\ Rev.\ D \textbf{101} (2020) 104033.
+
+\bibitem{Harte2024} A.~I.~Harte et al.,
+\emph{Gravitational wave memory and its effects on particles and fields},
+arXiv:2407.00174, 2024.
+
+\bibitem{RocheAazamiCederbaum2023} C.~Roche, A.~B.~Aazami and C.~Cederbaum,
+\emph{Exact parallel waves in general relativity},
+Gen.\ Relativ.\ Gravit.\ \textbf{55} (2023); arXiv:2207.03591.
+
+\bibitem{Blau} M.~Blau, \emph{Plane waves and Penrose limits}, lecture notes.
+
+\bibitem{Krein} M.~G.~Krein,
+\emph{On the inverse problem for an inhomogeneous string}, and related works on the
+Krein--Stieltjes string and Krein's correspondence.
+
+\bibitem{Tourigny2011} Y.~Tourigny,
+\emph{Continued fraction solution of Krein's inverse problem},
+Inverse Problems \textbf{27} (2011) 085008; arXiv:1101.2989 [math.SP].
+
+\bibitem{Sachs} R.~K.~Sachs,
+\emph{Gravitational waves in general relativity VI: the outgoing radiation condition},
+Proc.\ Roy.\ Soc.\ A \textbf{264} (1961) 309; and the standard optical-scalar literature.
+
+\bibitem{Jacobson1995} T.~Jacobson,
+\emph{Thermodynamics of spacetime: the Einstein equation of state},
+Phys.\ Rev.\ Lett.\ \textbf{75} (1995) 1260; arXiv:gr-qc/9504004.
+
+\bibitem{EGJ2006} C.~Eling, R.~Guedens and T.~Jacobson,
+\emph{Non-equilibrium thermodynamics of spacetime},
+Phys.\ Rev.\ Lett.\ \textbf{96} (2006) 121301; arXiv:gr-qc/0602001.
+
+\bibitem{Jacobson2015} T.~Jacobson,
+\emph{Entanglement equilibrium and the Einstein equation},
+Phys.\ Rev.\ Lett.\ \textbf{116} (2016) 201101; arXiv:1505.04753.
+
+\end{thebibliography}
+
+\end{document}

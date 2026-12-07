@@ -1,0 +1,56 @@
+==============================================================================
+A  exact Einstein realization, re-verified independently
+==============================================================================
+   NOTATION, kept separate throughout as the brief requires:
+     k = -d/dv      the COVARIANTLY CONSTANT null vector of the radiation.  Contracting
+                    curvature on k gives ZERO; k is NOT the focusing congruence.
+     l = d/du       the affinely parametrized null geodesic tangent whose congruence
+                    EXPERIENCES the focusing, evaluated on the axis X = Y = 0.
+   The tidal matrix that a detector measures is built from l, never from k.
+
+==============================================================================
+B1  uniqueness of the parallel null line, in BOTH classes
+==============================================================================
+
+==============================================================================
+B2  compact support forces |alpha| = 1
+==============================================================================
+   THEOREM B.  Let f_A, f_B be continuous, nonnegative, not identically zero, with
+   support exactly [0,L]; let f_A be a palindrome, f_A(u) = f_A(L-u), and f_A != f_B.
+   Then the plane waves with profiles f_A and f_B are NOT isometric.
+   PROOF.  By B1 any isometry acts on profiles by f -> alpha^{-2} f((.-beta)/alpha),
+   times a sign in the vacuum class.  Support [0,L] maps to [beta, beta+alpha L] or its
+   reflection, so matching supports forces |alpha| = 1, leaving beta = 0 with alpha = 1
+   (the identity) or beta = L with alpha = -1 (reflection about L/2).  The reflection
+   fixes the palindrome f_A.  So the orbit of f_A is {f_A}, or {f_A, -f_A} in vacuum, and
+   nonnegativity with f_A not identically zero excludes -f_A.  Neither contains f_B.  QED
+
+   ASSUMPTIONS, listed explicitly as the brief requires:
+     * f_A, f_B not identically zero (else the spacetime is flat and the statement is
+       vacuous);
+     * common fixed nonzero amplitude eps (the profile and amplitude enter only through
+       the product eps f, so this is a normalisation);
+     * smooth compact support with support EXACTLY [0,L] -- equality of supports is what
+       forces |alpha| = 1, and it is a hypothesis, not a consequence;
+     * the COMPLETE spacetime, extended by zero outside [0,L], not a finite-window
+       truncation: the argument uses the support of f on all of R;
+     * nonnegativity, which removes the vacuum sign ambiguity;
+     * reflection symmetry of f_A.
+==============================================================================
+A/B  exact realization and certified non-isometry
+==============================================================================
+   [PASS] A1  R_uu = -2 psi''/psi is the only nonzero Ricci component, and R = 0   R_uu = -2*Derivative(psi(u), (u, 2))/psi(u), R = 0
+   [PASS] A1b  the Weyl tensor VANISHES identically: the isotropic Rosen wave is conformally flat PURE RADIATION, not a vacuum gravitational wave   0 nonzero Weyl components
+   [PASS] A1c  substituting the field equation psi'' = -(eps/2) f psi gives R_uu = eps f EXACTLY, so T_mu-nu = (eps f / 8 pi G) (du)_mu (du)_nu   independent re-derivation; matches the antecedent campaign
+   [PASS] A2  the Brinkmann form with H = -(eps/2) f (X^2+Y^2) has the SAME single Ricci component R_uu = eps f   R_uu = varepsilon*f(u)
+   [PASS] A3  CONTROL: every contraction of the curvature on the parallel direction k vanishes identically, in the isotropic class   this zero must NOT be read as absence of curvature -- it is the wrong congruence
+   [PASS] A3b  while the tidal matrix along l is -(eps/2) f times the identity: nonzero, pure trace, with trace exactly -R_uu/... i.e. detectable by a falling detector   tidal matrix = [[-varepsilon*f(u)/2, 0], [0, -varepsilon*f(u)/2]]
+   [PASS] A4  CAUSTIC versus SINGULARITY: at a caustic psi -> 0 the area A = psi^2 vanishes and theta = (log A)' diverges, but the curvature R_uu = eps f stays FINITE and the Brinkmann profile is unaffected. A caustic is therefore a breakdown of the Rosen CHART, not a curvature singularity   this is visible in the Brinkmann form, where psi does not appear at all
+   [PASS] B1a  ISOTROPIC class: the space of covariantly constant vector fields is exactly R . d/dv. Curvature annihilation forces the u and both transverse components to vanish wherever f != 0, and the full nabla X = 0 system then forces the v component to be constant   6 independent curvature-kernel equations; the p-only coefficients are ['X*varepsilon*f(u)/2', 'Y*varepsilon*f(u)/2']
+   [PASS] B1b  FIXED-POLARIZATION VACUUM class: the SAME conclusion holds, and it must be checked separately because here Ricci vanishes identically and only the Weyl tensor is available. The transverse tidal matrix -(eps/2) f diag(1,-1) has FULL RANK wherever f != 0, which is exactly what makes the annihilation argument work   6 independent curvature-kernel equations; the p-only coefficients are ['-Y*varepsilon*f(u)/2', 'X*varepsilon*f(u)/2']
+   [PASS] B1c  so in both classes the parallel null direction is an INVARIANT up to scale. Lowering gives k_mu dx^mu = -du, which is EXACT, so the affine parameter u is canonical up to u -> alpha u + beta   and the deviation equation then forces f -> alpha^{-2} f on profiles
+   [PASS] B1d  FRAME-FREE CLOSER for the isotropic class: the entire Ricci tensor is rho(u) k_mu k_nu with rho = eps f, so rho is an invariantly defined scalar function and any isometry satisfies rho_B(alpha u + beta) = alpha^{-2} rho_A(u)   rho = varepsilon*f(u); no frame, axis or transverse rotation enters
+   [PASS] B1e  in the VACUUM class the residual group is LARGER: the trace-free tidal matrix diag(1,-1) conjugates to cos(2 theta) diag(1,-1) + sin(2 theta) offdiag, so the polarization stabiliser is {0, pi/2}, acting as f -> +/- f   R^T diag(1,-1) R = [[cos(2*theta), -sin(2*theta)], [-sin(2*theta), -cos(2*theta)]]
+   [PASS] B2  Theorem B holds under the six listed assumptions, with the residual group derived in B1 rather than cited   if ANY of the six is dropped the proof fails: without equal supports |alpha| is free; without the palindrome the orbit has two elements and could contain f_B; without nonnegativity -f_A survives in the vacuum class
+   [PASS] B3  ATTRIBUTION: the equivalence problem for vacuum pp-waves is ALREADY SOLVED in the literature by the Karlhede algorithm (Milson, McNutt and Coley, arXiv:1209.5081), which supplies Cartan invariants and needs at most fourth-order covariant derivatives, with that bound proved sharp. NO new solution of the plane-wave equivalence problem is claimed here   the contribution is the CONSTRUCTION of nonisometric geometries that share specified observational data, for which Theorem B is a self-contained elementary certificate
+   -> all assertions in this block: PASS

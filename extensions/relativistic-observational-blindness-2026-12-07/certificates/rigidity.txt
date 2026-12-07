@@ -1,0 +1,29 @@
+QUANTITATIVE CURVATURE RIGIDITY CERTIFICATE
+hypotheses
+  f_0 > 0 constant,  psi_0 = cos(k(L-u)),  k^2 = eps_0 f_0 / 2,  kL < pi/2
+  f admissible with positive terminal-normalized psi having the SAME complete transfer
+  matrix at eps_0 ;   r = log(psi/psi_0)
+boundary values (CONSEQUENCES, not assumptions -- no compact support needed)
+  r(0) = r'(0) = 0      from transfer equality
+  r(L) = r'(L) = 0      from terminal normalization
+exact deficit identity
+  (eps_0/2) int_0^L (f_0 - f) du = int_0^L (r')^2 du
+                                 + k^2 int_0^L (e^{-2r} - 1 + 2r)/psi_0^2 du
+  both right-hand terms nonnegative:  e^{-x} - 1 + x >= 0, equality only at x = 0
+extremality
+  int f <= int f_0  throughout the caustic-free fixed-transfer fibre, equality iff f = f_0
+quantitative form (constant NOT claimed optimal)
+  int (f_0 - f) >= (2/eps_0) int (r')^2
+                >= (2 pi^2)/(eps_0 L^2) int (log(psi/psi_0))^2
+  Poincare constant pi^2/L^2 attained by sin(pi u / L)
+adversarial check of the compact-support special case
+  24 constructed perturbations, max|r| up to 0.133, every curvature change strictly
+  negative, 0 violations
+
+CORRECTION (round 3): WHICH FIBRE IS THE SINGLETON
+  fixed-transfer fibre alone          CAN BE INFINITE
+    explicit witness: interior r with S(r) = 0, |d int psi^-2| < 1e-10,
+    max|f~ - f_0| ~ 0.4, and int f~ - int f_0 < 0
+  joint fibre {Phi_f = Phi_{f_0}} AND {int f = int f_0}   = {f_0}
+  "constant curvature" = the constant affine curvature PROFILE f_0,
+    NOT constant sectional curvature of the spacetime

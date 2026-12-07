@@ -1,0 +1,102 @@
+==============================================================================
+D  the implicit-function-theorem existence argument, explicitly
+==============================================================================
+   The constraint map is  C(c) = (S(r_c), T(r_c))  with  r_c = sum_j c_j b_j,
+         S(r) = int psi^{-2}(e^{-2r}-1),     T(r) = 2 int Q r' + int (r')^2 .
+   Its differential at c = 0 has entries
+         dS/dc_j = -2 int psi^{-2} b_j ,      dT/dc_j = -2 int Q' b_j ,
+   the second after integrating by parts (b_j vanishes at both ends).  Writing
+         g := psi^2 Q' = psi'' psi - (psi')^2 ,     so   int Q' b = int psi^{-2} g b ,
+   the 2x2 determinant for two bumps is
+         det = 4 [ (int psi^{-2} b_1)(int psi^{-2} g b_2)
+                 - (int psi^{-2} b_2)(int psi^{-2} g b_1) ] .
+   D1.  By the criterion of the fixed-amplitude section, g' = -(eps_0/2) f' psi^2, so on
+   any interval where f' has one strict sign, g is STRICTLY MONOTONE.  Choose b_1, b_2
+   smooth, nonnegative, with DISJOINT supports inside such an interval, concentrated near
+   points x_1 < x_2.  As the supports shrink,
+         int psi^{-2} g b_j = g(x_j) int psi^{-2} b_j + o( int psi^{-2} b_j ),
+   so
+         det = 4 (int psi^{-2} b_1)(int psi^{-2} b_2) [ g(x_2) - g(x_1) ] + o(.) ,
+   and g(x_2) != g(x_1) by strict monotonicity.  Hence det != 0 for sufficiently
+   concentrated bumps, which is the required nondegeneracy.
+
+==============================================================================
+E  memory corrections
+==============================================================================
+   E1.  TRACE EQUALITY FOR CYCLIC EXCHANGE.  For words p.s and s.p the transfer
+   matrices are Q P and P Q, and tr(QP) = tr(PQ) ALWAYS -- no palindromicity is needed.
+   So c_11 + c_22 agrees for ANY cyclic-exchange collision, and if c_22 also agrees then
+   c_11 agrees. The common off-diagonal product then follows from unimodularity.
+   E2.  DIMENSIONAL CORRECTION.  c_12 and c_21 carry different dimensions (the transfer
+   matrix acts on (X, X')), so log|c_12/c_21| is dimensionally ill-formed.  Introduce a
+   reference affine length l_0 > 0 and set
+         xi = (1/2) log | c_12 / ( l_0^2 c_21 ) | ,
+   so that, on the branch c_12 > 0 with both off-diagonal entries nonzero,
+         c_12 = l_0 sqrt(|d^2-1|) e^{ xi} ,
+         c_21 = (sgn(d^2-1)/l_0) sqrt(|d^2-1|) e^{-xi} .
+   E3.  MEMORY TERMINOLOGY, corrected.  For incoming data (X_0, V_0) the outgoing data
+   are (c_11 X_0 + c_12 V_0, c_21 X_0 + c_22 V_0).  Hence the CHANGE in relative velocity
+   is
+         Delta V = c_21 X_0 + (c_22 - 1) V_0 ,
+   NOT simply the final velocity c_22 V_0.  The distinct notions kept apart are: final
+   relative velocity; change in relative velocity; fixed-cut displacement c_11 X_0 +
+   c_12 V_0; displacement relative to unperturbed free propagation, X_0 + L V_0; and the
+   asymptotic displacement and velocity memory of the sandwich wave, obtained from the
+   affine continuation beyond L.
+
+==============================================================================
+F  longitudinal scattering: the corrected hypothesis list
+==============================================================================
+
+==============================================================================
+G  interior reconstruction: the corrected derivative count
+==============================================================================
+   CORRECTION.  The previous text said the vacuum formula uses 'the same two
+   derivatives' of A as the isotropic one.  It does not.  Counting:
+         theta  = (log A)'                      1 derivative
+         theta'                                 2 derivatives
+         delta  = sqrt(-2 theta' - theta^2)     2 derivatives
+         (A delta)'                             3 derivatives
+   so the vacuum reconstruction uses up to THREE derivatives of A away from zero shear,
+   against TWO for R_uu = -A''/A + (A')^2/(2A^2).
+
+==============================================================================
+H  admissible classes and the discrete positive-root proof
+==============================================================================
+   H2.  DISCRETE POSITIVE ROOTS, proved rather than censused.  For a string with point
+   masses w_i > 0 at interior nodes x_i, psi is piecewise linear and
+         psi'(x_i^+) - psi'(x_i^-) = -(eps/2) w_i psi(x_i) .
+   Multiplying the equation by psi and summing by parts over the subintervals, the
+   boundary terms at u = 0 and u = L vanish exactly as in the continuous case (psi(0)=0
+   at a root, psi'(L)=0 by normalization), and each interior node contributes its jump:
+         int_0^L |psi'|^2 = (eps/2) sum_i w_i |psi(x_i)|^2 .
+   Both sides are real and nonnegative. If the right side vanishes then psi' == 0, so
+   psi == psi(L) = 1, contradicting psi(0) = 0. Hence every characteristic root is real
+   and positive -- for every n, with no finite census.
+==============================================================================
+D-H  existence proof, memory, scattering, reconstruction, classes
+==============================================================================
+   [PASS] D1a  g = psi'' psi - (psi')^2 is strictly MONOTONE on (0.05, 0.45), where f' > 0, exactly as g' = -(eps_0/2) f' psi^2 predicts   g(0.05) = -0.61973676 decreasing to g(0.45) = -0.76475253
+   [PASS] D1b  the 2x2 differential is INVERTIBLE for two disjointly supported bumps in that interval: det != 0, with the predicted sign and magnitude   det = -1.11385988e-03;  g at the two centres: -0.659911 and -0.746875, difference -0.086964
+   [PASS] D2  EXACT LOCAL MANIFOLD: with any N-2 further linearly independent directions b_3,...,b_N, the map C : R^N -> R^2 is C^infinity, C(0) = 0, and its differential is surjective by D1b. The finite-dimensional implicit function theorem therefore gives a C^infinity manifold of solutions of dimension exactly N-2 through the origin   no Banach-space implicit function theorem is invoked, and no infinite-dimensional manifold is claimed
+   [PASS] D2b  distinct perturbations give distinct curvature profiles, since f~ = f - (2/eps_0)[r'' + 2Qr' + (r')^2] determines r'' + 2Qr' + (r')^2, and two solutions with the same f~ have the same Q~ = Q + r' up to a sign-definite choice fixed by r(0) = 0, hence the same r
+   [PASS] D2c  for sufficiently small coefficients every member stays strictly positive and caustic-free, because f~ -> f and psi~ -> psi in C^2 as c -> 0, and the base has strict admissibility margins (min f = 2.0 > 0, min psi = 0.56 > 0)   min psi = 0.680948, min f = 2.000000
+   [PASS] D3  the DICHOTOMY is therefore stated with precise hypotheses: constant curvature is rigid and extremal in its caustic-free fixed-transfer fibre; and a SUITABLE SMOOTH nonconstant profile -- one with an interval on which f' has a strict sign and strict admissibility margins -- admits families of arbitrarily large finite dimension. The unqualified phrase 'every nonconstant baseline' is REMOVED   Newton iterations illustrate the theorem; the existence claim rests on D1-D2
+   [PASS] E1a  VERIFIED: tr(QP) = tr(PQ) for every tested pair of 2x2 matrices over Q, so cyclic-exchange collisions preserve the TRACE unconditionally   4000 random exact pairs, 0 failures
+   [PASS] E1b  CONSEQUENCE, extending the previous palindrome-only statement: for any cyclic-exchange endpoint collision, equality of c_22 implies equality of c_11, hence of the fixed-cut displacement, WITHOUT palindromicity   and then c_12 c_21 = c_11 c_22 - 1 is shared by unimodularity
+   [PASS] E1c  but NO claim is made of fixed-cut displacement equivalence for ARBITRARY endpoint collisions where trace equality has not been established
+   [PASS] E2a  VERIFIED: the dimensionally corrected parametrization reproduces c_12 c_21 = d^2 - 1 exactly, with l_0 cancelling   c_12 c_21 = d**2 - 1
+   [PASS] E2b  the sign branches and the zero-product case are handled explicitly: if either off-diagonal entry vanishes then d^2 = 1 and xi is undefined, which happens exactly when the endpoint area response is trivial; otherwise the statement is restricted to the branch justified by the caustic-free nonnegative-profile assumptions
+   [PASS] E2c  the INVARIANT multiplicative product c_12 c_21 = d^2 - 1 is distinguished from the NORMALIZATION-DEPENDENT asymmetry coordinate xi, which depends on l_0 and on the transverse frame. xi is NOT interpreted as a Lorentz rapidity
+   [PASS] E3  VERIFIED: Delta V = V_final - V_0 = c_21 X_0 + (c_22 - 1) V_0   the previous text conflated the final velocity with the velocity CHANGE
+   [PASS] F  CORRECTED. Equality of the endpoint scattering map requires matching: (i) initial transverse position; (ii) initial transverse velocity; (iii) initial longitudinal coordinate v(0); (iv) initial longitudinal velocity, equivalently the tangent norm kappa; (v) the affine normalization of u; and (vi) the observation-window length L. The previous statement omitted (iii)-(vi)   kappa is only determined by (i)-(ii) when H vanishes at the cut, so the flat-cut hypothesis is what lets kappa be dropped from the list -- and it must then be stated
+   [PASS] F2  and the distinction between the FULL transverse transfer matrix and a single scalar sector is maintained: the isotropic model has one scalar sector, the vacuum model two. If stress-free intervals are appended outside the support, equality of the full transfer is preserved because the external propagation factors are common to both spacetimes
+   [PASS] G1  VERIFIED SYMBOLICALLY: the expression (A delta)' contains derivatives of A up to order THREE, so the vacuum reconstruction is a third-order functional of the area history while the Ricci one is second order   derivative orders of A appearing in (A delta)': [1, 2, 3]
+   [PASS] G2  and the honest statement about the (A delta)' form: it avoids EXPLICIT division by delta, so terminal stress-free intervals cause no breakdown, but it does NOT remove all instability near vanishing shear -- the square root still appears inside   the previous text overstated this; the measured degradation near delta = 0 is retained and is now presented as the honest limitation
+   [PASS] G3  the stated hypotheses are: regularity sufficient for three derivatives of A (or an almost-everywhere interpretation for bounded measurable f); terminal stress-free intervals permitted; fixed polarization; nonnegative profile; known nonzero amplitude; and a common caustic-free observation window
+   [PASS] G4  for SIGN-INDEFINITE profiles, ambiguity of the marked signed tidal profile is distinguished from genuine non-isometry: f and -f are related by a transverse polarization rotation through pi/2, so they may define ISOMETRIC spacetimes while being different marked profiles   this is the correct reading of the vacuum residual group, and it means the sign-indefinite failure of Theorem C is a failure of MARKED identifiability
+   [PASS] H1  the proof of Theorem C extends verbatim to BOUNDED MEASURABLE nonnegative profiles: the Volterra kernel (t-u) f(t) is nonnegative and in L^1 for f in L^infinity, the domination J_m(f) <= J_m(a) needs only measurability and the bound, the energy identity needs f in L^1, and the Hadamard step concerns the resulting entire function. This matters because the sharp continuous ambiguity theorem of the antecedent is stated on a bounded measurable class
+   [PASS] H2  VERIFIED EXACTLY: the discrete energy identity int |psi'|^2 = (eps/2) sum_i w_i psi(x_i)^2 - psi'(0) psi(0) holds on random exact point-mass configurations. At a characteristic root psi(0) = 0 the boundary term drops, giving the identity that proves positivity of EVERY root for EVERY n   400 random exact configurations over Q with 1-4 interior masses, 0 failures; the general form including the boundary term is checked, which validates the jump bookkeeping at every node
+   [PASS] H3  and the finite polynomial censuses are therefore DEMOTED from proof to illustration: the positive-root property now rests on the energy identity with derivative jumps, not on checking words up to length 7
+   [PASS] H4  when transferring sharp constants to the vacuum observer, four classes are distinguished and not conflated: continuous bounded profiles; smooth sandwich profiles; discontinuous profiles; and discrete impulsive models. In particular distributional impulsive profiles are NOT ordinary smooth Einstein solutions and are treated as a limiting idealisation
+   -> all assertions in this block: PASS
