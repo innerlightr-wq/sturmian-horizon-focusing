@@ -1,0 +1,37 @@
+==============================================================================
+I1  a common sufficient condition for a caustic-free window
+==============================================================================
+   From psi(x) = 1 - (eps/2) int_x^L (t-x) f(t) psi(t) dt, with kappa = |eps| L M_0 / 2,
+       ||psi - 1||_inf <= kappa ||psi||_inf <= kappa (1 + ||psi - 1||_inf) ,
+   so ||psi - 1||_inf <= kappa/(1 - kappa) for kappa < 1, and psi > 0 throughout as soon
+   as kappa/(1-kappa) < 1, i.e.
+       |eps| L M_0 < 1 .
+   For the bounded class f <= a this is implied by |eps| < 1/(a L^2), a condition
+   uniform over the whole class.
+
+==============================================================================
+I2  the corrected homogenisation statement
+==============================================================================
+   HYPOTHESES.  f_eta, fbar integrable on [0,L]; G(t) = int_0^t (f_eta - fbar) ds with
+   G(0) = 0 and sup_t |G(t)| <= C eta; P = sup|psi_eta|, P' = sup|psi'_eta| finite.
+   CONCLUSION.
+     sup_x |psi_eta(x) - psi_bar(x)|
+         <= (|eps|/2) L C eta (1 + P + L P') exp( (|eps|/2) L ||fbar||_1 ) .
+   PROOF.  Subtract the two Volterra equations; integrate the source term by parts with
+   u(t) = (t-x) psi_eta(t), u(x) = 0, using |G| <= C eta and |u'| <= P + L P'; apply
+   Gronwall to the remaining Volterra term.  Note |eps|, not eps.
+
+==============================================================================
+I3  target distinctions
+==============================================================================
+==============================================================================
+I  caustic-free condition, corrected homogenisation, target distinctions
+==============================================================================
+   [PASS] I1  SUFFICIENT CONDITION VERIFIED: |eps| L M_0 < 1 keeps psi strictly positive across the whole window   240 random bounded profiles with random eps inside the condition; min psi > 0 in every case
+   [PASS] I1b  and the condition is not vacuous: beyond it, caustics genuinely occur   120 of 120 tested large-eps cases have psi vanishing in the window
+   [PASS] I2  the bound holds with a uniform constant: err <= 1.0 * discrepancy across both families and all N   max measured err/disc = 0.454
+   [PASS] I2b  balanced refinement homogenises (error and discrepancy both fall by more than an order of magnitude); a clumped train with the SAME total stress and slot count does not homogenise at all   Sturmian 1.00e-02 -> 7.95e-04; clumped flat at 7.57e-02
+   [PASS] I2c  NEGATIVE FINDINGS PRESERVED: the decay is NOT a clean factor two per doubling, and the error is NOT monotone in eps. Only the O(eta) bound is claimed   Sturmian error ratios ['2.31', '2.34', '1.01', '1.02', '2.26']
+   [PASS] I2d  SCOPE: the hypothesis is SMALL INTEGRATED DISCREPANCY, not unrestricted weak convergence. No claim is made that all weakly convergent measure-valued profiles have uniformly convergent derivatives when atomic limits are allowed
+   [PASS] I3  within an endpoint fibre the total mass and the centroid agree, and therefore the MIDPOINT-centred and CENTROID-centred second moments differ by EXACTLY the same amount -- the two targets have the same modulus but are distinct quantities   44 within-fibre pairs, n = 4,6,8,9,10
+   -> all assertions in this block: PASS

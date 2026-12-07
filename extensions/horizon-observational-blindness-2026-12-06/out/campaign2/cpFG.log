@@ -1,0 +1,51 @@
+==============================================================================
+C5  SMOOTH profiles: the collision is exact, not approximate
+==============================================================================
+   smooth logistic ramp             max|dA diff| = 7.772e-15  min|psi-prime diff| = 2.041e-04  sup|f_A-f_B| = 0.987
+   C-infinity bump (off-centre)     max|dA diff| = 5.884e-15  min|psi-prime diff| = 3.529e-05  sup|f_A-f_B| = 0.368
+   smooth sinusoid                  max|dA diff| = 6.994e-15  min|psi-prime diff| = 1.486e-04  sup|f_A-f_B| = 1.000
+   smooth approach to the sharp constant 0.04166667 = 1/24:
+      transition width 0.05    normalised gap = 0.04029672
+      transition width 0.02    normalised gap = 0.04144734
+      transition width 0.01    normalised gap = 0.04161183
+      transition width 0.004   normalised gap = 0.04165789
+      transition width 0.001   normalised gap = 0.04166612
+
+==============================================================================
+F  target-specific visibility under the complete endpoint observer
+==============================================================================
+     n        total stress M_0        first moment M_1     midpoint 2nd moment       centroid variance  first half-window stre  stress in slots [0,n/4
+     4                       0                       0                       4                       4                       0                       1
+     6                       0                       0                      12                      12                       0                       1
+     8                       0                       0                      32                      32                       0                       2
+     9                       0                       0                      24                      24                       0                       0
+    10                       0                       0                      60                      60                       0                       2
+    12                       0                       0                     108                     108                       0                       3
+
+==============================================================================
+G  forward stability versus inverse recovery
+==============================================================================
+      n   degenerate fibres   max L1 source gap   max sup-norm gap
+      4                   1                   4                  1
+      6                   4                   4                  1
+      8                  11                   8                  1
+     10                  24                   8                  1
+     12                  71                  12                  1
+==============================================================================
+C5/F/G  smooth profiles, target visibility, forward-inverse split
+==============================================================================
+   [PASS] C5  SMOOTH half-shift pairs are EXACTLY endpoint-equivalent at every amplitude, including eps = 10; the phenomenon does not depend on discontinuous or impulsive profiles   three smooth generators; residual at the discretisation floor of a 4000-slab exact propagation
+   [PASS] C5b  and psi'(0) separates every smooth pair that is genuinely two profiles. A generator g that is itself reflection-symmetric on [0, L/2] gives f_A = f_B and nothing to separate -- one of my generators was accidentally of that kind and is replaced. Separation is measured against the residual, not an absolute threshold   smooth logistic ramp: sup|f_A-f_B| = 0.987, min |psi' diff| = 2.04e-04; C-infinity bump (off-centre): sup|f_A-f_B| = 0.368, min |psi' diff| = 3.53e-05; smooth sinusoid: sup|f_A-f_B| = 1.000, min |psi' diff| = 1.49e-04
+   [PASS] C5c  NO CELL-SYMMETRY HYPOTHESIS IS NEEDED for the half-shift: the reflection identity holds for arbitrary integrable f, so g above is completely arbitrary. Cell symmetry is required only for the BLOCK-WORD generalisation   this strengthens the previous campaign's statement, which carried the hypothesis unnecessarily for the two-block case
+   [PASS] C5d  SMOOTH APPROXIMATIONS APPROACH the sharp bathtub constant (a-b)/(8(a+b)) = 1/24 monotonically, but each smooth member is strictly below it: the supremum is APPROACHED, NOT ATTAINED, in a smooth class   gap at width 0.001 is 0.04166612 against 0.04166667; the bathtub maximiser is an indicator function and is not smooth
+   [PASS] F1  RECOVERABLE from the complete endpoint response: total stress and first moment have omega = 0 at every tested n   both follow from STEP 1 of the sharp theorem: the top Volterra coefficient fixes the mass count, and J_1 is the eps-coefficient
+   [PASS] F2  NOT RECOVERABLE: the midpoint second moment and the centroid-centred variance both have omega > 0 wherever a degenerate fibre exists   the spread of the source is invisible; its total and its centre are not
+   [PASS] F3  the previous campaign's finite observation EXTENDS, against my expectation: the first half-window stress still has omega = 0 at every n tested up to 12   n=4: 0; n=6: 0; n=8: 0; n=9: 0; n=10: 0; n=12: 0
+   [PASS] F3b  PARTIAL PROOF, for the palindromic sub-family: if w is a palindrome then its first- and second-half stresses are equal, hence both are M_0/2; and M_0 is determined by F1. So every PALINDROMIC degenerate pair has equal half-window stress for a structural reason   this covers the half-shift family but NOT the non-palindromic block-word pairs
+   [PASS] F3c  SCOPE, as the brief requires: the general statement is NOT promoted to a theorem. It is an exhaustive finite observation to n = 12 with a proof only for the palindromic sub-family   and it is not an artefact of a lucky target: the QUARTER-window stress IS separated, see F4
+   [PASS] F4  a quarter-window subwindow IS separated, confirming that subwindow stress is in general NOT recoverable   n=4: 1; n=6: 1; n=8: 2; n=9: 0; n=10: 2; n=12: 3
+   [PASS] F5  SUMMARY: the complete endpoint observer sees the source's TOTAL and its CENTRE exactly, and is blind to its SPREAD and to the ORDERING of its internal activity   exactly the dichotomy the campaign set out to test
+   [PASS] G1  the STRONGEST form of the forward/inverse split: we do not need a sequence with ||O(f_n) - O(g_n)|| -> 0. We have EXACT blindness, ||O(f) - O(g)|| = 0, with the sources separated in every reasonable norm   at n = 8 there are 11 degenerate fibres; within them the words differ in sup norm by a - b and in midpoint second moment by up to 32
+   [PASS] G1b  the source separation under EXACT observational identity does not shrink with n: the sup-norm gap is a - b at every n and the L1 gap grows   so this is NON-IDENTIFIABILITY, not ill-conditioning: no amount of observational precision closes it, which is the distinction the brief asks to be kept
+   [PASS] G2  STURMIAN SCOPE, narrowed as required: convergent parity controls the FIRST-ORDER moments and, at even index, PALINDROMICITY. It does NOT determine J_2 or any higher coefficient -- that transfer was refuted in the previous campaign and is not resurrected   the useful consequence of palindromicity is that psi(0) = (1/2) tr M holds exactly there, which is what makes the half-shift construction available
+   -> all assertions in this block: PASS

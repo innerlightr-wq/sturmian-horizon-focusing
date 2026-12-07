@@ -1,0 +1,77 @@
+==============================================================================
+A0  sign convention of the block-exchange identity
+==============================================================================
+
+==============================================================================
+A1  the criterion is a DETERMINANT condition, not 'proportionality'
+==============================================================================
+   The condition P_12 Q_21 = P_21 Q_12 says the 2x2 determinant
+         det [ [P_12, P_21], [Q_12, Q_21] ]  =  0
+   vanishes IDENTICALLY as a function of eps.  Calling the two off-diagonal vectors
+   'proportional' is correct only when at least one of them is nonzero; the condition
+   also holds when either vector VANISHES, which is a genuinely different degenerate
+   case and is not a proportionality statement.  Both are recorded below.
+
+==============================================================================
+A2  ARBITRARY-POWER EQUIVALENCE THEOREM
+==============================================================================
+   THEOREM.  For any finite block X and any integers j, k >= 1,
+         w = X^j (X^rev)^k        and        v = (X^rev)^k X^j
+   have identical complete endpoint responses: psi_w(0;eps) = psi_v(0;eps) for all eps.
+
+   PROOF.  Let N = MM(X), so MM(X^j) = N^j =: P and MM((X^rev)^k) = tau(N)^k =: Q.
+   Write (beta, gamma) for the off-diagonal entries of N.  By Cayley-Hamilton and
+   det N = 1, N^j = u_j N + v_j I for scalars u_j, v_j, so
+         P_12 = u_j beta ,  P_21 = u_j gamma .
+   Reflection preserves off-diagonals, so tau(N) has off-diagonals (beta, gamma) too,
+   and the same argument gives
+         Q_12 = u'_k beta ,  Q_21 = u'_k gamma .
+   Hence  P_12 Q_21 - P_21 Q_12 = u_j u'_k (beta gamma - gamma beta) = 0
+   identically in eps, and A0 gives psi_w(0) = psi_v(0).  QED
+
+   structure of the family (X over {1,2}, |X| <= 3, j,k <= 3):
+   case summary over X in {1,2}^m, m <= 3, j,k <= 3:
+      palindromic=False  full MM equal=False  psi' separates= True  : 36 cases
+      palindromic= True  full MM equal=False  psi' separates= True  : 18 cases
+
+==============================================================================
+A3  THE PALINDROMIC-BLOCK-WORD THEOREM (strictly stronger)
+==============================================================================
+   The arbitrary-power family is NOT exhaustive: at n = 8 three degenerate binary
+   pairs lie outside it, e.g. p = X, s = X R X with X = (1,2), R = X^rev.  Chasing them
+   gives a theorem that contains everything found so far.
+
+   LEMMA.  Put D(N) = { M : M_12 gamma = M_21 beta }, where (beta, gamma) is the
+   off-diagonal vector of N = MM(X).  If K has off-diagonal vector (beta, gamma) and
+   M is in D(N), then K M K is in D(N).
+     Proof.  K = [[k1,beta],[gamma,k4]], M = [[m1, lam beta],[lam gamma, m4]].  Then
+       (K M K)_12 = beta [ (k1 m1 + lam beta gamma) + k4 (k1 lam + m4) ] ,
+       (K M K)_21 = gamma [ k1 (m1 + k4 lam) + (lam beta gamma + k4 m4) ] ,
+     and the two bracketed scalars are equal term by term.  QED
+
+   THEOREM.  Let R = X^rev.  Every block word B over the two-letter block alphabet
+   {X, R} that is a PALINDROME IN THE BLOCKS satisfies MM(B) in D(N).
+     Proof.  Induction on |B|.  Empty gives I (lam = 0); a single block gives N or
+     tau(N), and tau preserves off-diagonals, so both lie in D(N).  A longer palindrome
+     has equal first and last blocks, B = c B' c with B' palindromic, and
+     MM(B) = M_c MM(B') M_c, so the lemma applies with K = M_c.  QED
+
+   COROLLARY.  For ANY two palindromic block words B1, B2 over {X, R}, the trains
+   w = B1.B2 and v = B2.B1 have identical complete endpoint responses, since the
+   determinant criterion P_12 Q_21 - P_21 Q_12 vanishes identically.
+==============================================================================
+A  criterion, sign convention, and the arbitrary-power equivalence theorem
+==============================================================================
+   [PASS] A0  SIGN CONFIRMED under the stated convention: psi_w(0;eps) - psi_v(0;eps) = P_12 Q_21 - P_21 Q_12 exactly, with no sign flip   4923 (word, split) pairs, 3-letter alphabet, n = 2..6, symbolic amplitudes
+   [PASS] A1  the vanishing-vector case is not vacuous in principle but does NOT occur for nonempty point-pulse blocks with positive amplitudes: no block with both off-diagonals identically zero was found   MM_12 contains the free-flight length at order eps^0 and MM_21 contains -eps(sum a_i)/2 at order eps, so neither vanishes identically; the criterion is therefore a genuine proportionality here, but the determinant form is the correct general statement
+   [PASS] A1b  tau(P) = S P^{-1} S = [[d,b],[c,a]]: exchanges the diagonal, PRESERVES both off-diagonal entries; and tau(MM(w)) = MM(w^rev)
+   [PASS] A2  THEOREM HOLDS: psi_{X^j (X^rev)^k}(0;eps) = psi_{(X^rev)^k X^j}(0;eps) identically, for every X and all j, k >= 1   351 (X, j, k) triples with SYMBOLIC amplitudes, |X| = 1..3, j, k = 1..3; 216 give distinct words, 144 are NOT palindromic, 120 have odd total length
+   [PASS] A2b  the theorem CONTAINS both earlier families: j = k = 1 is the palindromic half-shift U U^rev vs U^rev U, and k = 1 with j >= 2 is the non-palindromic family X^j X^rev vs X^rev X^j
+   [PASS] A2c  WHEN THE WORDS ARE PALINDROMIC: exactly when j = k (then w = X^j (X^rev)^j is a palindrome). For j != k the words are generally NOT palindromic, so the arbitrary-power family is strictly larger than the half-shift family   18 palindromic of 54 distinct cases
+   [PASS] A2d  ODD TOTAL LENGTH is possible (|X| odd with j+k odd), so the family is NOT confined to even-length trains -- unlike the half-shift construction   16 of 54 distinct cases have odd length; this is a DIFFERENT mechanism from the refuted U c U^rev vs U^rev c U construction, which fails precisely because its middle letter does not commute through
+   [PASS] A2e  the FULL transfer matrices coincide only in degenerate cases; whenever they differ, psi'(0) separates the pair   0 of 54 have equal full MM; in every other case psi'(0) differs
+   [PASS] A3  LEMMA/THEOREM: MM(B) lies in D(N) for every block word B over {X, X^rev} that is a palindrome in the blocks   780 palindromic block words, |X| = 1..3 over a 3-letter alphabet, |B| = 1..5, symbolic amplitudes
+   [PASS] A3b  COROLLARY: w = B1.B2 and v = B2.B1 have identical complete endpoint responses for all palindromic block words B1, B2   648 distinct pairs; 552 are NOT palindromic as words and 224 have ODD total length, so this family is far larger than the half-shift construction
+   [PASS] A3c  CONTAINMENT: the theorem subsumes the half-shift family (B1 = X, B2 = R), the arbitrary-power family (B1 = X^j, B2 = R^k) and the three n = 8 exceptions (B1 = X, B2 = XRX and B1 = X, B2 = RXR)   all three are palindromic block words
+   [PASS] A3d  EXHAUSTIVE on the binary alphabet up to n = 9: every degenerate cyclic-exchange pair is accounted for by the palindromic-block-word theorem   20 degenerate pairs among 3487 conjugate pairs; 20 explained, 0 unexplained. No complete classification of the determinant criterion is claimed beyond this range
+   -> all assertions in this block: PASS

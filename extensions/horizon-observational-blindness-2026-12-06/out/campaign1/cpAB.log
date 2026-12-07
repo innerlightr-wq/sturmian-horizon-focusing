@@ -1,0 +1,32 @@
+==============================================================================
+A  the Volterra hierarchy, verified against the transfer matrices
+==============================================================================
+
+==============================================================================
+B  the four-pulse exact all-orders collision
+==============================================================================
+
+==============================================================================
+B1  the two sources are genuinely different
+==============================================================================
+==============================================================================
+A/B  Volterra hierarchy and the four-pulse exact all-orders collision
+==============================================================================
+   [PASS] A0  psi(0;eps) = 1 + sum_{m>=1} (-eps/2)^m J_m exactly, with J_m the ordered Volterra integral; and J_m = 0 for m > #pulses   13 point-pulse words, transfer matrix vs Volterra series, over Q[eps]
+   [PASS] A1  FIRST-ORDER BLINDNESS: the area response coefficient is exactly J_1 = int x f(x) dx, i.e. it sees only the zeroth and first moments of the stress profile   13 words; J_1 = sum a_i x_i verified against the exact transfer matrix
+   [PASS] A2  dA_f(eps) = eps J_1 - eps^2 (J_1^2/4 + J_2/2) + O(eps^3), exactly   13 words, coefficients compared as exact rationals
+   [PASS] A2b  five-slot witness f_A=(1,1,2,2,1), f_B=(1,2,1,1,2): identical total stress 7 and identical J_1 = 37/2, but DIFFERENT J_2   J_2(f_A) = 48, J_2(f_B) = 54   (ChatGPT reported 48 and 54)
+   [PASS] A2b(values)  the reported values J_2(f_A) = 48 and J_2(f_B) = 54 are CONFIRMED
+   [PASS] A2b(area)  the resulting second-order area-response difference is exactly dA_A - dA_B = 3 eps^2 + O(eps^3) = -(J_2A - J_2B)/2 eps^2   so increasing perturbative resolution RESTORES information lost at first order
+   [PASS] B1  the reported symbolic moments are CONFIRMED for w_A = (a,b,b,a): J_1 = 4(a+b), J_2 = 3a^2/2 + 7ab + 3b^2/2, J_3 = 2a^2 b + 2a b^2, J_4 = a^2 b^2 / 2, and J_m = 0 for m > 4   J_1=4*b + 4*a | J_2=3/2*b^2 + 7*a*b + 3/2*a^2 | J_3=2*a*b^2 + 2*a^2*b | J_4=1/2*a^2*b^2
+   [PASS] B2  w_B = (b,a,a,b) has the SAME J_m for every m -- not merely the same J_1
+   [PASS] B3  EXACT ALL-ORDERS COLLISION, symbolic in a and b: psi_A(0;eps) = psi_B(0;eps) identically as polynomials in Q[a,b][eps]   degree 4 in eps, 9 monomials, compared coefficientwise
+   [PASS] B4  hence the area responses agree identically: dA_A(eps) = dA_B(eps) for EVERY eps and every a, b > 0
+   [PASS] B5  at a = 2, b = 1 the endpoint polynomial is CONFIRMED to be 1 - 6 eps + (43/8) eps^2 - (3/2) eps^3 + (1/8) eps^4   computed: 1 - 6*eps + 43/8*eps^2 - 3/2*eps^3 + 1/8*eps^4
+   [PASS] B1a  identical total stress and identical energy centroid   M_0 = 6, M_1 = 12, centroid = 2 = window midpoint L/2 = 2
+   [PASS] B1b  DIFFERENT unnormalised second central moments about the window midpoint; the reported values 19/2 and 11/2 are CONFIRMED   mu_2(w_A = (2,1,1,2)) = 19/2,  mu_2(w_B = (1,2,2,1)) = 11/2
+   [PASS] B1c  the sources are DISTINCT and are NOT related by reflection: both are individually palindromic, so reversal fixes each one   the degeneracy is therefore NOT the known reversal identity
+   [PASS] B1d  the INTERMEDIATE area trajectory differs: psi(x_k) is a different polynomial for w_A and w_B at the interior cell boundaries   differs at cell boundaries [1, 2, 3] of 1,2,3
+   [PASS] B1e  the INITIAL EXPANSION separates the sources: psi'_A(0;eps) != psi'_B(0;eps)   difference = -3/2*eps^2 + 1/2*eps^3
+   [PASS] B1f  at a = 2, b = 1 the reported coefficients are CONFIRMED: psi'_A(0) = 3 eps - (25/4) eps^2 + O(eps^3) and psi'_B(0) = 3 eps - (19/4) eps^2 + O(eps^3)   psi'_A = 3*eps - 25/4*eps^2 + 5/2*eps^3 - 1/4*eps^4   |   psi'_B = 3*eps - 19/4*eps^2 + 2*eps^3 - 1/4*eps^4
+   -> all assertions in this block: PASS

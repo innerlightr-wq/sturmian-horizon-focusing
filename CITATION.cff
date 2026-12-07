@@ -18,7 +18,11 @@ abstract: >-
   kernels. Their difference vanishes exactly when the energy centroid sits at the
   window midpoint, time reversal exchanges them, and for mechanical words of slope
   log_3 2 the difference is fixed by the parity of the convergent index.
-license: MIT
+version: "1.0.0"
+date-released: 2026-12-06
+license:
+  - MIT
+  - CC-BY-4.0
 license-url: "https://github.com/innerlightr-wq/sturmian-horizon-focusing/blob/main/LICENSE"
 keywords:
   - Raychaudhuri equation
@@ -26,3 +30,57 @@ keywords:
   - Sturmian words
   - Christoffel words
   - continued fractions
+  - observational blindness
+  - inverse spectral problems
+  - Krein strings
+  - transfer matrices
+references:
+  - type: article
+    title: >-
+      Exact Observational Blindness in Horizon Focusing: Transfer-Matrix Symmetry
+      and Sharp Limits on Source Reconstruction
+    authors:
+      - family-names: "De Jesús"
+        given-names: "Elias"
+        orcid: "https://orcid.org/0009-0007-0190-9143"
+    year: 2026
+    notes: >-
+      Version 1.0, included in extensions/horizon-observational-blindness-2026-12-06/.
+      Licensed CC BY 4.0 as documentation. Not yet deposited; no DOI assigned.
+  - type: article
+    title: >-
+      Exact Observational Blind Spots and the Limits of Constraint-Based
+      Predictability in Boolean Solution Spaces
+    authors:
+      - family-names: "De Jesús"
+        given-names: "Elias"
+        orcid: "https://orcid.org/0009-0007-0190-9143"
+    year: 2026
+    doi: "10.5281/zenodo.24909194"
+    notes: "Supplies the ambiguity-modulus and minimax formalism. Concept DOI 10.5281/zenodo.24909193."
+  - type: article
+    title: "Continued fraction solution of Krein's inverse problem"
+    authors:
+      - family-names: "Tourigny"
+        given-names: "Yves"
+    year: 2011
+    doi: "10.1088/0266-5611/27/8/085008"
+    notes: "Stieltjes continued fractions for discrete Krein strings; the reconstruction algorithm is this machinery."
+  - type: article
+    title: "Isospectral strings"
+    authors:
+      - family-names: "Gottlieb"
+        given-names: "H. P. W."
+    year: 2002
+    doi: "10.1088/0266-5611/18/4/302"
+    notes: "Isospectral families, Dirichlet case, continuous densities. Adjacent but distinct."
+  - type: article
+    title: "An inverse eigenvalue problem for a vibrating string with two Dirichlet spectra"
+    authors:
+      - family-names: "Rundell"
+        given-names: "William"
+      - family-names: "Sacks"
+        given-names: "Paul E."
+    year: 2013
+    doi: "10.1137/120896426"
+    notes: "The re-measurement strategy behind two-window recovery; no originality claimed for the strategy."

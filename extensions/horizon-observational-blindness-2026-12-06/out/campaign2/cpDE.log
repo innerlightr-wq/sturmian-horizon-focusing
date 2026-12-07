@@ -1,0 +1,21 @@
+==============================================================================
+D  when does an invisible local difference survive embedding?
+==============================================================================
+
+==============================================================================
+E  constructive inverse-string reconstruction
+==============================================================================
+==============================================================================
+D/E  compositional stability and inverse-string reconstruction
+==============================================================================
+   [PASS] D  EXACT OBSTRUCTION: (P A Q)_22 - (P B Q)_22 = P_21 (A-B)_12 Q_22 + P_22 (A-B)_21 Q_12, whenever A and B have equal diagonal entries   symbolic identity in 14 independent variables
+   [PASS] D1a  with NO embedding (P = Q = I) the expression vanishes: P_21 = 0 and Q_12 = 0, which is exactly why the substitution is invisible in isolation
+   [PASS] D1b  for a half-shift pair the obstruction specialises: with [[a,b],[c,d]] = MM(U), (A-B)_12 = 2b(d-a) and (A-B)_21 = 2c(a-d), so the difference is 2(d-a)[ b P_21 Q_22 - c P_22 Q_12 ]   it vanishes iff U is reversal-symmetric (d = a) or the external factors conspire
+   [PASS] D1c  EMBEDDING DESTROYS IT: embedding the invisible core 1221 vs 2112 between external words makes it visible in almost every case   2 of 84 embeddings remain invisible (2.4%), symmetric prefixes/suffixes of length 1..3
+   [PASS] D1d  COMPOSITIONAL STABILITY, the sharp statement: equality of FULL transfer matrices is compositional (A = B implies PAQ = PBQ for all P, Q); equality of the endpoint entry alone is NOT. The stable notion is full transfer equality   so an all-orders endpoint collision is a statement about a CLOSED system and does not survive being embedded in a larger one
+   [PASS] E2  RECONSTRUCTION: the algorithm recovers the pulse COUNT, the SPACING h and the ORDERED list of masses exactly, from psi(0;.) and psi'(0;.) alone   3279 words over a 3-letter alphabet, n = 1..7, exact over Q; h is recovered, not supplied
+   [PASS] E2b  and the SPACING is recovered from the data, not assumed: h = -2 [eps^n] psi(0) / [eps^n] psi'(0)   h = 1, 3/2, 1/2, 7/3, masses in {1,2,5}, n = 1..5
+   [PASS] E2c  the algorithm is INDEPENDENT of the word-generation routine: it reads only the two boundary polynomials and never sees the word   verified by construction -- reconstruct() takes only psi0p, dpsi0p
+   [PASS] E3  SEPARATION IS A THEOREM, not a sample: since the pair (psi(0;.), psi'(0;.)) determines the train uniquely, two DISTINCT trains cannot share both. Hence on every endpoint-degenerate pair, psi'(0;.) must differ as a polynomial   16 endpoint-degenerate pairs over n = 2..8; psi'(0) differs in every one, as the reconstruction forces
+   [PASS] E4  IDENTIFIABILITY vs STABILITY: the reconstruction shows O_+ is a COMPLETE observer for finite point-mass trains. It says nothing about conditioning -- each peeling step divides by a leading coefficient, and exact identifiability does not imply robust recovery   no stability claim is made; the classical theory (Krein strings, Stieltjes continued fractions, Borg-Marchenko) is cited for the general case and not reproved
+   -> all assertions in this block: PASS

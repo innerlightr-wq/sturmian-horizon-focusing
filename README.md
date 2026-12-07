@@ -188,6 +188,41 @@ word, counting its ones, or summing their positions.
 `figure.png` shows the `q = 65` and `q = 84` cases, forward and reversed, with the energy
 centroid marked against the window midpoint.
 
+## Extension: horizon observational blindness (2026-12-06)
+
+`extensions/horizon-observational-blindness-2026-12-06/` is **additive**: the
+first-order results above, their scripts, `figure.png` and `run.log` are unchanged, and
+nothing in the extension revises a published claim.
+
+The theorem above says the two first-order weightings see only `(M_0, M_1)`. The
+extension asks what the **complete amplitude-resolved** response
+`eps -> dA_f(eps) = 1 - psi_f(0;eps)^2` determines, and answers it sharply:
+
+* an **exchange criterion** — `psi_{p.s}(0) - psi_{s.p}(0) = P_12 Q_21 - P_21 Q_12`, so
+  two cyclic exchanges share the whole response exactly when an off-diagonal determinant
+  vanishes identically;
+* a **palindromic-block-word theorem** generating the degenerate families;
+* **sharp** ambiguity moduli: `(a-b) h^2 n floor(n^2/16)` for `n = 2m` point pulses, and
+  `(a-b)p(1-p)/(4[b+(a-b)p])` for bounded continuous profiles at fixed total stress,
+  both with matching extremisers;
+* **every composite length** admits exact collisions, with gap
+  `2(a-b)h^2 m j k l(m-l)`; prime-length injectivity is an **open conjecture**;
+* the **geometric-mean deficit** `F_max - F(fbar) = (fbar-sqrt(ab))^2/(4(a-b)fbar)`,
+  so the worst normalised ambiguity sits exactly at `fbar = sqrt(ab)`;
+* **recovery** of the source from one further boundary datum, or from a second area
+  response across a known stress-free offset;
+* **non-compositionality**: an exact obstruction for when the blindness survives
+  embedding.
+
+Paper: *Exact Observational Blindness in Horizon Focusing* (version 1.0),
+[`manuscript/main.pdf`](extensions/horizon-observational-blindness-2026-12-06/manuscript/main.pdf).
+**164 assertions across three verification campaigns, 0 failures**; Lean 4 files with
+28 theorems in total, no imports, 0 `sorry`.
+
+The transfer-matrix, rearrangement and inverse-spectral machinery is **classical** and is
+attributed as such. No new result of gravitational physics is claimed, and no
+contradiction of Jacobson.
+
 ## License and citation
 
 This notice covers only material owned by the author of this repository.
@@ -196,6 +231,8 @@ This notice covers only material owned by the author of this repository.
 |---|---|
 | source code and scripts — `predict.py`, `verify.py`, `figure.py`, `model.py`, `words.py`, `run_all.sh`, `.gitignore`, `CITATION.cff` | **MIT** (`LICENSE`) |
 | documentation, figures and tables — `README.md`, `figure.png`, `predictions.csv`, `comparison.csv`, `run.log` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
+| extension **source code** — everything under `extensions/horizon-observational-blindness-2026-12-06/code/` and `lean/` | **MIT** (`LICENSE`) |
+| extension **manuscript, documentation and author-owned research data** — `manuscript/`, `docs/`, `certificates/`, `out/`, `README.md`, `REPRODUCIBILITY.md`, `SHA256SUMS.txt` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
 
 Copyright © 2026 Elias De Jesús.
 
