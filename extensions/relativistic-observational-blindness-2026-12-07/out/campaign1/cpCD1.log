@@ -1,0 +1,38 @@
+==============================================================================
+C  vanishing scalar invariants
+==============================================================================
+   isotropic (pure radiation):  R = 0,  R_ab R^ab = 0,  R_abcd R^abcd = 0
+   vacuum (Weyl):               R = 0,  R_ab R^ab = 0,  R_abcd R^abcd = 0
+
+==============================================================================
+C2  operational curvature in a parallel-propagated frame
+==============================================================================
+   THE CONGRUENCE MATTERS.  k = -d_V is the COVARIANTLY CONSTANT null direction of
+   the wave, and every Riemann component of a pp-wave carries two u indices, so
+   R_abcd k^a E^b k^c E^d vanishes identically for that k.  It is NOT the congruence
+   that focuses.  The focusing congruence is the CENTRAL RAY X = Y = 0, tangent
+   l = d_u, null there (H = 0 on the axis) and affinely geodesic.
+   vacuum, focusing ray l = d_u:   diag(varepsilon*f(u)/2, -varepsilon*f(u)/2)
+   isotropic, focusing ray:        diag(varepsilon*f(u)/2, varepsilon*f(u)/2)
+   vacuum, covariantly constant k: all entries 0
+
+==============================================================================
+D1  the vacuum Rosen form and the optical decomposition
+==============================================================================
+   Ricci of ds^2 = -2du dv + psi_+^2 dx^2 + psi_-^2 dy^2 (nonzero):
+      R_{uu} = -Derivative(psi_p(u), (u, 2))/psi_p(u) - Derivative(psi_m(u), (u, 2))/psi_m(u)
+==============================================================================
+C/D1  vanishing invariants, operational curvature, vacuum optics
+==============================================================================
+   [PASS] C  ISOTROPIC class: R = 0, R_ab R^ab = 0 and the Kretschmann scalar R_abcd R^abcd = 0 identically, even for nonzero f -- although R_uu = eps f is nonzero and the spacetime is curved
+   [PASS] D1  VACUUM VERIFIED: H = -(eps/2) f (X^2 - Y^2) gives R_mu-nu = 0 identically, while the WEYL tensor is NONZERO for nontrivial f   0 nonzero Ricci components, 8 nonzero Weyl components
+   [PASS] C(vac)  the vacuum plane wave ALSO has all three invariants vanishing: R = 0, R_ab R^ab = 0, Kretschmann = 0, despite nonvanishing Weyl curvature
+   [PASS] C(attrib)  this is the classical VSI property of pp-waves: every scalar polynomial curvature invariant, INCLUDING those built with covariant derivatives, vanishes. Attributed to the established VSI literature, NOT claimed here   we verify the three lowest-order invariants explicitly and cite the general theorem
+   [PASS] C2  the OPERATIONAL tidal matrix along the FOCUSING ray is nonzero and exactly TRACE-FREE in vacuum. Scalar polynomial invariants cannot see it; a parallel-propagated tidal measurement can   R_11 = varepsilon*f(u)/2, R_22 = -varepsilon*f(u)/2
+   [PASS] C2b  in the ISOTROPIC class the same matrix is PURE TRACE, with trace exactly R_uu = eps f: Ricci focusing and no shear   diag(varepsilon*f(u)/2, varepsilon*f(u)/2), trace = varepsilon*f(u)
+   [PASS] C2c  CONTROL, and a trap the brief warns about: contracting on the covariantly constant direction k gives ZERO for both spacetimes. The parallel propagation direction of the radiation is NOT the congruence that focuses
+   [PASS] C2d  so VANISHING CURVATURE SCALARS DO NOT IMPLY FLATNESS: every polynomial scalar invariant is zero in both spacetimes while the tidal matrix along the focusing ray is nonzero and physically detectable
+   [PASS] D1b  the anisotropic Rosen metric has the single Ricci component R_uu = -(psi_+''/psi_+ + psi_-''/psi_-), which VANISHES exactly when psi_+'' = -(eps/2) f psi_+ and psi_-'' = +(eps/2) f psi_- -- the vacuum pair
+   [PASS] D1c  OPTICAL DECOMPOSITION: with q_pm = psi_pm'/psi_pm and A = psi_+ psi_-, the expansion is theta = A'/A = q_+ + q_-
+   [PASS] D1d  VACUUM RAYCHAUDHURI: theta' = -(1/2) theta^2 - sigma_ij sigma^ij exactly, with sigma_ij sigma^ij = (1/2)(q_+ - q_-)^2, PROVIDED R_uu = 0. So in vacuum the focusing is driven ENTIRELY BY SHEAR   the EXACT identity is theta' + theta^2/2 + sigma^2 = psi_+''/psi_+ + psi_-''/psi_- = -R_uu, valid for ANY psi_pm; vacuum is R_uu = 0, where focusing is driven entirely by shear
+   -> all assertions in this block: PASS

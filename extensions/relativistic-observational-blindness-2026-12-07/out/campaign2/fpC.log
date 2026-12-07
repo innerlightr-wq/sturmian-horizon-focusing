@@ -1,0 +1,76 @@
+==============================================================================
+C1  growth: the constant profile is the EXTREMAL one
+==============================================================================
+   For f == a the problem is solved in closed form: psi = cos(sqrt(za/2)(L-u)), so
+         P_a(z) = cos(L sqrt(za/2)) = sum_m (-1)^m (a L^2 z / 2)^m / (2m)!,
+   whence  J_m(a) = a^m L^{2m} / (2m)!  EXACTLY.  The claimed bound is therefore not an
+   estimate at all: it is the VALUE of J_m on the constant profile, and it extends to
+   every 0 <= f <= a by MONOTONICITY, because the kernel (t-u) f(t) is nonnegative and
+   each J_m is an iterated integral of nonnegative quantities.
+   CONSEQUENCE (C1c).  |P_f(z)| <= sum_m (|z|/2)^m J_m(f) <= cosh( L sqrt(a|z|/2) ).
+   Since cosh(L sqrt(a r/2)) = exp(O(r^{1/2})), P_f is entire of ORDER AT MOST 1/2 --
+   in particular order strictly less than 1, which is what the factorization needs.
+
+==============================================================================
+C2  every characteristic zero is real and POSITIVE
+==============================================================================
+   ENERGY IDENTITY.  Let psi solve psi'' = -(z/2) f psi, psi(L)=1, psi'(L)=0, and
+   suppose P_f(z) = psi(0) = 0.  Multiplying by conj(psi) and integrating,
+         int_0^L psi'' conj(psi) = -(z/2) int_0^L f |psi|^2 ,
+   and the left side is [psi' conj(psi)]_0^L - int |psi'|^2.  The boundary term vanishes
+   at u = L because psi'(L) = 0 and at u = 0 because psi(0) = 0.  Hence
+         int_0^L |psi'|^2  =  (z/2) int_0^L f |psi|^2 .              (*)
+   Both integrals are real and nonnegative.  If int f|psi|^2 = 0 then int|psi'|^2 = 0,
+   so psi is constant, so psi == psi(L) = 1, contradicting psi(0) = 0.  So
+   int f|psi|^2 > 0 and z is a ratio of two POSITIVE reals.  This uses only f >= 0 and
+   f not a.e. zero: profiles vanishing on subintervals are covered, and nothing is
+   assumed about z in advance.
+
+==============================================================================
+C3  Hadamard factorization: NO exponential factor
+==============================================================================
+   P_f is entire of order <= 1/2 < 1 (C1) and P_f(0) = J_0 = 1, so 0 is not a zero.
+   Hadamard gives P_f(z) = z^q e^{g(z)} prod (1 - z/z_k) with deg g <= order; here q = 0
+   and deg g <= 1/2 forces g constant, and P_f(0) = 1 forces e^g = 1.  The genus-zero
+   product converges since sum 1/|z_k| < infinity for order < 1.  Hence
+         P_f(z) = prod_k (1 - z / r_k),   every r_k > 0  by C2.
+   THIS is the step that excludes a hidden nonvanishing entire factor -- the gap that
+   mere separation of positive from negative zeros would leave open.
+
+==============================================================================
+C4  the vacuum observer determines P_f
+==============================================================================
+   O_W(f)(z) = P_f(z) P_f(-z) = prod_k (1 - z/r_k)(1 + z/r_k) = prod_k (1 - z^2/r_k^2).
+   So O_W determines the multiset {r_k^2}; because every r_k is POSITIVE (C2) it
+   determines {r_k}, hence by C3 it determines P_f.  Likewise O_R = P_f^2 determines
+   {r_k}.  Both observers therefore have the SAME complete invariant: the zero multiset
+   of P_f.  Hence
+
+        THEOREM C.   O_R(f) = O_R(g)  <==>  P_f = P_g  <==>  O_W(f) = O_W(g),
+
+   the middle step using P_f(0) = P_g(0) = 1 to fix the sign in P_f = +/- P_g.
+
+==============================================================================
+C5  what FAILS for sign-indefinite profiles
+==============================================================================
+   For ANY f, P_{-f}(z) = P_f(-z) directly from the equation, hence
+         O_W(-f)(z) = P_f(-z) P_f(z) = O_W(f)(z)   IDENTICALLY.
+   The vacuum observer can therefore NEVER distinguish f from -f.  The Ricci observer
+   can: O_R(-f)(z) = P_f(-z)^2 differs from P_f(z)^2 whenever P_f is not even.  So on a
+   sign-indefinite class the vacuum observer is STRICTLY COARSER and Theorem C is FALSE
+   there.  Nonnegativity is not a cosmetic hypothesis.
+==============================================================================
+C  identical Ricci and vacuum observer fibres (continuous case)
+==============================================================================
+   [PASS] C1a  VERIFIED: J_m(a) = a^m L^(2m)/(2m)! for the constant profile, m = 0..14   m=0: 1.0000000000 vs 1.0000000000  m=1: 1.5000000000 vs 1.5000000000  m=2: 0.3749999766 vs 0.3750000000  m=3: 0.0374999883 vs 0.0375000000  (max relative defect 5.1e-05)
+   [PASS] C1b  DOMINATION: 0 <= J_m(f) <= J_m(a) for every tested admissible profile and every m = 0..14 -- the constant profile dominates ALL coefficients at once   5 profiles x 15 coefficients = 75 checks, violations: 0
+   [PASS] C1c  the cosh bound holds at every tested profile and amplitude   constant z=0.5: |P|=0.6479 <= 1.3990; constant z=2.0: |P|=0.1606 <= 2.9146; constant z=7.0: |P|=0.9951 <= 12.7912; constant z=25.0: |P|=0.9873 <= 228.2821; linear ramp z=0.5: |P|=0.7577 <= 1.3990
+   [PASS] C1d  and the bound is ATTAINED by the constant profile, so order 1/2 is sharp within the class: P_a has zeros z_k = (2k+1)^2 pi^2 / (2 a L^2)   first three for a=3.0, L=1.0: 1.644934, 14.804407, 41.123352
+   [PASS] C2a  every located zero is REAL and POSITIVE, in all five profiles   15 zeros; smallest 1.644934, largest 396.0221
+   [PASS] C2b  and the energy identity (*) holds at every located zero -- confirming the MECHANISM, not merely the conclusion   max relative defect in int|psi'|^2 = (z/2) int f|psi|^2 is 3.23e-07
+   [PASS] C3a  the genus-zero product over 4000 zeros reproduces P_f by direct integration, confirming that no exponential factor is present   z=0.7: product 0.51937330 vs direct 0.51935949 (diff 1.4e-05); z=3.0: product -0.52319353 vs direct -0.52313389 (diff 6.0e-05); z=11.0: product -0.60573385 vs direct -0.60548074 (diff 2.5e-04)
+   [PASS] C4  THEOREM C holds on the nonnegative bounded class: both observers have exactly the zero multiset of P_f as complete invariant, so they induce the SAME equivalence relation on admissible profiles   chain: C1 order <= 1/2 -> C2 zeros real positive -> C3 genus-zero product -> C4 even product determines the multiset
+   [PASS] C5a  a sign-indefinite profile has NEGATIVE characteristic zeros, breaking C2   sign changes of P_f near z = [-13.7, -26.9]
+   [PASS] C5b  VERIFIED: O_W(f) = O_W(-f) to machine precision while O_R(f) != O_R(-f), so the vacuum observer is strictly coarser on the sign-indefinite class   max |O_W(f) - O_W(-f)| = 0.00e+00   but   max |O_R(f) - O_R(-f)| = 0.4465
+   [PASS] C5c  SCOPE: Theorem C says two different OBSERVATION MAPS induce the same equivalence relation on a common admissible class. It does NOT say a Ricci spacetime and a vacuum spacetime are physically equivalent -- one is conformally flat pure radiation, the other Ricci-flat with nonzero Weyl curvature   and it is an exact statement about the entire function P_f, NOT a claim of stable recovery from noisy finite-amplitude data
+   -> all assertions in this block: PASS

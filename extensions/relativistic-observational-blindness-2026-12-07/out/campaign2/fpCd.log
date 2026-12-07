@@ -1,0 +1,45 @@
+==============================================================================
+C1  the discrete characteristic polynomial
+==============================================================================
+
+==============================================================================
+C1d  EXHAUSTIVE fibre equality: the two observers partition words identically
+==============================================================================
+   DISCRETE PROOF.  P_f is a polynomial with P_f(0) = 1 and all roots positive (C1b,
+   C1c), so P_f(z) = prod (1 - z/r_k) with r_k > 0 -- a FINITE product, so no Hadamard
+   theorem is needed in the discrete case.  Then
+         O_W = P_f(z) P_f(-z) = prod (1 - z^2/r_k^2)
+   determines {r_k^2}, hence {r_k}, hence P_f; and O_R = P_f^2 likewise.  So the two
+   observers have the same complete invariant and induce the same partition.
+       alphabet   n   words  O_R classes  O_W classes  partitions equal
+         (1, 2)   2       4            4            4              True
+         (1, 2)   3       8            8            8              True
+         (1, 2)   4      16           15           15              True
+         (1, 2)   5      32           32           32              True
+         (1, 2)   6      64           60           60              True
+         (1, 2)   7     128          128          128              True
+         (1, 2)   8     256          245          245              True
+      (1, 2, 3)   2       9            9            9              True
+      (1, 2, 3)   3      27           27           27              True
+      (1, 2, 3)   4      81           78           78              True
+      (1, 2, 3)   5     243          243          243              True
+      (1, 2, 3)   6     729          714          714              True
+      (1, 2, 3)   7    2187         2187         2187              True
+      (1, 2, 3)   8    6561         6510         6510              True
+      (1, 3, 7)   2       9            9            9              True
+      (1, 3, 7)   3      27           27           27              True
+      (1, 3, 7)   4      81           78           78              True
+      (1, 3, 7)   5     243          243          243              True
+      (1, 3, 7)   6     729          714          714              True
+      (1, 3, 7)   7    2187         2187         2187              True
+      (1, 3, 7)   8    6561         6510         6510              True
+==============================================================================
+C1  discrete identical-fibre theorem, exhaustive
+==============================================================================
+   [PASS] C1a  P_f(0) = 1 for every word: the normalisation psi(L) = 1 is inherited   checked over all binary words of length 1..6
+   [PASS] C1b  every coefficient of P_f alternates in sign, which for a real polynomial with P_f(0) = 1 is consistent with ALL ROOTS POSITIVE and already excludes any nonpositive root   exhaustive over all words of length 1..7 on the alphabet {1,2,3}: 3279 words, exact rational arithmetic
+   [PASS] C1c  and P_f(eps) > 0 for every eps < 0 tested, confirming no nonpositive root directly   evaluated exactly at eps = -1, -3, -10 over all binary words of length 1..6
+   [PASS] C1d  EXHAUSTIVE: the Ricci observer and the vacuum observer induce the IDENTICAL partition of words into fibres, in every case tested   21 (alphabet, length) cases, 20182 words total, exact over Q
+   [PASS] C1e  and the test is not vacuous: many cases have strictly fewer classes than words, i.e. genuine degeneracies are present for BOTH observers simultaneously   9 of 21 cases exhibit collisions; e.g. alphabet (1, 2), n=4: 16 words -> 15 classes; alphabet (1, 2), n=6: 64 words -> 60 classes; alphabet (1, 2), n=8: 256 words -> 245 classes
+   [PASS] C1f  SCOPE of the discrete argument: it needs POSITIVE masses. For signed masses P_f acquires nonpositive roots and, as in the continuous case, O_W(f) = O_W(-f) makes the vacuum observer strictly coarser   so the discrete and continuous proofs have the same hypothesis and the same failure mode
+   -> all assertions in this block: PASS

@@ -1,0 +1,89 @@
+==============================================================================
+D1  exact optical identities (symbolic)
+==============================================================================
+
+==============================================================================
+D2  vacuum area-history reconstruction theorem
+==============================================================================
+   THEOREM D.  Fix eps > 0.  Within the fixed-polarization vacuum plane-wave class with
+   f >= 0 continuous, the complete interior area trajectory A on [0,L] determines f
+   uniquely on any caustic-free interval where A > 0.
+
+   PROOF.  A gives theta = (log A)' and theta'.  By D1e, delta^2 = -2theta' - theta^2,
+   and by D1d delta >= 0, so delta = +sqrt(-2theta' - theta^2) is DETERMINED (no sign
+   ambiguity).  By D1d again,
+         f(u) = - (A delta)'(u) / (eps A(u)) .
+   Every quantity on the right is a functional of A.  QED
+
+   Two remarks that matter.
+   (i) Using (A delta)' rather than delta' + theta delta avoids dividing by delta, so
+       zeros of delta cause NO breakdown: A delta = eps int_u^L A f is C^1 whenever f is
+       continuous, even where delta = 0.
+   (ii) delta(u) = 0 iff int_u^L A f = 0 iff f vanishes a.e. on [u,L].  So delta > 0 on
+       [0,L) unless f has a terminal null interval, and on such an interval the formula
+       correctly returns f = 0.
+   NUMERICAL SCOPE, fixed BEFORE the round trip.  Reconstruction needs two numerical
+   derivatives of log A, so there is an optimal differentiation width: roundoff
+   contributes ~ macheps/H^2 and truncation ~ H^2.  Refining the INTEGRATION grid while
+   keeping a one-step stencil therefore makes the result WORSE, and measurably so --
+   at h = 4.2e-5 with a one-step stencil the error reaches 1e-1, while the SAME grid
+   with a sixteen-step stencil gives 3e-5.  We fix the stencil width H = 4h with
+   h = 1/6000, i.e. H = 6.7e-4, near the balance point.  Separately, delta -> 0 at the
+   terminal cut like (L-u), so the square-root argument vanishes quadratically there;
+   the round trip is evaluated on an interior window and the terminal degradation is
+   MEASURED in D4a.  Neither effect is a defect in Theorem D, which is exact.
+   profile           max abs error  profile scale    relative
+   smooth bump           2.218e-04       1.999965    1.11e-04
+   asymmetric            3.695e-05       1.244441    2.97e-05
+   two bumps             3.008e-04       1.100043    2.73e-04
+
+==============================================================================
+D3  comparison with Ricci reconstruction
+==============================================================================
+
+==============================================================================
+D4  conditioning -- identifiability is NOT stability
+==============================================================================
+   Two distinct amplification mechanisms, and neither is hidden:
+     (a) TWO DERIVATIVES of A.  A perturbation of A of size h at scale l contributes
+         O(h/l^2) to theta', hence to f.  This is the usual second-derivative
+         ill-posedness and it is shared with the Ricci formula.
+     (b) THE SQUARE ROOT.  delta = sqrt(-2theta' - theta^2) has infinite derivative in
+         its argument where delta -> 0, i.e. near the terminal cut and wherever f is
+         small.  A relative error eta in the argument becomes a relative error ~ eta/2
+         in delta but an ABSOLUTE error ~ sqrt(eta) when delta is itself of order
+         sqrt(eta).  This mechanism is ABSENT from the Ricci formula.
+   window right endpoint   max abs error   relative
+      0.9000                   2.218e-04   1.11e-04
+      0.9700                   1.164e-03   5.82e-04
+      0.9950                   3.378e-02   1.69e-02
+      0.9995                   3.612e-02   1.81e-02
+   integration n   stencil m   effective H   max abs error
+      6000           1           1.67e-04      4.194e-03
+      6000           4           6.67e-04      2.218e-04
+      24000          1           4.17e-05      4.882e-01
+      24000          4           1.67e-04      1.583e-02
+      24000          16          6.67e-04      3.780e-04
+   multiplicative perturbation of A  ->  worst reconstruction error
+         0.0e+00   ->   2.2175e-04
+         1.0e-10   ->   4.6340e-01
+         1.0e-08   ->   2.3483e+01
+         1.0e-06   ->   2.4054e+02
+==============================================================================
+D  optical identities and vacuum interior reconstruction
+==============================================================================
+   [PASS] D1a  theta = (log A)' with A = psi_+ psi_-   theta = Derivative(psi_p(u), u)/psi_p(u) + Derivative(psi_m(u), u)/psi_m(u)
+   [PASS] D1b  theta' = -(1/2)(theta^2 + delta^2)   verified for general f
+   [PASS] D1c  delta' = -eps f - theta delta   [the KEY shear-evolution identity]   delta' + eps f + theta delta = 0
+   [PASS] D1d  hence (A delta)' = -eps A f exactly, so A delta is a pure integral of the source and no inverse problem arises   the terminal condition delta(L) = 0 then gives delta(u) = (eps/A(u)) int_u^L A f dt, which is >= 0 for eps > 0, f >= 0
+   [PASS] D1e  and delta^2 = -2 theta' - theta^2, so the SHEAR MAGNITUDE is recoverable from the area history alone   this is the vacuum Raychaudhuri equation rearranged
+   [PASS] D2a  ROUND TRIP on the interior window [0.1L, 0.9L] for the three profiles that are STRICTLY POSITIVE there: f -> A -> f reconstructed by the Theorem D formula recovers the true profile   worst relative error 2.73e-04 across 3 profiles, stencil width H = 6.7e-4
+   [PASS] D2b  the TERMINAL-NULL profile (f = 0 on [0.6,L]) is the sharp test of remark (i): delta vanishes IDENTICALLY on [0.6,L], which would break any formula dividing by delta. The (A delta)' form is accurate on the support and returns f = 0 exactly on the null interval   support [0.1,0.5]: relative error 1.49e-04;  null interval [0.68,0.92]: max |f reconstructed| = 0.00e+00 against a true value of exactly 0
+   [PASS] D2c  REFINEMENT of the conditioning statement, found by this test rather than assumed: the reconstruction degrades near the JUNCTION u = 0.6 as well, because delta -> 0 there too. So mechanism (b) is NOT confined to the observation cut -- it occurs wherever f has a terminal null region, in the interior   near the junction [0.52,0.62] the error is 2.92e-02, against 3.11e-04 on the support interior: a factor of 94. Theorem D remains exact; only its numerical realisation degrades where the shear vanishes
+   [PASS] D3a  the isotropic Ricci formula R_uu = -A''/A + (A')^2/(2A^2) = -2 psi''/psi is DIRECT: two derivatives of A, no square root and no sign choice   = -2*Derivative(psi(u), (u, 2))/psi(u)
+   [PASS] D3b  the vacuum formula needs the SAME two derivatives of A but additionally a square root whose sign is fixed only by the nonnegativity of f. So the two models differ in CONDITIONING, not in identifiability   both: endpoint blindness persists; interior access removes it
+   [PASS] D4a  MECHANISM (b) QUANTIFIED: the reconstruction error grows as the window approaches the terminal cut, exactly where delta -> 0 and the square root loses precision. This is intrinsic to the vacuum formula and ABSENT from the Ricci formula   window to 0.9: 2.22e-04; window to 0.97: 1.16e-03; window to 0.995: 3.38e-02; window to 0.9995: 3.61e-02
+   [PASS] D4a2  MECHANISM (a) QUANTIFIED, and it is the one that actually bites: at a FIXED integration grid, narrowing the differentiation stencil degrades the reconstruction by orders of magnitude. Refining h without widening H makes things worse, which is the classic noise-dominated-differentiation trap   n=6000,m=1 (H=1.7e-04): 4.19e-03; n=6000,m=4 (H=6.7e-04): 2.22e-04; n=24000,m=1 (H=4.2e-05): 4.88e-01; n=24000,m=4 (H=1.7e-04): 1.58e-02; n=24000,m=16 (H=6.7e-04): 3.78e-04
+   [PASS] D4b  and perturbing A itself degrades the reconstruction, confirming that exact identifiability does not imply robust numerical recovery   error rises from 2.218e-04 (unperturbed) to 2.405e+02 at a relative perturbation of 1e-06
+   [PASS] D4c  NOT CLAIMED: reconstruction of arbitrary vacuum spacetime curvature from one scalar area function. Theorem D is confined to the fixed-polarization, nonnegative-profile plane-wave class on a caustic-free interval   if the polarization ROTATES the transverse problem no longer decouples into two scalar equations and the argument fails at its first step
+   -> all assertions in this block: PASS

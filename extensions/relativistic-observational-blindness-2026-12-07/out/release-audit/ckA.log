@@ -1,0 +1,50 @@
+==============================================================================
+A0  the two profiles
+==============================================================================
+   f_A = (2, 1, 1, 2),  f_B = (1, 2, 2, 1)   on four unit intervals, L = 4
+   M_A at u = 0,1,2,3,4:  ['6', '4', '3', '2', '0']
+   M_B at u = 0,1,2,3,4:  ['6', '5', '3', '1', '0']
+
+==============================================================================
+A1  CONTROL: the endpoint data agree, exactly, order by order
+==============================================================================
+   psi_A(0;eps) coefficients: ['1', '-6', '35/6', '-34/15', '1189/2520', '-11/180']
+   psi_B(0;eps) coefficients: ['1', '-6', '35/6', '-34/15', '1189/2520', '-11/180']
+
+==============================================================================
+A2  the COMPLEMENTARY boundary derivative separates them at order eps^2
+==============================================================================
+   psi'_A(0) - psi'_B(0), coefficients of eps^0..eps^4:  ['0', '0', '-3/2', '13/12', '-19/60']
+
+==============================================================================
+A3  THE OPTICAL COMPENSATION COEFFICIENTS
+==============================================================================
+   With delta = eps M + O(eps^3) and theta(u) = (eps^2/2) int_u^L M(t)^2 dt + O(eps^4),
+       E_f = (1/2) int_0^L u theta^2 du
+           = (eps^4/8) int_0^L u G_f(u)^2 du + O(eps^6),
+       G_f(u) = int_u^L M_f(t)^2 dt .
+   [eps^4] E_A = 5909/70
+   [eps^4] E_B = 36217/420
+   difference  = -109/60
+
+==============================================================================
+A4  exact compensation
+==============================================================================
+   The integrated Raychaudhuri identity gives, exactly and for each profile,
+         S_f(eps) + E_f(eps) = -log A_f(0;eps) .
+   By A1 the endpoint areas agree as formal power series, so -log A_A = -log A_B, whence
+         S_A - S_B = -(E_A - E_B) = +(109/60) eps^4 + O(eps^6).
+==============================================================================
+A  optical compensation (exact, over Q)
+==============================================================================
+   [PASS] A0a  the profiles are reflection half-shifts, share the total integrated curvature AND the first moment (both palindromes about L/2), and are distinct   total = 6 both;  J_1 = int u f = 12 both;  profiles differ
+   [PASS] A1a  det Phi = 1 exactly as a power series (solver check)   det Phi_A = ['1', '0', '0', '0', '0']
+   [PASS] A1  the endpoint data psi(0;eps) AGREE exactly through order eps^7, confirming the half-shift collision in exact rational arithmetic   all 8 coefficients equal; [eps^2] = 35/6, [eps^3] = -34/15, [eps^4] = 1189/2520
+   [PASS] A2  VERIFIED INDEPENDENTLY: psi'_A(0;eps) - psi'_B(0;eps) = -(3/2) eps^2 + O(eps^3), from the exact eps-series of the transfer matrices   the order-eps^2 coefficient is -3/2, matching the proposed value -3/2
+   [PASS] A2b  CROSS-CHECK by a second route: psi'(0) = (eps/2) M(0) - (eps^2/4) I + O(eps^3) with I = M(0) J_1 - int M^2 (by parts, M' = -f), giving the same coefficient   int M_A^2 = 136/3, int M_B^2 = 154/3; I_A - I_B = 6; -(I_A-I_B)/4 = -3/2
+   [PASS] A3a  [eps^4] E_A = 5909/70, as proposed   computed 5909/70
+   [PASS] A3b  [eps^4] E_B = 36217/420, as proposed   computed 36217/420
+   [PASS] A3c  hence E_A - E_B = -(109/60) eps^4 + O(eps^6): the weighted EXPANSION contributions DIFFER although the endpoint areas agree identically   E_A - E_B = -109/60
+   [PASS] A4  THEOREM (optical compensation).  Distinct vacuum curvature profiles can produce identical complete endpoint-area responses while possessing DIFFERENT weighted integrated shear and expansion contributions, whose differences compensate exactly: S_A - S_B = -(E_A - E_B) = +(109/60) eps^4 + O(eps^6)   established by exact rational integration, not numerically
+   [PASS] A4b  RETRACTION, recorded: equality of S_f + E_f does NOT imply equality of S_f and E_f separately. The integrated identity constrains the SUM only, and the previous manuscript's contrary conclusion was a non sequitur   the identity itself is correct and is retained; only the uniqueness conclusion drawn from it is withdrawn
+   -> all assertions in this block: PASS

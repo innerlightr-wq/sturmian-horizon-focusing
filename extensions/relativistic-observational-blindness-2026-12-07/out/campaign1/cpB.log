@@ -1,0 +1,44 @@
+==============================================================================
+B3  smooth sandwich witnesses
+==============================================================================
+      eps    |psi_A(0)-psi_B(0)|   |psi_A(0)-psi_B(0)| (deriv)
+      0.5              7.327e-15                     4.321e-05
+      2.0              1.532e-14                     6.866e-04
+      8.0              4.602e-14                     1.068e-02
+     25.0              1.947e-13                     9.636e-02
+     60.0              6.992e-13                     4.697e-01
+
+==============================================================================
+B2  are the UNMARKED spacetimes isometric?
+==============================================================================
+   The residual freedom in Brinkmann form is u~ = alpha u + beta with
+   f~(u~) = alpha^{-2} f(u), plus a transverse rotation that acts trivially here.
+   Both profiles have support EXACTLY [0,L], and an affine map carrying [0,L] onto
+   [0,L] has |alpha| = 1 with beta = 0 or beta = L: that is, the IDENTITY or the
+   REFLECTION u -> L - u.  Both f_A and f_B are palindromes, so the reflection fixes
+   each of them.  Hence the only candidate isometries send f_A to f_A, never to f_B,
+   and f_A != f_B.  The two spacetimes are therefore NOT ISOMETRIC.
+
+==============================================================================
+B1  the marked-spacetime formulation
+==============================================================================
+
+==============================================================================
+B3  a scope limitation that must be stated
+==============================================================================
+==============================================================================
+B  marked versus unmarked equivalence, and smooth sandwich witnesses
+==============================================================================
+   [PASS] B3a  both profiles are smooth, nonnegative, unit-peak and COMPACTLY SUPPORTED in [0,L], vanishing with all derivatives at both ends -- so each spacetime is FLAT before and after the burst: a genuine sandwich wave   max f_A = 0.99999898, max f_B = 0.99999898
+   [PASS] B3b  the two profiles are DISTINCT   max |f_A - f_B| = 0.17723395
+   [PASS] B3c  and BOTH are palindromes: f(u) = f(L-u) to machine precision. This is what makes the reflection theorem apply, and it is also the key to the isometry argument   max reflection defect 1.78e-15
+   [PASS] B3d  they share the total integrated curvature and the first moment (both are palindromes about L/2, so the centroid is L/2 for each) but have DIFFERENT second moments about the midpoint   M_0 = 0.296261892565 both; mu_2 = 0.0183214591 vs 0.0206603688, difference 2.339e-03
+   [PASS] B3e  EXACT ENDPOINT EQUIVALENCE at every amplitude tested, including eps = 25, far outside weak drive -- the reflection/half-shift theorem applied to smooth compactly supported profiles   max |psi_A(0) - psi_B(0)| = 6.99e-13
+   [PASS] B3f  while the COMPLEMENTARY datum psi'(0) separates them by many orders of magnitude at every amplitude   eps=0.5: 4.32e-05; eps=2.0: 6.87e-04; eps=8.0: 1.07e-02; eps=25.0: 9.64e-02; eps=60.0: 4.70e-01
+   [PASS] B2  NON-ISOMETRIC: the orbit of f_A under the residual coordinate group is {f_A} alone, because f_A is a palindrome with support exactly [0,L]; and f_B is not f_A   conditional on the plane-wave isometry classification, which is CITED, not reproved; and on both profiles having support exactly [0,L], verified above
+   [PASS] B2b  so the ambiguity is NOT a coordinate artefact. It is a statement about two genuinely different exact solutions of Einstein's equations that no observer reading the endpoint area response at any amplitude can tell apart
+   [PASS] B1  a MARKED spacetime is (M, g) together with the distinguished null geodesic, the two observation cross-sections u = 0 and u = L, and the affine normalisation. Under u~ = alpha u + beta the profile scales as f~ = alpha^{-2} f, so mu_2 scales as alpha^{3} times... explicitly mu_2(f~) = alpha^{-1} mu_2(f) while M_0(f~) = alpha^{-1} M_0(f), and the NORMALISED second moment mu_2/(M_0 L^2) is INVARIANT   so the normalised modulus is a statement about marked spacetimes that survives affine reparameterisation
+   [PASS] B1b  VERIFIED: under u~ = alpha u the total integrated curvature scales as alpha^{-1} and the midpoint second moment as alpha^{+1}, so the normalised combination mu_2 / (M_0 L^2) is exactly invariant   alpha = 1.7: M_0 0.296261893 -> 0.174271702 (expected 0.174271702); normalised mu_2 0.061842105263 -> 0.061842105263
+   [PASS] B3g  SCOPE: a smooth COMPACTLY SUPPORTED profile cannot have a strictly positive lower bound on [0,L] -- it vanishes at the ends. So the sharp fixed-positive-bound continuous theorem does NOT transfer to this sandwich class, and is not claimed for it   min f_A on the open window = 0.000e+00; the bounded-class theorem assumes b <= f <= a with b > 0, which fails here
+   [PASS] B3h  what DOES transfer is the exact endpoint equivalence and the non-isometry. A family of smooth sandwich waves can APPROACH the sharp normalised constant while remaining exactly observationally equivalent, but attainment within the compact-support class is not claimed   approximation versus attainment is kept distinct, as in the published work
+   -> all assertions in this block: PASS

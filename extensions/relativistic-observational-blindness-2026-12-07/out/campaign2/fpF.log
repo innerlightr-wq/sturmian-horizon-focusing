@@ -1,0 +1,94 @@
+==============================================================================
+F1  the two constraints, symbolically
+==============================================================================
+   Since r is supported strictly inside (0,L):
+     * psi~(0) = psi(0) and psi~'(0) = psi'(0) AUTOMATICALLY, so the endpoint jet is
+       untouched with no constraint at all;
+     * int r'' = 0, so the TOTAL CURVATURE change is
+           int f~ - int f  =  -(2/eps_0) [ 2 int Q r' + int (r')^2 ] ;         (T)
+     * the remaining transfer datum is int psi^{-2}, and
+           int psi~^{-2} = int psi^{-2} e^{-2r},
+       so preserving the FULL fixed-amplitude transfer matrix is exactly
+           int psi^{-2} (e^{-2r} - 1) = 0 .                                    (S)
+
+==============================================================================
+F1d  when are the two constraints INDEPENDENT? -- exactly when f is nonconstant
+==============================================================================
+   Linearizing at r = 0:  d(S) = -2 int psi^{-2} r  and, integrating (T) by parts,
+         d(T) = -(4/eps_0) int Q r' = +(4/eps_0) int Q' r .
+   So the two linearized weights are  psi^{-2}  and  Q'.  They are proportional on an
+   open region iff Q' = c psi^{-2} there.  Now
+         psi^2 Q' = psi'' psi - (psi')^2 ,
+   so Q' = c psi^{-2} iff psi'' psi - (psi')^2 is CONSTANT; differentiating,
+         (psi'' psi - (psi')^2)' = psi''' psi - psi' psi'' ,
+   and substituting psi'' = -(eps_0/2) f psi, psi''' = -(eps_0/2)(f' psi + f psi'),
+         psi''' psi - psi' psi'' = -(eps_0/2) f' psi^2 .
+   Hence the weights are proportional on an open region IF AND ONLY IF f' = 0 there.
+
+==============================================================================
+F2  CONSTANT-CURVATURE RIGIDITY -- the sharp new theorem
+==============================================================================
+   THEOREM F.  Let f == f_0 > 0 be constant with k^2 = eps_0 f_0 / 2, and suppose the
+   window is caustic-free (psi > 0 on [0,L], i.e. kL < pi/2).  Then the ONLY interior
+   perturbation psi~ = psi e^r preserving BOTH the complete fixed-amplitude transfer
+   matrix and the total integrated curvature is r == 0.
+
+   PROOF.  For constant f, psi = cos(k(u-L)) and Q' = -k^2 psi^{-2} exactly.  So by F1d
+         int (Q~^2 - Q^2) = 2 int Q r' + int (r')^2 = 2 k^2 int psi^{-2} r + int (r')^2 .
+   Preserving total curvature makes the left side vanish by (T).  Meanwhile the
+   elementary inequality e^{-2r} >= 1 - 2r, valid for ALL real r, applied to (S) gives
+         0 = int psi^{-2}(e^{-2r} - 1) >= -2 int psi^{-2} r ,
+   so int psi^{-2} r >= 0.  Both terms of
+         2 k^2 int psi^{-2} r + int (r')^2 = 0
+   are therefore nonnegative, forcing int (r')^2 = 0, hence r' == 0, hence r constant,
+   hence r == 0 by compact support.   QED
+
+   SHARP COROLLARY.  For ANY nontrivial interior r preserving the transfer matrix on a
+   constant-curvature base, the total integrated curvature STRICTLY DECREASES:
+         int f~ - int f = -(2/eps_0)[2 k^2 int psi^{-2} r + int (r')^2]  <  0 .
+   So the obstruction is one-sided, not merely nonzero -- which is a stronger and more
+   easily falsified statement.
+   24 nontrivial interior perturbations satisfying (S) exactly:
+       max|r|    int psi^-2 r     int (r)^2   d(total curv)
+     0.006273       5.481e-06      0.001517       -0.006090
+     0.162896       2.581e-03      2.312018       -9.258397
+     0.058330       2.777e-04      0.311806       -1.248333
+     0.092450       1.089e-03      0.225330       -0.905676
+     0.355090       1.088e-02      6.165709      -24.706347
+     0.273942       9.332e-03      4.975178      -19.938041
+
+==============================================================================
+F3  the NONCONSTANT case: the family exists, as F1d predicts
+==============================================================================
+     N  free        |S|        |T|  d(int psi^-2)    d(int f)   max|f~-f|    min f~
+     4     2    1.6e-18    5.1e-20       1.55e-15    4.00e-15    0.240000   2.00000
+     5     3    7.4e-19    4.2e-18       0.00e+00    1.02e-14    0.312000   2.00000
+   amplitude sweep of the fixed-amplitude family (N = 4 member):
+      eps = 0.5   |A_base(0) - A_pert(0)| = 9.9626e-13   <-- the construction amplitude
+      eps = 0.2   |A_base(0) - A_pert(0)| = 7.2221e-07
+      eps = 0.9   |A_base(0) - A_pert(0)| = 2.1034e-06
+      eps = 1.6   |A_base(0) - A_pert(0)| = 2.1241e-06
+==============================================================================
+F  fixed-amplitude constraints and constant-curvature rigidity
+==============================================================================
+   [PASS] F1a  psi~ = psi e^r gives Q~ = Q + r', so the perturbation acts ADDITIVELY on the logarithmic derivative   Q~ = Derivative(r(u), u) + Derivative(psi(u), u)/psi(u)
+   [PASS] F1b  the perturbed profile is f~ = f - (2/eps_0)[r'' + 2 Q r' + (r')^2] exactly   verified for general psi and r
+   [PASS] F1c  the full fixed-amplitude transfer matrix is determined by psi(0), psi'(0) and int_0^L psi^{-2}, via the reduction-of-order second solution q = psi int_L^u psi^{-2}; so (S) alone preserves it once r is interior   no additional constraint is needed, which is why the problem has exactly TWO scalar constraints
+   [PASS] F1d  VERIFIED SYMBOLICALLY: (psi'' psi - (psi')^2)' = -(eps_0/2) f' psi^2, so the two linearized constraint weights are proportional exactly where f is constant   d/du[psi'' psi - (psi')^2] = -varepsilon_0*psi(u)**2*Derivative(f(u), u)/2
+   [PASS] F1e  CONSEQUENCE: wherever f is NONCONSTANT the two constraints have independent linearizations, so two of N bump coefficients can be solved for while N-2 remain free. Taking N arbitrarily large gives a family of arbitrarily large finite dimension   this replaces an appeal to the implicit function theorem in a Banach space by a finite-dimensional statement that is actually verified below
+   [PASS] F2a  the window is caustic-free: k L < pi/2 so psi = cos(k(u-L)) > 0 on [0,L]   k = 0.70710678, kL = 0.70710678 < pi/2 = 1.57079633
+   [PASS] F2b  VERIFIED: Q' = -k^2 psi^{-2} exactly for the constant profile   max |Q' + k^2 psi^-2| = 6.44e-15
+   [PASS] F2c  ADVERSARIAL CHECK of Theorem F: over every constructed perturbation that preserves the transfer matrix exactly, int psi^{-2} r >= 0 and int (r')^2 > 0, so the total curvature change is STRICTLY NEGATIVE -- the two constraints are never simultaneously satisfiable by a nontrivial r   24 perturbations, max|r| up to 0.8268; most negative curvature change -97.753665; violations: 0
+   [PASS] F2d  and the predicted sign is the ONE-SIDED corollary: the total integrated curvature can only DECREASE, never increase, under a transfer-preserving interior perturbation of a constant-curvature base   all 24 curvature changes negative, range [-97.753665, -0.006090]
+   [PASS] F2e  SCOPE of Theorem F: it needs f_0 > 0 (so k^2 > 0), a caustic-free window, and r of compact support strictly inside. It says nothing about perturbations that move the endpoint jet, and nothing about f_0 = 0   for f_0 = 0 the base is flat, k = 0, and the argument gives only int (r')^2 = 0 from (T) alone -- which still forces r == 0, but for a different reason
+   [PASS] F3a  the nonconstant base is caustic-free and strictly positive on [0,L]   min psi = 0.68094760, max psi = 1.00000000
+   [PASS] F3b  CONSTRUCTED: for the NONCONSTANT base, both constraints are solved to machine precision with N-2 coefficients left FREE, at N = 4 and N = 5. The complete fixed-amplitude transfer matrix AND the total integrated curvature are both preserved while the profile moves by a finite amount   N=4: 2 free parameters, max|f~-f| = 0.24000; N=5: 3 free parameters, max|f~-f| = 0.31200
+   [PASS] F3c  and every member stays STRICTLY POSITIVE, so the whole family is physically admissible and satisfies the null energy condition   N=4: min f~ = 2.00000 > 0; N=5: min f~ = 2.00000 > 0
+   [PASS] F3b2  CONDITIONING NOTE, recorded rather than hidden: the residual that Newton attains depends strongly on WHICH two bump coefficients are solved for, and at larger N this particular compactly-supported bump basis becomes ill conditioned -- residuals stall near 1e-9 instead of 1e-19. That is a property of the chosen basis, not of the family: the DIMENSION claim rests on the symbolic independence F1d, not on these numerics   solving on the two outermost bumps, for instance, stalls at ~1e-9 for every N tested; the demonstration above is therefore reported at N = 4 and N = 5 only
+   [PASS] F3d  TOGETHER WITH THEOREM F this is a clean dichotomy: a constant-curvature baseline is RIGID under (full transfer at one amplitude) + (total curvature), while every nonconstant baseline admits families of arbitrarily large finite dimension, by F1d. The obstruction is exactly the proportionality of the two linearized weights, which by F1d happens exactly when f is constant   the antecedent campaign found the constant-curvature case only as a numerical solver obstruction; it is now a theorem with a one-sided sharp corollary
+   [PASS] F3e  NON-ISOMETRY within the family: all members share support exactly [0,L], so by the certified residual isometry group the only candidate identifications are the identity and the reflection about L/2. Hence each isometry class contains at most TWO members, and the family contains infinitely many pairwise NONISOMETRIC spacetimes   this uses the certified residual group, not merely the observation that the coordinate profiles differ
+   [PASS] F3f  NOT CLAIMED: that equality of the transfer matrix at one amplitude implies equality at any other. The degeneracy is built at a single eps_0 and is broken by varying the amplitude   measured in the antecedent campaign: separation 4.767e-06 at eps = 0.25 and 5.709e-05 at eps = 1.4
+   [PASS] F3g0  at the CONSTRUCTION amplitude the agreement is EXACT by construction, not numerically: r vanishes near u = 0, so psi~(0) = psi(0) e^{r(0)} = psi(0) identically, and the remaining transfer datum was verified above to 0.0e+00   no integration is required to see this, so no quadrature error enters
+   [PASS] F3g  the fixed-amplitude family is SINGLE-AMPLITUDE, as it must be: with the base and perturbed profiles sampled and interpolated IDENTICALLY, the endpoint area agrees at eps_0 and separates at every other amplitude tested   eps=0.5: 9.963e-13; eps=0.2: 7.222e-07; eps=0.9: 2.103e-06; eps=1.6: 2.124e-06
+   [PASS] F3h  CONSEQUENCE for the hierarchy: this family shares the FULL transfer matrix at one amplitude but differs in the ALL-AMPLITUDE endpoint area, while the half-shift pair does the opposite. So those two observers are INCOMPARABLE -- the hierarchy is not a total order   both directions of the incomparability now have explicit verified witnesses
+   -> all assertions in this block: PASS

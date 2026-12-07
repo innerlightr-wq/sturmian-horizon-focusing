@@ -2,6 +2,69 @@
 
 All notable changes to this repository.
 
+## [v1.1.0] — 2026-12-07 — relativistic observational ambiguity
+
+Additive minor release. `v1.0.0` and the `horizon-observational-blindness-2026-12-06`
+extension are **unchanged**, and nothing in either is retracted.
+
+### Added
+- `extensions/relativistic-observational-blindness-2026-12-07/` — manuscript (27 pages),
+  three verification campaigns, Lean file, certificates and audit records for
+  *Sharp Boundary Observational Ambiguity in Exact Relativistic Plane Waves: Ricci
+  Focusing, Weyl Curvature, and Gravitational Memory*, archived at
+  [doi:10.5281/zenodo.24950033](https://doi.org/10.5281/zenodo.24950033).
+  - **Exact Einstein realization.** The shortcut Raychaudhuri model is realized twice: as
+    conformally flat null radiation (`R_uu = εf`, Weyl `= 0`, all energy conditions iff
+    `εf ≥ 0`) and as a Ricci-flat vacuum wave with nonzero Weyl curvature.
+  - **Optical compensation theorem.** `f_A=(2,1,1,2)`, `f_B=(1,2,2,1)` on four unit
+    intervals share the complete endpoint-area response while
+    `[ε⁴]E_A = 5909/70`, `[ε⁴]E_B = 36217/420`, so
+    `S_A − S_B = −(E_A−E_B) = +(109/60)ε⁴ + O(ε⁶)` — exact over ℚ. Extended to **smooth**
+    non-isometric vacuum sandwich waves by an `L¹`-continuity argument.
+  - **Quantitative curvature rigidity.** Exact deficit identity
+    `(ε₀/2)∫(f₀−f) = ∫(r')² + k²∫(e^{−2r}−1+2r)/ψ₀²` with both terms nonnegative, needing
+    **no** support restriction; the positive constant affine curvature profile uniquely
+    maximizes `∫f` on its caustic-free fixed-transfer fibre, with
+    `∫(f₀−f) ≥ (2π²/ε₀L²)∫(log(ψ/ψ₀))²`.
+  - **Identical observer fibres.** The isotropic Ricci and fixed-polarization vacuum
+    endpoint observers induce the same equivalence relation on bounded measurable
+    nonnegative profiles, so every sharp ambiguity modulus of `v1.0.0` transfers to the
+    vacuum setting. Exhaustively confirmed on 20182 words; it **fails** for
+    sign-indefinite profiles, where `O_W(f) = O_W(−f)` identically.
+  - **Interior reconstruction.** `f = −(Aδ)'/(εA)` with `δ = +√(−2θ'−θ²)` determines the
+    fixed-polarization Weyl profile from the area history on a caustic-free interval
+    reaching the terminal cut — a **third-order** functional, with the conditioning
+    measured rather than asserted.
+  - **Certified non-isometry**, via the residual Brinkmann group attributed to
+    Holland–Sparling, plus smooth compactly supported sandwich witnesses.
+  - **Observational hierarchy** as a **partial** order: `O₂ ≡ O₄`, and `O₂ ∥ O₅` with
+    analytic witnesses on both sides.
+  - 269 machine-checked assertions across three campaigns (94 / 102 / 73), reported per
+    campaign; two byte-identical runs; clean-extraction tests; 15 Lean theorems, core
+    only, 0 `sorry`, axiom-audited for `sorryAx`.
+
+### Changed
+- `CITATION.cff` — version `1.1.0`, release date, the new work's version and concept DOIs
+  as identifiers, and references for Holland–Sparling,
+  Panagiotopoulos–Sparling–Christodoulou and Milson–McNutt–Coley.
+- `README.md` — a section for the new extension.
+
+### Corrections recorded in the v1.1.0 manuscript body
+Four claims from earlier drafts of the new work are retracted in place: the optical-split
+uniqueness conclusion (a non sequitur — equality of a sum does not give equality of the
+parts); the completeness of the amplitude-resolved endpoint Jacobi matrix (in fact
+`O₂ ≡ O₄`); the implication `O₃ ≤ O₄`; and the assertion that a constant profile's
+fixed-transfer fibre is a singleton, which contradicted that manuscript's own Theorem 12.2.
+Separately, an earlier draft cited `10.5281/zenodo.24909194` for the `v1.0.0` antecedent;
+that record is the author's Boolean solution-space manuscript and the citation is
+withdrawn.
+
+### Unchanged
+- The repository's original model, `verify.py`, and all `v1.0.0` artefacts.
+- `extensions/horizon-observational-blindness-2026-12-06/` in its entirety.
+- Licensing: software MIT; manuscript, documentation, figures and author-owned research
+  data CC BY 4.0.
+
 ## [v1.0.0] — 2026-12-06 — first stable release
 
 First tagged release. The repository previously had **no tags**; `v1.0.0` is the

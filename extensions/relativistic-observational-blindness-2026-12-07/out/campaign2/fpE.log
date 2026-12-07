@@ -1,0 +1,50 @@
+==============================================================================
+E1  which memory observable is which
+==============================================================================
+   Phi(L,0) = [[c11,c12],[c21,c22]] carries (X, X') from u = 0 to u = L, det Phi = 1.
+   Solving BACKWARDS from psi(L)=1, psi'(L)=0 gives (psi(0), psi'(0)) = (c22, -c21).
+   The correspondence, stated with the definitions actually used in the memory
+   literature rather than by analogy:
+     c11 - 1   FIXED-CUT DISPLACEMENT for an initially comoving pair: X(0)=X_0, X'(0)=0
+               gives X(L) = c11 X_0, so the fractional separation change is c11 - 1.
+     c21       RELATIVE VELOCITY acquired by that initially comoving pair:
+               X'(L) = c21 X_0.  This is the "velocity memory" of the pp-wave literature.
+     c12       RESPONSE TO INITIAL RELATIVE VELOCITY: X(0)=0, X'(0)=V_0 gives
+               X(L) = c12 V_0.
+     c22       the final velocity of that same pair, X'(L) = c22 V_0 -- and THIS is what
+               the published endpoint-area observable sees, via Delta A = 1 - c22^2.
+   ASYMPTOTIC displacement and velocity memory, for a SANDWICH wave flat outside [0,L],
+   are the u -> infinity limits: the trajectory is affine beyond L, so the asymptotic
+   velocity memory is exactly c21 X_0 + c22 V_0 and the asymptotic displacement grows
+   linearly with that slope.  No separate quantity is involved.
+
+==============================================================================
+E2  the preserved scale and the asymmetry coordinate
+==============================================================================
+   det Phi = 1 with c11 = c22 = d forces   b c = d^2 - 1   with b = c12, c = c21.
+   So when b c != 0 the off-diagonal pair can be written
+         b = sqrt(|d^2-1|) e^xi ,     c = sgn(d^2-1) sqrt(|d^2-1|) e^{-xi} ,
+   with the sign of b absorbed into the branch, and
+         xi = (1/2) log |b / c| .
+   The MODULUS sqrt|d^2-1| is fixed by d alone -- hence by the endpoint area -- while xi
+   is completely unconstrained by it.  xi is therefore an exact coordinate for the
+   hidden transfer information, under a fixed affine and transverse-frame
+   normalisation.
+      eps           d           b c         d^2-1       xi_A       xi_B
+      0.5  0.96317355   -0.07229672   -0.07229672   1.299509   1.300099   |dd| = 7.0e-15
+      2.0  0.85515338   -0.26871270   -0.26871270   0.600616   0.603034   |dd| = 6.4e-15
+      8.0  0.45899848   -0.78932040   -0.78932040  -0.116591  -0.105832   |dd| = 8.3e-16
+     25.0 -0.37586078   -0.85872867   -0.85872867  -0.767546  -0.718076   |dd| = 4.3e-14
+==============================================================================
+E  memory decomposition and the asymmetry coordinate
+==============================================================================
+   [PASS] E1a  det Phi = 1 at every amplitude, for both profiles   max |det - 1| = 6.29e-14
+   [PASS] E1b  for these PALINDROMIC witnesses the reflection involution fixes each transfer matrix, so c11 = c22 within each profile; and since c22 is shared across the pair, the fixed-cut DISPLACEMENT is shared too   max |c11 - c22| within a profile = 2.29e-13; max |c11 difference| across the pair = 8.00e-14
+   [PASS] E1c  while the RELATIVE VELOCITY c21 differs at every amplitude: the two spacetimes are distinguished by velocity memory   eps=0.5: |c21 difference| = 4.321e-05; eps=2.0: |c21 difference| = 6.866e-04; eps=8.0: |c21 difference| = 1.068e-02; eps=25.0: |c21 difference| = 9.636e-02
+   [PASS] E1d  CAUTION OBSERVED: equality of the diagonal transfer entry is NOT equality of every conventional displacement-memory tensor. What is shared here is the fixed-cut displacement of an initially comoving pair, for THIS palindromic family, and that is the only displacement statement made   the full matrix separates the pair, so complete memory does not coincide
+   [PASS] E2a  VERIFIED: b c = d^2 - 1 exactly, at every amplitude and for both profiles   max |b c - (d^2-1)| = 1.04e-13
+   [PASS] E2b  and the two spacetimes share d -- hence the modulus sqrt|d^2-1| -- while their asymmetry coordinates xi DIFFER by many orders of magnitude more than the residual in the SHARED datum. So xi is exactly what the endpoint area cannot see   eps=0.5: |xi_A - xi_B| = 5.90e-04 against |d_A - d_B| = 7.0e-15; eps=2.0: |xi_A - xi_B| = 2.42e-03 against |d_A - d_B| = 6.4e-15; eps=8.0: |xi_A - xi_B| = 1.08e-02 against |d_A - d_B| = 8.3e-16; eps=25.0: |xi_A - xi_B| = 4.95e-02 against |d_A - d_B| = 4.3e-14
+   [PASS] E2c0  and the asymmetry GROWS with the drive: at weak amplitude the two spacetimes are nearly indistinguishable in xi as well, because the wave barely acts; the hidden information becomes large only at strong drive   eps=0.5: 5.90e-04; eps=2.0: 2.42e-03; eps=8.0: 1.08e-02; eps=25.0: 4.95e-02
+   [PASS] E2c  the degenerate cases are handled separately and NOT swept in: if b = 0 then d^2 = 1 and the parametrization is unavailable (xi would be -infinity); likewise if c = 0. Both occur only when d = +/-1, i.e. when the endpoint area response is exactly trivial   on the witnesses |d| stays away from 1: min ||d|-1| = 0.036826
+   [PASS] E2d  NOT CLAIMED: that xi is a physical Lorentz rapidity. It is a coordinate on the fibre of the observable, defined only relative to a fixed affine normalisation and a fixed transverse frame, and it changes under a change of either   the multiplicative structure b c = const is what is invariant; the split into b and c is not
+   -> all assertions in this block: PASS

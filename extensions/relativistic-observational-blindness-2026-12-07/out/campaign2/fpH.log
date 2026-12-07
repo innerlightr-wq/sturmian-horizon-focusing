@@ -1,0 +1,44 @@
+==============================================================================
+H  the exact integrated Raychaudhuri identity
+==============================================================================
+   For a twist-free null congruence, theta' = -(1/2)theta^2 - sigma^2 - R_kk with
+   A(L) = 1, theta(L) = 0 and theta = (log A)'.  Put W = -log A.  Then W(L) = 0,
+   W'(L) = -theta(L) = 0, and
+         W'' = -theta' = R_kk + sigma^2 + (1/2) theta^2  =:  S >= 0 .
+   Taylor with integral remainder from L backwards gives W(u) = int_u^L (t-u) S(t) dt,
+   so at the far cut
+         -log A(0)  =  int_0^L u ( R_kk + sigma^2 + (1/2) theta^2 ) du .
+   The optical machinery (Sachs/Raychaudhuri) is classical and is attributed; only the
+   WEIGHTED FINITE-WINDOW form is used here.
+
+==============================================================================
+H2  the VACUUM split: shear versus expansion
+==============================================================================
+
+==============================================================================
+H3  differential observational sensitivity
+==============================================================================
+      eps       -log A(0)   (eps^2/2) int u M^2    residual/eps^4
+     0.05    0.0000095818          0.0000095817            0.0000
+      0.1    0.0000383277          0.0000383270            0.0000
+      0.2    0.0001533191          0.0001533079            0.0000
+
+==============================================================================
+H4  relation to Jacobson's framework -- scope
+==============================================================================
+==============================================================================
+H  integrated optical identities and thermodynamic scope
+==============================================================================
+   [PASS] H1a  the Taylor-with-remainder step is exact: W(u) = int_u^L (t-u) S(t) dt solves W'' = S with W(L) = W'(L) = 0   so -log A(0) = int_0^L u S(u) du with no approximation
+   [PASS] H1b  ISOTROPIC identity verified: -log A(0) = eps int u f du + (1/2) int u theta^2 du   A: -log A(0) = 0.3129488773 vs 0.3129488773; B: 0.3129488773 vs 0.3129488773
+   [PASS] H1c  COROLLARY, and a sharp consequence of the witness structure: the two profiles share the endpoint area AND the first curvature moment (both are palindromes about L/2), so they must share the WEIGHTED INTEGRATED NONLINEAR EXPANSION int u theta^2 du exactly -- even though their interior expansion histories differ   first moments 0.2962618926 vs 0.2962618926 (difference 8.33e-16); weighted expansion 0.0166869847 vs 0.0166869847 (difference 2.90e-15)
+   [PASS] H2a  VACUUM identity verified: -log A(0) = int u sigma^2 du + (1/2) int u theta^2 du   A: 0.0154448157 vs 0.0154448157; B: 0.0154448157 vs 0.0154448157
+   [PASS] H2b  REPORTED AS FOUND, not forced: for this palindromic witness family the INDIVIDUAL weighted shear and expansion contributions are ALSO equal, not merely their sum. The brief asked for separation if it existed; it does not here, and that is recorded rather than engineered   weighted shear 0.0154116463 vs 0.0154116626 (difference 1.63e-08); weighted expansion 0.0000331694 vs 0.0000331531 (difference 1.63e-08)
+   [PASS] H2c  the reason is structural: the vacuum identity reduces to a TAUTOLOGY. Since theta^2 + delta^2 = -2 theta', the integrand u(sigma^2 + theta^2/2) is -u theta', and integrating by parts returns int theta = -log A(0) identically. So in vacuum the weighted split carries NO information beyond A(0) itself   this is why no separation can be engineered in the vacuum case: the two pieces are not independent of the area response
+   [PASS] H3a  VERIFIED: -log A(0;eps) = (eps^2/2) int_0^L u (int_u^L f)^2 du + O(eps^4), since delta = eps int_u^L f + O(eps^3) while theta = O(eps^2)   the residual divided by eps^4 is nearly CONSTANT across a 4x range of amplitudes, confirming the order: eps=0.05: 0.0000, eps=0.1: 0.0000, eps=0.2: 0.0000
+   [PASS] H3b  and this reproduces the antecedent campaign's exact optical identity 2 J_2 - J_1^2 = -2 int_0^L u M(u)^2 du, because A(0;eps) = 1 + (eps^2/4)(2 J_2 - J_1^2) + O(eps^4) gives -log A(0) = -(eps^2/4)(2 J_2 - J_1^2) + O(eps^4)   the two independently derived expansions agree term by term, which is a cross-check between this campaign and the published antecedent
+   [PASS] H3c  MATHEMATICAL DISTINCTION, stated carefully: the shear delta is FIRST order in eps while the area deficit is SECOND order. So a directional deformation is detectable at an amplitude where the collective area response is still quadratically small. This is a statement about PERTURBATIVE ORDERS OF DIFFERENT OBSERVABLES and is NOT a statement about different rates of physical time
+   [PASS] H4a  the affine-weighted flux int lambda T_kk, which is what the Clausius relation uses at leading order, AGREES for the witness pair   0.148130946283 vs 0.148130946283, difference 1.33e-15
+   [PASS] H4b  SCOPE, and the line that must not be crossed: the exact integrated optical identity of H is NOT a finite-window Clausius relation. Jacobson's derivation uses the LEADING-ORDER boost-energy weighting on a small local Rindler horizon; the identity here is exact on a finite window and contains the nonlinear expansion term (1/2) int u theta^2, which has no counterpart in the leading-order Clausius balance. Equating them would require a further proof and is NOT done   the defensible statement is the one established: equal collective area responses can conceal different curvature and optical histories
+   [PASS] H4c  NOT CLAIMED: a microscopic derivation of gravity, equality of quantum entanglement entropy, entropy production, or any contradiction of Jacobson's results. The Einstein equation holds exactly in both witness spacetimes and is what generated them
+   -> all assertions in this block: PASS

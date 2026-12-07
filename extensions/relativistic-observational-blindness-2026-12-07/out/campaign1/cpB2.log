@@ -1,0 +1,69 @@
+==============================================================================
+B2c  the parallel null direction is UNIQUE up to scale
+==============================================================================
+   curvature-kernel equations: ['-epsilon*w0*f(u)/2', '-epsilon*w2*f(u)/2', '-epsilon*w3*f(u)/2', 'epsilon*w0*f(u)/2', 'epsilon*w2*f(u)/2', 'epsilon*w3*f(u)/2']
+   nabla X = 0 equations for X = p d/du + q d/dv:
+       Derivative(p(u, v, X, Y), u)
+       epsilon*(X**2 + Y**2)*p(u, v, X, Y)*Derivative(f(u), u)/4 + Derivative(q(u, v, X, Y), u)
+       X*epsilon*f(u)*p(u, v, X, Y)/2
+       Y*epsilon*f(u)*p(u, v, X, Y)/2
+       Derivative(p(u, v, X, Y), v)
+       Derivative(q(u, v, X, Y), v)
+       Derivative(p(u, v, X, Y), X)
+       X*epsilon*f(u)*p(u, v, X, Y)/2 + Derivative(q(u, v, X, Y), X)
+       Derivative(p(u, v, X, Y), Y)
+       Y*epsilon*f(u)*p(u, v, X, Y)/2 + Derivative(q(u, v, X, Y), Y)
+
+==============================================================================
+B2d  hence u is canonical up to u -> alpha u + beta, and f -> alpha^(-2) f
+==============================================================================
+   Let k be the parallel null field. Lowering, k_mu = g_(v mu) = -du, so k is EXACT
+   and its potential u is determined by k up to an additive constant. Rescaling
+   k -> alpha k rescales u -> alpha u + beta. That is the WHOLE freedom in u.
+   Along the central geodesic X = Y = 0 the transverse frame d/dX, d/dY is parallel
+   (the only obstruction, Gamma^v_(uA) = -eps f X_A / ... , vanishes on the axis), so the
+   tidal matrix -R_(AuBu) is a curvature component in a PARALLEL frame: an isometry must
+   carry it to the corresponding component of the other spacetime, up to a CONSTANT O(2)
+   rotation, which acts trivially on the isotropic profile f delta_AB.
+   So for an isometry Phi : M_A -> M_B we get, with no further input,
+         u_B o Phi = alpha u_A + beta        (B2c and B2d(i): k invariant up to scale)
+         rho_B(alpha u + beta) = alpha^(-2) rho_A(u)   (Ricci invariant, k -> alpha k)
+   which IS the affine action on profiles. This closes Theorem B without appealing to
+   the isometry algebra, to a choice of central geodesic, or to a parallel frame.
+
+==============================================================================
+B2e  the non-isometry, now unconditional
+==============================================================================
+   THEOREM B.  Let f_A, f_B be continuous, nonnegative, not identically zero, with
+   support exactly [0,L], and suppose f_A(u) = f_A(L-u) (a palindrome) and f_A != f_B.
+   Then the plane waves with profiles f_A and f_B are NOT isometric.
+   PROOF.  By B2c the parallel null direction is unique up to scale, so by B2d any
+   isometry acts on the profile by f -> alpha^(-2) f((. - beta)/alpha) and a constant
+   transverse rotation, which is trivial on an isotropic profile.  Such a map carries
+   support [0,L] to support [beta, beta + alpha L] (or its reflection), so matching
+   supports forces |alpha| = 1 and then beta = 0 (alpha = 1) or beta = L (alpha = -1).
+   The first is the identity; the second sends f_A to its reflection, which is f_A
+   because f_A is a palindrome.  Hence the orbit of f_A is {f_A}, and f_B is not in it.
+   QED
+
+==============================================================================
+B2g  the VACUUM class: the same gate, but the residual group is LARGER
+==============================================================================
+==============================================================================
+B2  the residual Brinkmann group, derived; and unconditional non-isometry
+==============================================================================
+   [PASS] B2c(1)  the curvature kernel is exactly the line R . d/dv. Both pair symmetries contribute: R_(uAuB) W^B constrains the two TRANSVERSE components and R_(AuBu) W^u constrains the u component, while no equation involves W^v at all   6 independent kernel equations; each of W^u, W^X, W^Y is separately forced to zero wherever f is nonzero, and W^v is unconstrained
+   [PASS] B2c(2)  the full condition nabla X = 0 gives the SAME conclusion independently: two component equations are proportional to the u-component p with coefficient eps f X_A / 2, forcing p = 0 wherever f is nonzero, after which the remaining four equations say exactly that the v-component is constant   coefficient(s) of p in the p-only equations: ['X*epsilon*f(u)/2', 'Y*epsilon*f(u)/2']; after p = 0 the residue is [Derivative(q(u, v, X, Y), u), Derivative(q(u, v, X, Y), v), Derivative(q(u, v, X, Y), X), Derivative(q(u, v, X, Y), Y)]
+   [PASS] B2c  CONCLUSION: the space of covariantly constant vector fields is exactly R . d/dv, so the parallel null direction is unique up to scale and is an INVARIANT of the spacetime, not a coordinate choice   derived here by two independent routes rather than quoted; Blau sec. 2.2 states only that the metric is 'specified almost uniquely by A_ab(u)' and that there is 'very little redundancy', which is too weak to carry a non-isometry claim
+   [PASS] B2d(i)  k = d/dv lowers to the exact form -du, so its potential is u up to an additive constant   k_mu dx^mu = -1 du
+   [PASS] B2d(ii)  on the central geodesic X = Y = 0 every connection coefficient Gamma^mu_(u A) vanishes, so the transverse frame is PARALLEL along it   computed symbolically for general f
+   [PASS] B2d(iii)  the parallel-frame tidal matrix is exactly -(eps/2) f(u) times the identity, so it determines f(u) pointwise once the affine parameter is fixed   tidal matrix = [[-epsilon*f(u)/2, 0], [0, -epsilon*f(u)/2]]
+   [PASS] B2d(v)  FRAME-FREE DERIVATION: the full Ricci tensor is exactly rho(u) k_mu k_nu with rho = eps f. Since k is invariant up to scale (B2c) and Ricci is invariant, rho is an invariantly defined scalar function on the spacetime, constant on the wavefronts. No frame, axis or transverse rotation enters   rho = epsilon*f(u); Ricci - rho k(x)k = 0 identically
+   [PASS] B2d(iv)  under u~ = alpha u + beta the deviation equation d^2 psi/du~^2 = -(eps/2) f~ psi is preserved exactly when f~ = alpha^(-2) f, since d^2/du^2 = alpha^2 d^2/du~^2   so the residual action on profiles is f -> alpha^(-2) f(( . - beta)/alpha)
+   [PASS] B2e  THEOREM B holds: the orbit of a palindromic profile with support exactly [0,L] under the residual group is the single point {f_A}, so any DISTINCT profile with the same support gives a NON-ISOMETRIC spacetime   no longer conditional on a cited classification: B2c and B2d derive the residual group from the uniqueness of the parallel null direction
+   [PASS] B2f  SCOPE: this argument uses support exactly [0,L] and the palindrome property. It does NOT classify isometries of plane waves in general, and it does not apply to profiles that are positive throughout an unbounded range, where |alpha| = 1 cannot be forced this way   the sharp fixed-positive-bound witnesses of the published work are NOT covered by Theorem B, and no non-isometry is claimed for them here
+   [PASS] B2g(i)  in the vacuum class Ricci vanishes identically, so the frame-free route of B2d(v) is UNAVAILABLE there and the Weyl tensor must be used instead   Ricci = 0 for the f(X^2 - Y^2) profile
+   [PASS] B2g(ii)  the vacuum parallel-frame tidal matrix is -(eps/2) f diag(1,-1), which is TRACE-FREE, so a constant transverse rotation now acts NONTRIVIALLY: rotating by theta sends diag(1,-1) to cos(2 theta) diag(1,-1) + sin(2 theta) offdiag, and staying in the fixed polarisation forces theta = 0 or pi/2, i.e. f -> +/- f   vacuum tidal matrix = [[-epsilon*f(u)/2, 0], [0, epsilon*f(u)/2]]
+   [PASS] B2g(iii)  VERIFIED: the rotation conjugate of diag(1,-1) is cos(2 theta) diag(1,-1) + sin(2 theta) offdiag, so the stabiliser of the polarisation is exactly {0, pi/2} acting as f -> +/- f   R^T diag(1,-1) R = [[cos(2*theta), -sin(2*theta)], [-sin(2*theta), -cos(2*theta)]]
+   [PASS] B2g(iv)  THEOREM B STILL HOLDS in the vacuum class: the residual group is now f -> +/- alpha^(-2) f(( . - beta)/alpha), so the orbit of a palindromic f_A with support exactly [0,L] is {f_A, -f_A}. Since the witnesses are NONNEGATIVE and not identically zero, -f_A is not f_B, and the two spacetimes are again NON-ISOMETRIC   the extra sign is handled by nonnegativity; it would NOT be handled for a sign-indefinite profile class, which is stated as a limitation
+   -> all assertions in this block: PASS

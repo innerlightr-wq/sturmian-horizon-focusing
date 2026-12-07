@@ -18,8 +18,8 @@ abstract: >-
   kernels. Their difference vanishes exactly when the energy centroid sits at the
   window midpoint, time reversal exchanges them, and for mechanical words of slope
   log_3 2 the difference is fixed by the parity of the convergent index.
-version: "1.0.0"
-date-released: 2026-12-06
+version: "1.1.0"
+date-released: 2026-12-07
 license:
   - MIT
   - CC-BY-4.0
@@ -34,7 +34,72 @@ keywords:
   - inverse spectral problems
   - Krein strings
   - transfer matrices
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24950033"
+    description: >-
+      Sharp Boundary Observational Ambiguity in Exact Relativistic Plane Waves
+      (version DOI, this release)
+  - type: doi
+    value: "10.5281/zenodo.24950032"
+    description: >-
+      Sharp Boundary Observational Ambiguity in Exact Relativistic Plane Waves
+      (concept DOI, all versions)
 references:
+  - type: article
+    title: >-
+      Sharp Boundary Observational Ambiguity in Exact Relativistic Plane Waves:
+      Ricci Focusing, Weyl Curvature, and Gravitational Memory
+    authors:
+      - family-names: "De Jesús"
+        given-names: "Elias"
+        orcid: "https://orcid.org/0009-0007-0190-9143"
+    year: 2026
+    doi: "10.5281/zenodo.24950033"
+    notes: >-
+      The manuscript released with v1.1.0, in
+      extensions/relativistic-observational-blindness-2026-12-07/manuscript/.
+  - type: article
+    title: >-
+      Sachs equations and plane waves II: Isometries and conformal isometries
+    authors:
+      - family-names: "Holland"
+        given-names: "Jonathan"
+      - family-names: "Sparling"
+        given-names: "George"
+    year: 2024
+    url: "https://arxiv.org/abs/2405.12748"
+    notes: >-
+      Theorem 7 classifies the residual Brinkmann isometry group; Theorem 8 is a separate
+      and broader obstruction to Borel classification of plane waves. The residual-group
+      argument reproduced in the v1.1.0 manuscript is an independent re-derivation and
+      claims no priority.
+  - type: article
+    title: "Incompleteness theorems for observables in general relativity"
+    authors:
+      - family-names: "Panagiotopoulos"
+        given-names: "Aristotelis"
+      - family-names: "Sparling"
+        given-names: "George"
+      - family-names: "Christodoulou"
+        given-names: "Marios"
+    year: 2023
+    doi: "10.1103/PhysRevLett.131.171402"
+    notes: "The descriptive-set-theoretic obstruction underlying Holland-Sparling Thm 8."
+  - type: article
+    title: "Invariant classification of vacuum pp-waves"
+    authors:
+      - family-names: "Milson"
+        given-names: "Robert"
+      - family-names: "McNutt"
+        given-names: "David"
+      - family-names: "Coley"
+        given-names: "Alan"
+    year: 2012
+    url: "https://arxiv.org/abs/1209.5081"
+    notes: >-
+      Solves the vacuum pp-wave equivalence problem by the Karlhede algorithm, at most
+      fourth-order covariant derivatives, bound sharp. No new solution is claimed.
   - type: article
     title: >-
       Exact Observational Blindness in Horizon Focusing: Transfer-Matrix Symmetry

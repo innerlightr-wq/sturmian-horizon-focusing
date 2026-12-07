@@ -1,0 +1,48 @@
+==============================================================================
+D2  the vacuum collision theorem
+==============================================================================
+   psi_-(0;eps) = psi_+(0;-eps) is an identity of entire functions, so ANY pair
+   agreeing in psi_+(0;.) for ALL eps agrees in psi_-(0;.) for all eps too.
+
+==============================================================================
+D4  the vacuum endpoint-area polynomial
+==============================================================================
+
+==============================================================================
+D3/D4  are the sharp constants unchanged in vacuum?
+==============================================================================
+      n  omega (Ricci)  omega (vacuum)   formula  deg fibres R/V
+      2              0               0         0             0/0
+      4              4               4         4             1/1
+      6             12              12        12             4/4
+      8             32              32        32           11/11
+     10             60              60        60           24/24
+     12            108             108       108           71/71
+   WHY.  Write psi(0;eps) = prod_i (1 - eps/r_i) over its roots, which are the
+   eigenvalues of the mixed Dirichlet-Neumann problem.  Then
+       A(eps) = psi(0;eps) psi(0;-eps) = prod_i (1 - eps^2 / r_i^2) ,
+   so A determines the multiset {r_i^2}, i.e. the roots UP TO SIGN.  For a NONNEGATIVE
+   source every root is real and strictly POSITIVE (for eps < 0 the equation is
+   psi'' = +(|eps|/2) f psi, whose solution with psi(L)=1, psi'(L)=0 is convex and
+   >= 1, so it never vanishes).  The signs are therefore forced, {r_i^2} determines
+   {r_i}, and A determines psi(0;.) exactly.
+
+==============================================================================
+D5  the weak-drive expansion and an exact optical identity
+==============================================================================
+==============================================================================
+D  exact observational blindness in vacuum plane waves
+==============================================================================
+   [PASS] D2  CONFIRMED: every established endpoint-degenerate pair also has identical psi_-(0;eps) for every eps, hence identical VACUUM endpoint area A = psi_+ psi_-   16 degenerate pairs over n = 2..8, binary alphabet
+   [PASS] D2b  REFUTATION of the stronger reading: the pairs do NOT share their complete endpoint Jacobi matrices. The transverse DERIVATIVES psi'_pm(0;eps) differ in every case, so only the position block of the Jacobi propagator coincides   0 of 16 pairs have equal psi'(0); 'identical complete endpoint Jacobi matrix' would be an overclaim and is NOT asserted
+   [PASS] D4  the vacuum area response is an EVEN polynomial in eps of degree 2n, with top coefficient (-1)^n (J_n / 2^n)^2 -- the SQUARE of the top Volterra moment   3279 words over a 3-letter alphabet, n = 1..7, exact over Q
+   [PASS] D4b  since J_n = (h^n/2) prod_i w_i > 0 for positive masses, its SQUARE still determines prod_i w_i, hence the high-mass COUNT. Step 1 of the sharp theorem survives the loss of the odd powers of eps   this is what makes the discrete vacuum theorem go through
+   [PASS] D3  SHARP CONSTANTS SURVIVE IN VACUUM: omega_{mu2,O_inf} = (a-b) h^2 n floor(n^2/16) for the vacuum area observer too, at every even n tested   exhaustive 2^n censuses, n = 2..12, a = 2, b = 1, h = 1
+   [PASS] D3b  REFUTATION of my own expectation: the vacuum observer is NOT strictly coarser. It has EXACTLY the same degenerate fibres as the Ricci endpoint observer at every n tested -- discarding the odd part of psi(0;.) loses nothing on this class   n=2: 0 vs 0; n=4: 1 vs 1; n=6: 4 vs 4; n=8: 11 vs 11; n=10: 24 vs 24; n=12: 71 vs 71
+   [PASS] D3c  the supporting fact, verified: psi(0;eps) > 0 for every eps <= 0 and every nonnegative point-pulse word, so psi(0;.) has NO nonpositive root and the sign-recovery argument applies   1092 words, n = 1..6, evaluated at five negative amplitudes
+   [PASS] D3d  CONSEQUENCE: for nonnegative sources the vacuum area observer and the Ricci endpoint observer have IDENTICAL fibres, so every sharp modulus, every degeneracy family and the whole composite-length theorem transfer verbatim. The vacuum extension costs nothing   this is stronger than 'the constants survive', which is all the brief asked for
+   [PASS] D4c  EVERY composite-length construction transfers to vacuum: the pairs remain exact vacuum area collisions with the same second-moment gap 2(a-b) h^2 m j k l(m-l)   54 (a,b,m,d,l,j) cases with n <= 12
+   [PASS] D5  FIRST ORDER CANCELS EXACTLY and A_f(0;eps) = 1 + (eps^2/4)(2 J_2 - J_1^2) + O(eps^4): the vacuum area response is SECOND order while the shear is first order   3279 words, n = 1..7, exact over Q
+   [PASS] D5b  EXACT OPTICAL IDENTITY: 2 J_2 - J_1^2 = -2 int_0^L t M(t)^2 dt with M(t) = int_t^L f. The vacuum area deficit is therefore the INTEGRATED SQUARE OF THE OPTICAL SHEAR, and is NEVER positive: the wave always focuses at second order   3279 words, n = 1..7, exact rational step-function integral
+   [PASS] D5c  SENSITIVITY: at weak drive the shear is O(eps) while the area response is O(eps^2). Curvature can be large relative to what the AREA observer detects. This is a statement about PERTURBATIVE ORDERS of different observables in one spacetime, NOT about different rates of physical time
+   -> all assertions in this block: PASS

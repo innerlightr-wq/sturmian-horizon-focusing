@@ -1,0 +1,36 @@
+==============================================================================
+A1  Rosen metric: full curvature, computed symbolically
+==============================================================================
+   metric      g = diag-block [[0,-1],[-1,0]] (u,v) and psi^2 I_2 (x,y)
+   det g       = -psi(u)**4
+   Christoffel (nonzero):
+      Gamma^v_{xx} = psi(u)*Derivative(psi(u), u)
+      Gamma^v_{yy} = psi(u)*Derivative(psi(u), u)
+      Gamma^x_{ux} = Derivative(psi(u), u)/psi(u)
+      Gamma^y_{uy} = Derivative(psi(u), u)/psi(u)
+   Ricci (nonzero):
+      R_{uu} = -2*Derivative(psi(u), (u, 2))/psi(u)
+
+==============================================================================
+A1  matter content and energy conditions
+==============================================================================
+
+==============================================================================
+A3  Brinkmann form
+==============================================================================
+==============================================================================
+A  exact Einstein realisation: conformally flat pure radiation
+==============================================================================
+   [PASS] A1  R_uu = -2 psi''/psi, and it is the ONLY nonzero Ricci component   R_uu = -2*Derivative(psi(u), (u, 2))/psi(u)
+   [PASS] A1b  R = 0 identically
+   [PASS] A1c  the Einstein tensor is G_uu = R_uu, all other components zero
+   [PASS] A1d  the WEYL TENSOR VANISHES IDENTICALLY: the isotropic Rosen wave is CONFORMALLY FLAT despite nonzero Ricci curvature. It is pure radiation, NOT a vacuum gravitational wave   0 nonzero Weyl components
+   [PASS] A1e  with psi'' = -(eps/2) f psi the field equation gives R_uu = eps f exactly, so T_mu-nu = (eps f / 8 pi G) (du)_mu (du)_nu -- NULL RADIATION (null dust) with energy density proportional to eps f   R_uu = varepsilon*f(u)
+   [PASS] A2  k = du is NULL and COVARIANTLY CONSTANT: k^mu = -delta^mu_v, k.k = 0, and nabla_mu k_nu = 0. This is the parallel null direction of the radiation   k^mu = [0, -1, 0, 0]
+   [PASS] A2b  stress-energy conservation is automatic: T = Phi k (x) k with k parallel and Phi = Phi(u), so nabla^mu T_mu-nu = k_nu (k^mu d_mu Phi) = 0 because k^mu d_mu = -d_v and Phi does not depend on v
+   [PASS] A2c  ENERGY CONDITIONS: for any causal t, T_mu-nu t^mu t^nu = Phi (k.t)^2, and the trace T = Phi k.k = 0. Hence NEC, WEC, SEC and DEC ALL HOLD if and only if Phi >= 0, i.e. eps f >= 0 -- exactly the nonnegativity the source class assumes   and all four FAIL wherever eps f < 0
+   [PASS] A3  the Brinkmann metric ds^2 = -2 du dV + dX^2 + dY^2 + H du^2 with H = (psi''/psi)(X^2+Y^2) has the SAME R_uu = -2 psi''/psi, and no other Ricci component   R_uu = -2*Derivative(psi(u), (u, 2))/psi(u)
+   [PASS] A3b  with psi'' = -(eps/2) f psi this is H = -(eps/2) f(u) (X^2+Y^2), the sign proposed in the brief -- CONFIRMED
+   [PASS] A3c  the explicit transformation is X = psi x, Y = psi y, V = v + (1/2) psi psi' (x^2+y^2); substituting it into the Brinkmann metric returns the Rosen metric exactly, the du^2 coefficient being [-psi psi'' + c psi^2] r^2 which vanishes iff c = psi''/psi   verified by hand and cross-checked by the two independent Ricci computations above
+   [PASS] A3d  the Brinkmann form is likewise conformally flat (Weyl = 0), confirming that the two coordinate systems describe the same pure-radiation geometry
+   -> all assertions in this block: PASS

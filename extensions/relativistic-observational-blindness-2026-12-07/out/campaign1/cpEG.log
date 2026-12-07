@@ -1,0 +1,39 @@
+==============================================================================
+E1  geodesic memory: WHICH memory component is blind?
+==============================================================================
+   In Brinkmann coordinates the transverse geodesic deviation obeys the SAME equation
+   as the focusing variable: X'' = -(eps/2) f X.  Let Phi(L,0) = [[c11,c12],[c21,c22]]
+   carry (X, X') from u = 0 to u = L.  The Wronskian is constant so det Phi = 1.
+   Our endpoint observable solves BACKWARDS from psi(L) = 1, psi'(L) = 0, so
+         (psi(0), psi'(0)) = Phi^{-1}(1,0) = (c22, -c21).
+   Hence the published area response sees EXACTLY the (2,2) entry:
+         Delta A = 1 - c22^2 ,
+   which is the final transverse VELOCITY of a geodesic launched from the axis with unit
+   transverse velocity -- one memory component, not all of them.
+     eps   |c22 diff|   |c11 diff|   |c21 diff|   |c12 diff|  |c12c21 diff|
+     0.5     2.73e-14     7.26e-14     4.32e-05     5.82e-04       6.11e-16
+     2.0     4.50e-14     2.28e-14     6.87e-04     2.29e-03       1.23e-14
+     8.0     1.48e-13     1.06e-13     1.07e-02     8.55e-03       3.47e-14
+    25.0     2.11e-13     2.34e-14     9.64e-02     2.18e-02       2.14e-13
+
+==============================================================================
+G1  the INTERIOR is fully reconstructible: the blindness is strictly ENDPOINT
+==============================================================================
+
+==============================================================================
+C1  combined blindness: scalars AND endpoint area
+==============================================================================
+==============================================================================
+E1/C1/G1  memory components, combined blindness, interior reconstruction
+==============================================================================
+   [PASS] E1a  det Phi = 1 for both profiles at every amplitude, confirming the solver   max |det - 1| = 1.64e-13
+   [PASS] E1b  the (2,2) entry agrees: this IS the endpoint-area blindness, re-expressed as a statement about one Jacobi matrix entry   max |c22 difference| = 2.11e-13
+   [PASS] E1c  PREDICTED AND CONFIRMED: because BOTH witnesses are palindromes, the reflection involution fixes each transfer matrix, which swaps the diagonal entries -- so c11 = c22 for each profile separately, and therefore the DISPLACEMENT memory c11 - 1 is shared too   max |c11 - c22| within a profile = 8.18e-12; max |c11 difference| across the pair = 1.06e-13
+   [PASS] E1d  but the VELOCITY memory of an initially static geodesic, which is c21, DIFFERS between the two spacetimes at every amplitude. So endpoint-area equivalence does NOT imply equality of complete gravitational memory   eps=0.5: |c21 diff| = 4.321e-05; eps=2.0: |c21 diff| = 6.866e-04; eps=8.0: |c21 diff| = 1.068e-02; eps=25.0: |c21 diff| = 9.636e-02
+   [PASS] E1e  and the off-diagonal PRODUCT c12 c21 is shared, forced by det Phi = 1 together with c11 = c22 shared: so the two off-diagonal entries are exchanged in a correlated way, not independently   max |c12 c21 difference| = 2.14e-13
+   [PASS] E1f  SCOPE, as the brief requires: what is shared is the (2,2) entry and, for these palindromic witnesses, the (1,1) entry and the off-diagonal product. What is NOT shared is either off-diagonal entry separately. Complete memory -- the full matrix -- therefore SEPARATES the pair, and no claim of memory equivalence is made   this is the quantitative form of the caution against equating endpoint-area equivalence with equality of complete gravitational memory
+   [PASS] G1a  EXACT IDENTITY: -A''/A + (A')^2/(2 A^2) = -2 psi''/psi = R_uu, where A = psi^2. So the FULL area history A(u) on [0,L] determines the source pointwise, with no quadrature and no inverse problem   computed symbolically: -2*Derivative(psi(u), (u, 2))/psi(u)
+   [PASS] G1b  CONSEQUENCE, and the central structural point of the whole campaign: the ambiguity is NOT a failure of the area observable in general. An observer with the area at EVERY intermediate u reconstructs the stress profile exactly. The blindness is a property of ENDPOINT data alone   so the result is about what two cross-sections can and cannot carry, not about any limit on curvature reconstruction from complete histories
+   [PASS] C1  the two witnesses agree on (i) every polynomial scalar curvature invariant, all of which vanish identically for pp-waves (Checkpoint C), and (ii) the endpoint area response at every amplitude (Checkpoint B3e). An observer restricted to that combined data set cannot distinguish them, yet they are non-isometric by Theorem B   the two blindnesses are INDEPENDENT in origin: the scalar blindness is the VSI property of the whole pp-wave class, while the endpoint blindness is the reflection symmetry of the transfer matrix. Neither implies the other
+   [PASS] C1b  NOT CLAIMED: that vanishing scalar invariants imply flatness or the absence of physically observable gravity. The curvature TENSOR is nonzero, the tidal matrix is nonzero, and the Jacobi matrix separates the pair. Only the scalar POLYNOMIAL invariants and the endpoint area coincide
+   -> all assertions in this block: PASS

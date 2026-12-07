@@ -1,0 +1,46 @@
+   base: psi(0) = 0.540302305868, psi'(0) = 0.841470984808, I = 1.55740772465490
+   base f = 2w^2/eps_0 = 3.3333333333 (constant), measured range [3.3333333333, 3.3333333333]
+   perturbation: s = 6e-05, t solved = -0.00009544776882
+
+==============================================================================
+E2  the construction
+==============================================================================
+
+==============================================================================
+E2  preserving more functionals -- and a degeneracy
+==============================================================================
+   A FIRST-ORDER DEGENERACY, found while the Newton solve refused to converge.
+   Write psi = psi_0 (1 + delta) with delta compactly supported inside (0,L).  Then
+       delta I   = -2 <psi_0^{-2}, delta> ,
+   and integrating M_0 = -(2/eps_0) int psi''/psi by parts, with the boundary term
+   fixed by the untouched jets, M_0 is proportional to int (ln psi)'^2, so
+       delta M_0 propto -2 < ((ln psi_0)')' , delta > .
+   For the CONSTANT-curvature base psi_0 = cos(w(u-L)) one has
+       (ln psi_0)' = -w tan(w(u-L)) ,   ((ln psi_0)')' = -w^2 sec^2 = -w^2 psi_0^{-2} ,
+   so the two linear functionals are PROPORTIONAL: preserving I automatically preserves
+   M_0 to first order, and no linear combination of bumps can decouple them.  The
+   residual seen above is the genuine SECOND-order discrepancy.
+   non-constant base: f range [1.80007157, 3.33332833] -- positive and NOT constant
+
+==============================================================================
+E3  what is hidden, and what is not
+==============================================================================
+==============================================================================
+E  fixed-amplitude full-transfer non-identifiability
+==============================================================================
+   [PASS] E2a  both boundary jets are untouched EXACTLY -- psi(0), psi'(0), psi(L), psi'(L) are unchanged, the bumps vanishing identically outside (0,L)
+   [PASS] E2b  the single scalar constraint I = int psi^{-2} is met to the quadrature floor   I_base = 1.5574077246549027, I_pert = 1.5574077246549021, diff = 6.66e-16
+   [PASS] E2c  the COMPLETE transfer matrices at eps_0 coincide   max entry difference 6.66e-16; det T = 1.000000000000000 (Wronskian 1)
+   [PASS] E2d  but the CURVATURE PROFILES genuinely differ   max |f~ - f| = 0.06628950 against a base level 3.3333, i.e. 1.99% -- and 1.0e+14 times the residual
+   [PASS] E2e  the perturbed profile stays strictly POSITIVE, so the null energy condition still holds and it is an admissible null-radiation source   f~ range [3.26704383, 3.37183045]
+   [PASS] E2f  INFINITE-DIMENSIONAL: dI/dt != 0 at the base point, so for EVERY choice of a first interior bump the implicit function theorem solves the single constraint. The family sharing the fixed-amplitude transfer matrix is infinite-dimensional   dI/dt = -0.35613480
+   [PASS] E2g  the one-constraint construction does NOT automatically preserve the total integrated curvature exactly. The constraints are independent at second order, verified not assumed   M_0 base 3.333333333333 vs perturbed 3.333332735314, difference 5.98e-07 -- 9.0e+08 times the transfer-matrix residual
+   [PASS] E2g2  CONFIRMED for the constant-curvature base: the two first-order kernels are proportional, with a ratio constant across the window   ratio = 1.000000000000 at u = 0.2, 0.4, 0.6, 0.8 (spread 2.22e-16); = w^2 = 1.0
+   [PASS] E2g3  for the NON-constant base the two kernels are no longer proportional, so the degeneracy is special to constant curvature   ratio varies over [0.84034689, 0.99036853]
+   [PASS] E2h  with a NON-CONSTANT base and three bumps BOTH constraints are met at once: the same fixed-amplitude transfer matrix AND the same total integrated curvature, with a genuinely different, still positive, profile   transfer residual 0.00e+00, M_0 residual 0.00e+00, max |f~ - f| = 0.13610910 (1.4e+15 times the residual)
+   [PASS] E3a  every transverse geodesic-deviation observable built from the endpoint transfer matrix at eps_0 coincides -- in particular the displacement and velocity memory read from transverse separation and relative velocity across the burst, which are exactly the entries of that 2x2 matrix
+   [PASS] E3b  solver control: integrating the ODE with f read back off the base profile reproduces psi(0) and psi'(0) to 1e-9, so the ODE solver is trustworthy here   recovered (0.540302305868, 0.841470984808) against (0.540302305868, 0.841470984808)
+   [PASS] E3c  ADVERSARIAL CONTROL: at amplitudes OTHER than eps_0 the two profiles give different endpoint values. The blindness is genuinely a FIXED-AMPLITUDE phenomenon and does not contradict the all-amplitude uniqueness theorem   eps=0.25: |d psi(0)| = 4.767e-06; eps=1.4: |d psi(0)| = 5.709e-05
+   [PASS] E3d  SCOPE: equality of the TRANSVERSE transfer matrix does NOT imply equality of every scattering or field observable. Longitudinal (v-direction) data and anything sensitive to the interior history are untested and NOT claimed
+   [PASS] E3e  this separates the ONE-AMPLITUDE inverse problem from the ALL-AMPLITUDE one. A single physical spacetime has ONE fixed amplitude, so the published uniqueness theorem needs a FAMILY of experiments, not one burst -- the strongest practical qualification of the whole programme
+   -> all assertions in this block: PASS

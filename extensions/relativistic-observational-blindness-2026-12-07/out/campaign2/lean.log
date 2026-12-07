@@ -1,0 +1,13 @@
+'M2.tau_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2.tau_involutive' does not depend on any axioms
+'M2.tau_offdiag' does not depend on any axioms
+'M2.tau_antihom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2.palindrome_diag' does not depend on any axioms
+'M2.offdiag_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2.palindrome_offdiag_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2.rigidity_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2.rigidity_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2.sq_inj_pos' depends on axioms: [propext, Quot.sound]
+'M2.support_forces_unit' depends on axioms: [propext, Quot.sound]
+'M2.orbit_singleton' does not depend on any axioms

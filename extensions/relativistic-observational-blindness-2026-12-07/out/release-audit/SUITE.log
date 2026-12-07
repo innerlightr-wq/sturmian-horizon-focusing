@@ -1,0 +1,8 @@
+ckA.py     pass  10  fail   0  exit 0
+ckBC.py    pass  19  fail   0  exit 0
+ckDH.py    pass  23  fail   0  exit 0
+ckJ.py     pass   8  fail   0  exit 0
+ckK.py     pass  13  fail   0  exit 0
+------------------------------------------------------------
+TOTAL assertions: 73   pass 73   fail 0   (3.2s)
+SUITE: ALL PASS
