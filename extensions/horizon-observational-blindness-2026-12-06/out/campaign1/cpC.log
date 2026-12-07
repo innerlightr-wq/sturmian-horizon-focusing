@@ -1,0 +1,27 @@
+==============================================================================
+C1  the reflection identity and its corollary
+==============================================================================
+
+==============================================================================
+C2  the palindromic half-shift theorem
+==============================================================================
+
+==============================================================================
+D1  block algebra: what the degeneracy does and does not hide
+==============================================================================
+==============================================================================
+C/D  transfer-matrix symmetry, the half-shift theorem, and complementary recovery
+==============================================================================
+   [PASS] C1  M_{f_rev} = S M_f^{-1} S exactly, and det M_f = 1, for every word   1092 words over a 3-letter amplitude alphabet, lengths 1..6, over Q[eps]
+   [PASS] C1b  COROLLARY: for a reflection-symmetric profile (M_f)_11 = (M_f)_22 and psi_f(0) = (1/2) tr M_f   44 palindromic words, lengths 1..7
+   [PASS] C2  PALINDROMIC HALF-SHIFT: psi_{U U^rev}(0;eps) = psi_{U^rev U}(0;eps) identically in eps, for every word U; and both concatenations are palindromes   1092 words U over a 3-letter alphabet, |U| = 1..6, i.e. trains of length up to 12; 1014 of them give two DISTINCT source profiles
+   [PASS] C2b  the same, with the amplitudes kept SYMBOLIC over Q[a,b,c]: an identity of polynomials, not a numerical coincidence   120 symbolic words U, |U| = 1..4
+   [PASS] C2c  CONTROL: a cyclic shift alone does NOT give the degeneracy -- most shifted pairs have different endpoint responses   10 of 1228 nontrivial cyclic-shift pairs agree (0.8%); the half-shift of a palindrome is special, cyclicity alone is not
+   [PASS] C3a  UNEQUAL CELL WIDTHS BY SYMBOL (h = 1, 3/2, 1/2 for amplitudes 1, 2, 3): the theorem still holds -- the two trains have the same total length and the same endpoint response   120 words U, |U| = 1..4
+   [PASS] D1a  S A^{-1} S = [[d, b], [c, a]]: the reversed block swaps the diagonal and FIXES the off-diagonal
+   [PASS] D1b  (S A^{-1} S) A = [[ad+bc, 2bd], [2ac, ad+bc]] and A (S A^{-1} S) = [[ad+bc, 2ab], [2cd, ad+bc]]
+   [PASS] D1c  the DIAGONALS agree (both ad+bc), which is why psi(0) = M_22 is blind; the off-diagonals differ unless b(d-a) = 0 and c(d-a) = 0
+   [PASS] D1d  psi'(0) separates the two trains exactly when c(d - a) != 0, where [[a,b],[c,d]] = MM(U): psi'_A(0) - psi'_B(0) = -2ac + 2cd = 2c(d - a)   so the degeneracy is broken unless MM(U)_21 = 0 or U is itself reversal-symmetric
+   [PASS] D1e  the FULL transfer matrices coincide iff a = d (U reversal-symmetric) or b = c = 0 (which with det = 1 forces a pure dilation): otherwise some boundary observable distinguishes them   a = d is exactly the condition that U itself is a palindrome, in which case w_A = w_B as words and there is nothing to distinguish
+   [PASS] D1f  on the binary alphabet, psi'(0) breaks EVERY nontrivial half-shift degeneracy tested   42 distinct pairs with |U| = 2..5, all separated by psi'(0)
+   -> all assertions in this block: PASS

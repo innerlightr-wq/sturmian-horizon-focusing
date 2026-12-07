@@ -1,0 +1,42 @@
+==============================================================================
+B  the composite-length second-moment formula
+==============================================================================
+
+==============================================================================
+B  the pairs really are endpoint-degenerate
+==============================================================================
+
+==============================================================================
+B  the composite-length lower bound
+==============================================================================
+      n   m   d  lower bound   proposed
+      9   3   3           24         24
+     15   5   3          120        120
+     21   7   3          336        336
+     25   5   5          360        360
+     27   9   3          720        720
+     35   7   5         1008       1008
+
+==============================================================================
+B  every composite length has positive ambiguity
+==============================================================================
+
+==============================================================================
+B2  the three claims, kept apart
+==============================================================================
+==============================================================================
+B  the general composite-length blindness theorem
+==============================================================================
+   [PASS] B  EXACT FORMULA CONFIRMED: mu_2(X^j R^k) - mu_2(R^k X^j) = 2 (a-b) h^2 m j k l (m-l)   630 (a,b,m,d,l,j) parameter points, exact rationals, h = 1
+   [PASS] Bb  and the h^2 scaling is exact   h = 1, 3/2, 1/2
+   [PASS] B(collision)  every such pair is an EXACT all-orders endpoint collision, by the arbitrary-power theorem   54 pairs with n = md <= 12, 54 giving distinct words
+   [PASS] B1  LOWER BOUND CONFIRMED against the proposed table, maximised over all nontrivial factorisations of n   n = 9, 15, 21, 25, 27, 35 with a = 2, b = 1, h = 1
+   [PASS] B1b  the d = 2 specialisation RECOVERS the sharp even-length theorem: with n = 2m, d = 2, floor(d^2/4) = 1, the bound is 2(a-b)h^2 m floor(m^2/4) = (a-b) h^2 n floor(n^2/16)
+   [PASS] B1c  the bound AGREES EXACTLY with the exhaustive modulus at every n where an exhaustive census exists   n=4: bound 4 vs census 4; n=6: bound 12 vs census 12; n=8: bound 32 vs census 32; n=9: bound 24 vs census 24; n=10: bound 60 vs census 60; n=12: bound 108 vs census 108
+   [PASS] B1d  SCOPE: this is a LOWER BOUND for odd composite n. It is NOT claimed sharp there -- no matching upper bound is proved. It coincides with the census at n = 9 and n = 15, which is evidence, not a proof   for even n the matching upper bound IS proved (Campaign II), so there the bound is the sharp modulus
+   [PASS] B(theorem)  EVERY COMPOSITE n in 4..60 admits two distinct source words with identical complete endpoint responses and DIFFERENT midpoint-centred second moments; every prime n gives no such construction   42 composite and 15 prime lengths in 4..60
+   [PASS] B2(1)  THEOREM: every composite length has positive ambiguity. Proved above by explicit construction, for every amplitude alphabet with a > b > 0   the construction needs only a != b; it does not depend on the alphabet {1,2}
+   [PASS] B2(2)  COMPUTATIONAL FINDING: for the alphabet {1,2} the endpoint observer is INJECTIVE at every odd prime length tested -- every fibre is a singleton   n = 3, 5, 7, 11, 13 by exhaustive 2^n census; largest fibre size 1. ALPHABET {1,2} ONLY
+   [PASS] B2(2b)  the finding is NOT an artefact of {1,2}: injectivity also holds at odd prime lengths for (a,b) = (3,1), (5,2), (7,3)   but this is still a finite set of alphabets, and the general statement remains open
+   [PASS] B2(3)  OPEN CONJECTURE: every odd prime length has an injective endpoint observer, for every positive binary alphabet. NOT proved, NOT claimed   recorded as a conjecture with its evidence; no investigation undertaken here
+   -> all assertions in this block: PASS

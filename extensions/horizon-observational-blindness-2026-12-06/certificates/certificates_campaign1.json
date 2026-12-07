@@ -1,0 +1,159 @@
+{
+ "model": {
+  "equation": "psi'' = -(eps/2) f(x) psi on [0,L], psi(L)=1, psi'(L)=0, dA = 1 - psi(0)^2",
+  "coordinate": "x = lambda + L; the repository's endpoint normalisation is unchanged",
+  "cell": "M_a = P(h/2) B_a P(h/2), B_a = [[1,0],[-eps a/2,1]], P(d) = [[1,d],[0,1]]",
+  "readout": "psi(0) = (MM)_22,  psi'(0) = -(MM)_21,  det MM = 1"
+ },
+ "four_pulse": {
+  "w_A": "(a,b,b,a)",
+  "w_B": "(b,a,a,b)",
+  "slots": "unit width, centres 1/2,3/2,5/2,7/2",
+  "J": {
+   "J_1": "4*b + 4*a",
+   "J_2": "3/2*b^2 + 7*a*b + 3/2*a^2",
+   "J_3": "2*a*b^2 + 2*a^2*b",
+   "J_4": "1/2*a^2*b^2"
+  },
+  "J_identical_for_wB": true,
+  "psi0_symbolic": {
+   "eps^0": "1",
+   "eps^1 a^0 b^1": "-2",
+   "eps^1 a^1 b^0": "-2",
+   "eps^2 a^0 b^2": "3/8",
+   "eps^2 a^1 b^1": "7/4",
+   "eps^2 a^2 b^0": "3/8",
+   "eps^3 a^1 b^2": "-1/4",
+   "eps^3 a^2 b^1": "-1/4",
+   "eps^4 a^2 b^2": "1/32"
+  },
+  "psi0_identical": true,
+  "psi0_at_a2_b1": {
+   "eps^0": "1",
+   "eps^1": "-6",
+   "eps^2": "43/8",
+   "eps^3": "-3/2",
+   "eps^4": "1/8"
+  },
+  "dpsi0_A_at_a2_b1": {
+   "eps^1": "3",
+   "eps^2": "-25/4",
+   "eps^3": "5/2",
+   "eps^4": "-1/4"
+  },
+  "dpsi0_B_at_a2_b1": {
+   "eps^1": "3",
+   "eps^2": "-19/4",
+   "eps^3": "2",
+   "eps^4": "-1/4"
+  }
+ },
+ "five_slot_second_order": {
+  "f_A": "(1,1,2,2,1)",
+  "f_B": "(1,2,1,1,2)",
+  "M_0": "7 for both",
+  "J_1": "37/2",
+  "J_2_A": "48",
+  "J_2_B": "54",
+  "dA_difference_eps2_coefficient": "3"
+ },
+ "non_palindromic_family": {
+  "construction": "w = X^j X^rev, v = X^rev X^j",
+  "witness_X": "(1,2)",
+  "j": 2,
+  "w": "(1,2,1,2,2,1)",
+  "v": "(2,1,1,2,1,2)",
+  "w_is_palindrome": false,
+  "psi0_equal": true,
+  "psi0": {
+   "eps^0": "1",
+   "eps^1": "-55/4",
+   "eps^2": "29",
+   "eps^3": "-177/8",
+   "eps^4": "119/16",
+   "eps^5": "-9/8",
+   "eps^6": "1/16"
+  },
+  "dpsi0_difference": {
+   "eps^2": "3",
+   "eps^3": "-11/2",
+   "eps^4": "9/4",
+   "eps^5": "-1/4"
+  }
+ },
+ "criterion": {
+  "statement": "psi_{p.s}(0;eps) = psi_{s.p}(0;eps) for all eps  <=>  P_12 Q_21 = P_21 Q_12",
+  "identity": "(QP)_22 - (PQ)_22 = P_12 Q_21 - P_21 Q_12",
+  "tested_pairs": 18045,
+  "alphabet": 3,
+  "lengths": "2..7",
+  "symbolic": true
+ },
+ "ambiguity_moduli": {
+  "class": "binary words of length n, amplitudes {1,2}, unit slots, L = n fixed",
+  "note": "O_inf fibres are exact: dA is a polynomial, so knowing it on an interval is knowing it",
+  "moduli": {
+   "n=4": {
+    "second_central_moment": {
+     "O_1": "4",
+     "O_2": "4",
+     "O_inf": "4",
+     "O_plus": "0"
+    },
+    "first_half_window_stress": {
+     "O_1": "0",
+     "O_2": "0",
+     "O_inf": "0",
+     "O_plus": "0"
+    }
+   },
+   "n=6": {
+    "second_central_moment": {
+     "O_1": "12",
+     "O_2": "12",
+     "O_inf": "12",
+     "O_plus": "0"
+    },
+    "first_half_window_stress": {
+     "O_1": "1",
+     "O_2": "0",
+     "O_inf": "0",
+     "O_plus": "0"
+    }
+   },
+   "n=8": {
+    "second_central_moment": {
+     "O_1": "32",
+     "O_2": "32",
+     "O_inf": "32",
+     "O_plus": "0"
+    },
+    "first_half_window_stress": {
+     "O_1": "1",
+     "O_2": "0",
+     "O_inf": "0",
+     "O_plus": "0"
+    }
+   }
+  },
+  "minimax_error": "omega/2 by the Chebyshev-centre identity"
+ },
+ "refuted": {
+  "odd_length_analogue_U_c_Urev": "FALSE, 0 of 72 pairs agree",
+  "exact_equality_for_overlapping_gaussians": "FALSE; residual ~ 0.51*erfc(h/(2 sigma sqrt2))",
+  "J2_determined_by_(k,S)": "FALSE; witness 0000110 vs 0001001, (n,k,S)=(7,2,9), J2 = 164 vs 182",
+  "degenerate_twin_always_leaves_balanced_family": "FALSE; at length 8 the twin is balanced",
+  "clean_factor_2_homogenisation_rate": "FALSE; ratios 2.31,2.34,1.01,1.02,2.26",
+  "monotone_growth_of_homogenisation_error_in_eps": "FALSE; eps=20 gives less than eps=5",
+  "unrestricted_class_response_spread_contracts": "FALSE; it rises slightly and plateaus"
+ },
+ "not_claimed": [
+  "originality for cyclic trace invariance, reflection symmetry, Volterra iteration, Floquet theory, Borg-Marchenko uniqueness, or the Chebyshev-centre identity",
+  "a general inverse-uniqueness theorem for (psi(0;.), psi'(0;.))",
+  "exact degeneracy for overlapping or window-truncated Gaussian pulses",
+  "any asymptotic rate for omega in the window size",
+  "any contradiction of, or support for, Jacobson's derivation",
+  "that spacetime geometry is intrinsically slower than matter",
+  "any statement about experimental detectability"
+ ]
+}

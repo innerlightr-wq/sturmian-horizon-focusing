@@ -1,0 +1,6 @@
+==============================================================================
+C  the corrected leading-coefficient argument
+==============================================================================
+   [PASS] C(orig)  the ORIGINAL observation has top coefficient (-1/2)^n (h^n/2) prod a_i, the factor 1/2 coming from the initial HALF-gap h/2   3276 words, h = 1, 3/2, 1/2
+   [PASS] C(step)  at reconstruction step i the leading coefficient is (-1/2)^(n-i) h^(n-i) prod_{m>i} a_m -- NO factor of 1/2, because the pulse at that point has zero lever arm and the remaining gaps are FULL gaps h. It is nonzero by strict positivity, so no denominator vanishes   18045 peel steps checked, and each recovered mass is correct
+   -> all assertions in this block: PASS

@@ -1,0 +1,62 @@
+==============================================================================
+C1  the continuous extremisers are an EXACT all-orders collision
+==============================================================================
+     a   b     p    L   eps           dA_A           dA_B   psi-prime-diff
+     2   1  0.20  1.0  0.05   0.0297025079   0.0297025079   2.9938e-05
+     2   1  0.20  1.0  0.50   0.2712859661   0.2712859661   2.9388e-03
+     2   1  0.20  1.0  2.00   0.7914480577   0.7914480577   4.4178e-02
+     2   1  0.20  1.0  5.00   0.9724860132   0.9724860132   2.4309e-01
+     2   1  0.20  2.5  0.05   0.1761169566   0.1761169566   4.6276e-04
+     2   1  0.20  2.5  0.50   0.9608493958   0.9608493958   4.1148e-02
+
+==============================================================================
+C2  the second-moment difference, exactly
+==============================================================================
+
+==============================================================================
+C2c  the bathtub upper bound makes it SHARP
+==============================================================================
+   Over all measurable f with b <= f <= a and int f = M_0, write f = b + (a-b) g with
+   0 <= g <= 1 and int g = pL.  Then mu_2(f) = b L^3/12 + (a-b) int (x-L/2)^2 g(x) dx,
+   so maximising mu_2 maximises int (x-L/2)^2 g with g in [0,1] of fixed integral.
+   That is the classical BATHTUB PRINCIPLE: the maximiser is the indicator of a
+   superlevel set of the weight (x-L/2)^2, i.e. the two outermost intervals = f_A; the
+   minimiser is the indicator of a sublevel set, the central interval = f_B.  Both
+   extremisers are attained and both are in the class, so the RANGE of mu_2 over the
+   class is exactly mu_2(f_A) - mu_2(f_B).  Since f_A and f_B lie in ONE O_inf fibre
+   (C1), the modulus equals the whole-class range: SHARP.
+
+==============================================================================
+C3  equal high- and low-stress fractions
+==============================================================================
+
+==============================================================================
+C4  optimal normalised asymmetry
+==============================================================================
+   F(p) = (a-b) p(1-p) / (4[b + (a-b)p]).  Setting F'(p) = 0 and writing d = a-b:
+     (1-2p)(b+dp) - (p-p^2) d = 0  =>  b - 2bp - d p^2 = 0  =>  d p^2 + 2bp - b = 0 ,
+   whose positive root is p* = (sqrt(ab) - b)/(a - b) = sqrt(b) / (sqrt a + sqrt b).
+   At p*, with s = sqrt a and t = sqrt b:  b + d p* = t^2 + (s^2-t^2) t/(s+t) = s t,
+   i.e. the MEAN STRESS M_0/L equals the GEOMETRIC MEAN sqrt(ab).  And
+     p*(1-p*) = st/(s+t)^2 ,  so  F(p*) = d st / (4 (s+t)^2 st) = (s-t)/(4(s+t)).
+     a   b   p* formula    p* grid        F(p*)   (sa-sb)/4(sa+sb)
+     2   1   0.41421356    0.41421   0.04289322         0.04289322
+     3   1   0.36602540    0.36602   0.06698730         0.06698730
+     4   1   0.33333333    0.33333   0.08333333         0.08333333
+     9   4   0.40000000    0.40000   0.05000000         0.05000000
+     5   2   0.38742589    0.38743   0.05628706         0.05628706
+==============================================================================
+C  sharp normalised continuous-profile ambiguity
+==============================================================================
+   [PASS] C1  EXACT CONTINUOUS COLLISION: dA_{f_A}(eps) = dA_{f_B}(eps) at every tested (a, b, p, L, eps), including eps = 5 -- far outside any weak-drive regime   max |dA_A - dA_B| = 6.661e-16 over 72 parameter points, at the arithmetic floor of the closed-form matrices
+   [PASS] C1b  and psi'(0) SEPARATES them throughout, so the pair is genuinely two sources   min |psi'_A(0) - psi'_B(0)| = 2.994e-05
+   [PASS] C2  CONFIRMED: mu_2(f_A) - mu_2(f_B) = (a-b) L^3 p(1-p) / 4, exactly   60 exact rational parameter points (a,b,p,L)
+   [PASS] C2b  CONFIRMED: the NORMALISED difference is (a-b)p(1-p) / (4[b + (a-b)p]) -- independent of L, so the ambiguity survives removal of the dimensional scale
+   [PASS] C2c  BATHTUB BOUND respected: 9000 random admissible profiles all have mu_2 inside [mu_2(f_B), mu_2(f_A)]   9000 random profiles, 400 cells each, amplitude-clipped to [b,a] and renormalised to the fixed total stress
+   [PASS] C2d  SHARPNESS, stated with its hypotheses: on the class {b <= f <= a, int f = M_0, window L}, omega_{mu2, O_inf}(0) = (a-b) L^3 p(1-p)/4 and omega_{mu2hat, O_inf}(0) = (a-b)p(1-p) / (4[b+(a-b)p])   FIXED TOTAL STRESS is a CLASS ASSUMPTION (or a separately supplied observation); it is NOT claimed that the continuous endpoint response determines M_0 for arbitrary profiles -- that was proved only for equally spaced two-mass point pulses
+   [PASS] C3  CONFIRMED: at p = 1/2 the normalised modulus is exactly (a-b) / (8(a+b))   (a,b)=(2,1): 1/24; (a,b)=(3,1): 1/16; (a,b)=(5,2): 3/56; (a,b)=(7,3): 1/20; (a,b)=(10,1): 9/88
+   [PASS] C3b  for a = 2, b = 1 the constant is exactly 1/24   dimensionless: the ambiguity survives removal of BOTH the window scale L and the total stress M_0
+   [PASS] C4  CONFIRMED: p* = sqrt(b)/(sqrt a + sqrt b) maximises F, with maximum F(p*) = (sqrt a - sqrt b) / (4(sqrt a + sqrt b))   verified against a 200001-point grid search at five (a,b) pairs
+   [PASS] C4b  AT THE OPTIMUM THE MEAN STRESS IS THE GEOMETRIC MEAN: M_0/L = b + (a-b)p* = sqrt(ab) exactly. The worst normalised ambiguity occurs precisely when the source sits at the geometric mean of its own amplitude bounds   a direct link to the author's geometric-mean and asymmetry framework
+   [PASS] C4c  SCOPE: F(p*) maximises over FIXED-MASS classes indexed by p. It is NOT a modulus over the union of those classes, in which observationally equivalent sources could have different total masses   the union class is not treated here, and no modulus is claimed for it
+   -> all assertions in this block: PASS

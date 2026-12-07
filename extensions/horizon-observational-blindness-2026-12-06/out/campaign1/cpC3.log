@@ -1,0 +1,48 @@
+==============================================================================
+C3  finite-width continuous profiles, at FULL amplitude (no weak drive)
+==============================================================================
+   rectangles (frac 0.6):  max |dA_A - dA_B| over eps in [0.05, 0.25, 1.0, 2.0] = 6.334e-12
+      n=4 eps=0.05  dA_A= 0.4900797470  dA_B= 0.4900797471  |diff|=3.53e-12  |psi'diff|=3.645e-03
+      n=4 eps=0.25  dA_A= 0.9701035592  dA_B= 0.9701035592  |diff|=3.33e-13  |psi'diff|=8.114e-02
+      n=4 eps=1.0   dA_A=-0.0469379081  dA_B=-0.0469379081  |diff|=1.53e-12  |psi'diff|=8.075e-01
+      n=4 eps=2.0   dA_A= 0.9762517815  dA_B= 0.9762517815  |diff|=2.38e-13  |psi'diff|=1.458e+00
+   rectangles (frac 1.0, cells touching):  max |dA_A - dA_B| over eps in [0.05, 0.25, 1.0, 2.0] = 3.938e-12
+      n=4 eps=0.05  dA_A= 0.4897713243  dA_B= 0.4897713243  |diff|=6.10e-13  |psi'diff|=3.617e-03
+      n=4 eps=0.25  dA_A= 0.9714225548  dA_B= 0.9714225548  |diff|=1.55e-13  |psi'diff|=7.801e-02
+      n=4 eps=1.0   dA_A=-0.0354117445  dA_B=-0.0354117445  |diff|=3.68e-12  |psi'diff|=6.864e-01
+      n=4 eps=2.0   dA_A= 0.9902414744  dA_B= 0.9902414744  |diff|=9.26e-14  |psi'diff|=1.041e+00
+   smooth compact bumps (frac 0.8):  max |dA_A - dA_B| over eps in [0.05, 0.25, 1.0, 2.0] = 8.001e-13
+      n=4 eps=0.05  dA_A= 0.4901498775  dA_B= 0.4901498775  |diff|=1.64e-14  |psi'diff|=3.648e-03
+      n=4 eps=0.25  dA_A= 0.9698106486  dA_B= 0.9698106486  |diff|=6.99e-15  |psi'diff|=8.154e-02
+      n=4 eps=1.0   dA_A=-0.0462097294  dA_B=-0.0462097294  |diff|=2.21e-13  |psi'diff|=8.236e-01
+      n=4 eps=2.0   dA_A= 0.9702730481  dA_B= 0.9702730481  |diff|=1.08e-13  |psi'diff|=1.513e+00
+
+==============================================================================
+C3c  ADVERSARIAL: asymmetric cells must break the theorem
+==============================================================================
+
+==============================================================================
+C3d  OVERLAPPING GAUSSIAN TAILS: quantifying the symmetry breaking
+==============================================================================
+   The repository's pulses are Gaussians of unbounded support.  The per-cell
+   factorisation then FAILS and the theorem does not apply exactly.  Both trains are
+   still palindromes, so psi(0) = (1/2) tr M holds exactly for each, but the traces
+   need not agree.  Measured residual, at eps = 1:
+     sigma/h  tail mass out of cell    |dA_A - dA_B|  ratio to tail
+        0.30              9.558e-02        4.307e-02          0.451
+        0.25              4.550e-02        2.167e-02          0.476
+        0.20              1.242e-02        6.147e-03          0.495
+        0.15              8.581e-04        4.342e-04          0.506
+        0.10              5.733e-07        2.924e-07          0.510
+        0.08              4.105e-10        2.093e-10          0.510
+==============================================================================
+C3  continuous finite-width extension and its boundary of validity
+==============================================================================
+   [PASS] C3  rectangles (frac 0.6): the endpoint AREA RESPONSES agree at every tested amplitude, including eps = 2 (far outside any weak-drive regime)   max |dA_A - dA_B| = 6.33e-12, at solver tolerance
+   [PASS] C3  rectangles (frac 1.0, cells touching): the endpoint AREA RESPONSES agree at every tested amplitude, including eps = 2 (far outside any weak-drive regime)   max |dA_A - dA_B| = 3.94e-12, at solver tolerance
+   [PASS] C3  smooth compact bumps (frac 0.8): the endpoint AREA RESPONSES agree at every tested amplitude, including eps = 2 (far outside any weak-drive regime)   max |dA_A - dA_B| = 8.00e-13, at solver tolerance
+   [PASS] C3b  while psi'(0) SEPARATES them at every amplitude, by a margin many orders of magnitude above the solver residual   |psi'_A(0) - psi'_B(0)| = ['0.0036', '0.0811', '0.8075', '1.4580'] at eps = [0.05, 0.25, 1.0, 2.0]
+   [PASS] C3c  shifting each rectangle off its cell centre by 0.15h destroys the degeneracy, as the proof requires: cell symmetry is not decorative   |dA_A - dA_B| = ['7.612e-04', '6.008e-03', '2.512e-01', '2.504e-01'] at eps = [0.05, 0.25, 1.0, 2.0]
+   [PASS] C3d  the Gaussian residual is NOT zero and decays monotonically with the out-of-cell tail mass, vanishing as the pulses become cell-supported   sigma/h = 0.30 -> 4.31e-02;  sigma/h = 0.08 -> 2.09e-10; at the repository's released width sigma = h/10 the residual is 2.92e-07
+   [PASS] C3e  SCOPE, stated explicitly: for OVERLAPPING or window-truncated Gaussians the equality is APPROXIMATE, not exact, and is NOT claimed as a theorem   the exact theorem is asserted only for cell-supported profiles symmetric about their own midpoints
+   -> all assertions in this block: PASS

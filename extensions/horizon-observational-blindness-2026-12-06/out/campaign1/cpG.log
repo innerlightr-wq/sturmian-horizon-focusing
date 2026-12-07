@@ -1,0 +1,61 @@
+==============================================================================
+G1  fixed window, increasing refinement, fixed total stress
+==============================================================================
+   L = 1.0, total integrated stress M_0 = 1.0, eps = 2.0 (NOT a weak-drive limit)
+         family     N   sup|int(f-fbar)|  sup|psi_eta-psi_bar|  err/disc
+       Sturmian     8         4.1667e-02            1.0023e-02     0.241
+       Sturmian    16         2.7500e-02            4.3425e-03     0.158
+       Sturmian    32         1.5319e-02            1.8584e-03     0.121
+       Sturmian    64         8.4951e-03            1.8417e-03     0.217
+       Sturmian   128         4.6422e-03            1.7994e-03     0.388
+       Sturmian   256         2.3211e-03            7.9487e-04     0.342
+    alternating     8         4.1667e-02            1.7683e-02     0.424
+    alternating    16         2.0833e-02            8.7919e-03     0.422
+    alternating    32         1.0417e-02            4.3879e-03     0.421
+    alternating    64         5.2083e-03            2.1925e-03     0.421
+    alternating   128         2.6042e-03            1.0959e-03     0.421
+    alternating   256         1.3021e-03            5.4789e-04     0.421
+        clumped     8         1.6667e-01            7.5658e-02     0.454
+        clumped    16         1.6667e-01            7.5658e-02     0.454
+        clumped    32         1.6667e-01            7.5658e-02     0.454
+        clumped    64         1.6667e-01            7.5658e-02     0.454
+        clumped   128         1.6667e-01            7.5658e-02     0.454
+        clumped   256         1.6667e-01            7.5658e-02     0.454
+   Sturmian: error ratio on doubling N = ['2.31', '2.34', '1.01', '1.02', '2.26']
+   alternating: error ratio on doubling N = ['2.01', '2.00', '2.00', '2.00', '2.00']
+   clumped: error ratio on doubling N = ['1.00', '1.00', '1.00', '1.00', '1.00']
+
+==============================================================================
+G2  the limits are NOT interchangeable
+==============================================================================
+      eps =   0.01:  sup|psi_eta - psi_bar| = 1.0989e-05
+      eps =    1.0:  sup|psi_eta - psi_bar| = 1.0081e-03
+      eps =    5.0:  sup|psi_eta - psi_bar| = 3.4224e-03
+      eps =   20.0:  sup|psi_eta - psi_bar| = 3.4041e-03
+
+==============================================================================
+G3  differential predictability
+==============================================================================
+   Within the BALANCED family at fixed window and fixed total stress: the spread of
+   the geometric response against the number of sources producing it.
+      N  #balanced  #all words   spread psi(0)  spread over ALL
+      6         36          64      1.0673e-01       1.5322e-01
+      8         76         256      8.6164e-02       1.5701e-01
+     10        136        1024      7.1922e-02       1.5799e-01
+     12        224        4096      6.1613e-02       1.5813e-01
+     14        346       16384      5.3844e-02       1.5799e-01
+     16        498       65536      4.7794e-02       1.5776e-01
+==============================================================================
+G  homogenisation, non-interchangeable limits, and differential predictability
+==============================================================================
+   [PASS] G1  BALANCED refinement homogenises: both the integrated stress discrepancy and the geometric error fall by more than an order of magnitude from N = 8 to N = 256, and both tend to 0   discrepancy 4.17e-02 -> 2.32e-03 (monotone), error 1.00e-02 -> 7.95e-04
+   [PASS] G1a  CORRECTION to a sharper claim of mine: the decay is NOT a clean factor 2 per doubling. The running discrepancy of a Sturmian prefix is bounded but not monotone in N, so the error ratios oscillate   measured error ratios ['2.31', '2.34', '1.01', '1.02', '2.26'] and discrepancy ratios ['1.52', '1.80', '1.80', '1.83', '2.00']; only the O(eta) BOUND is claimed, not an exact rate
+   [PASS] G1b  a CLUMPED train with the SAME total stress and the SAME number of slots does NOT homogenise at all: discrepancy and error are both flat in N   clumped error constant at 7.566e-02 for every N, against Sturmian 7.949e-04 at N = 256 -- a factor 95
+   [PASS] G1c  the analytic bound is respected: the geometric error is at most a fixed constant times the integrated stress discrepancy, uniformly over all three families and all N   max measured err/disc = 0.454
+   [PASS] G1d  so it is BALANCEDNESS, not fineness, that buys homogenisation: three families with identical N, identical total stress and identical amplitude alphabet separate entirely by their discrepancy   this is the quantitative content of 'Sturmian balancedness controls the collective geometric response'
+   [PASS] G2  the limits do NOT commute: at fixed refinement the homogenisation error grows by more than two orders of magnitude between eps = 0.01 and eps = 5, so eps -> 0 and eta -> 0 cannot be interchanged   eps=0.01: 1.10e-05 ; eps=1.0: 1.01e-03 ; eps=5.0: 3.42e-03 ; eps=20.0: 3.40e-03
+   [PASS] G2b  CORRECTION to a sharper claim of mine: the growth is NOT monotone in eps. Once the drive is strong enough for psi to oscillate, the error saturates and oscillates rather than increasing; the Gronwall factor exp((eps/2) L ||fbar||_1) is an upper bound, not the actual behaviour   eps = 5 gives 3.422e-03 but eps = 20 gives 3.404e-03, slightly LESS
+   [PASS] G3  DIFFERENTIAL PREDICTABILITY, within the balanced family: as the source is refined at fixed window and fixed total stress the collective geometric response CONTRACTS while the number of admissible sources GROWS   spread of psi(0) falls 1.067e-01 -> 4.779e-02 while the balanced source count rises 36 -> 498
+   [PASS] G3b  CONTROL: over the UNRESTRICTED word class the spread does NOT contract, because the clumped extremes remain available at every N. The contraction is a property of the DISCREPANCY BUDGET, not of refinement per se   unrestricted spread 1.532e-01 -> 1.578e-01: it INCREASES slightly and then plateaus, it never contracts; an earlier run of mine asserted contraction over the unrestricted class and was wrong
+   [PASS] G3c  SCOPE: this is the precise mathematical content of the motivating hypothesis in THIS model, and only that -- forward prediction of the collective response becomes easier while source reconstruction becomes harder   no claim that geometry is intrinsically slower than matter, and no claim about any physical sector
+   -> all assertions in this block: PASS

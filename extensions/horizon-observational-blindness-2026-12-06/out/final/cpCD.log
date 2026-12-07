@@ -1,0 +1,69 @@
+==============================================================================
+C  the exact geometric-mean deficit identity
+==============================================================================
+   With fbar = b + (a-b)p, so p = (fbar-b)/(a-b) and 1-p = (a-fbar)/(a-b):
+     F = (a-b) p(1-p) / (4[b+(a-b)p]) = (fbar-b)(a-fbar) / (4(a-b) fbar)
+       = [ (a+b) - fbar - ab/fbar ] / (4(a-b)) .
+   And since a-b = (sqrt a - sqrt b)(sqrt a + sqrt b),
+     F_max = (sqrt a - sqrt b)/(4(sqrt a + sqrt b)) = (a + b - 2 sqrt(ab)) / (4(a-b)) ,
+   so
+     F_max - F = [ fbar - 2 sqrt(ab) + ab/fbar ] / (4(a-b))
+               = (fbar - sqrt(ab))^2 / (4(a-b) fbar) .                        QED
+   The deficit is a SQUARE over a positive quantity, so it is >= 0 and vanishes exactly
+   at fbar = sqrt(ab).  This proves the optimiser WITHOUT differentiation.
+
+==============================================================================
+C1  square-root normalisation
+==============================================================================
+     a   b   u+v      (u-v)/4        F_max    tanh form
+     4   1   1.0  0.083333333  0.083333333  0.083333333
+     9   4   1.0  0.050000000  0.050000000  0.050000000
+    16   1   1.0  0.150000000  0.150000000  0.150000000
+    25   9   1.0  0.062500000  0.062500000  0.062500000
+     2   1   1.0  0.042893219  0.042893219  0.042893219
+     3   1   1.0  0.066987298  0.066987298  0.066987298
+
+==============================================================================
+C3  smooth approximation by PERIODIC mollification
+==============================================================================
+   On the circle [0,L), f_B is the half-period translate of f_A.  Convolving BOTH
+   with the same smooth, nonnegative, symmetric periodic kernel K:
+     * convolution commutes with translation, so the mollified pair is still a
+       half-period translate pair;
+     * convolution with a symmetric kernel preserves reflection symmetry, so both
+       mollified profiles are still reflection-symmetric;
+     * hence the half-shift theorem still applies EXACTLY;
+     * averaging preserves b <= f <= a and preserves the total integrated stress;
+     * L^1 convergence as the kernel narrows recovers the second-moment difference.
+      sigma   normalised gap  total stress  bounds b<=f<=a
+      0.080      0.037402157   1.500000000            True
+      0.050      0.040000000   1.500000000            True
+      0.030      0.041066667   1.500000000            True
+      0.020      0.041400000   1.500000000            True
+      0.012      0.041570667   1.500000000            True
+
+==============================================================================
+D  two-window recovery
+==============================================================================
+   Extend the window to the left by a known stress-free interval of length d > 0.
+   There psi'' = 0, so psi is affine and
+       psi_f(-d; eps) = psi_f(0; eps) - d psi'_f(0; eps) ,
+   hence  psi'_f(0; eps) = [ psi_f(0; eps) - psi_f(-d; eps) ] / d .
+==============================================================================
+C/D  geometric-mean deficit, smooth approximation, two-window recovery
+==============================================================================
+   [PASS] C  EQUIVALENT FORM CONFIRMED: F(fbar) = [a + b - fbar - ab/fbar] / (4(a-b)), identical to the p-form   35 exact rational (a,b,p) points
+   [PASS] C  DEFICIT IDENTITY CONFIRMED EXACTLY: F_max - F(fbar) = (fbar - sqrt(ab))^2 / (4(a-b) fbar)   24 points with (a,b) perfect squares so sqrt(ab) is rational and the identity is checked in EXACT arithmetic, not numerically
+   [PASS] C  consequently F_max is attained exactly at fbar = sqrt(ab), with no differentiation: the deficit is a square over a positive quantity   and the deficit quantifies the loss of maximal ambiguity as the mean stress is displaced from the geometric mean
+   [PASS] C1  CONFIRMED: u + v = 1 with u = sqrt a/(sqrt a + sqrt b), and F_max = (u - v)/4 = (1/4) tanh( (1/4) ln(a/b) )   an exact correspondence with the square-root asymmetry framework
+   [PASS] C1b  SCOPE: the logarithmic coordinate (1/4) ln(a/b) is an algebraic substitution, NOT a physical relativistic rapidity, and is not interpreted as one. The geometric mean arises from the extremal problem itself; it is not imposed as a normalisation
+   [PASS] C2  SCOPE: the optimisation runs over the fixed-mass classes parameterised by p. It is NOT automatically a sharp ambiguity theorem for an observer acting on the union of all masses   the union class is not treated
+   [PASS] C3  periodic mollification: the total stress and the bounds are preserved, and the normalised gap CONVERGES to the sharp constant (a-b)/(8(a+b)) = 1/24   gap 0.037402 -> 0.041571 against 0.041667
+   [PASS] C3b  convergence is CONVERGENCE, not proved monotone convergence. For this kernel the approach happens to be monotone (True), but monotonicity is an observation about this scheme and is NOT claimed for arbitrary mollification   the brief's caution is honoured: only L^1 convergence is asserted
+   [PASS] C3c  and the mollified pair remains an EXACT endpoint collision, because the half-period translate structure and the reflection symmetry both survive convolution with a symmetric kernel   so the supremum is approached through a family of EXACT collisions, each smooth
+   [PASS] D  CONFIRMED: psi(-d;eps) = psi(0;eps) - d psi'(0;eps) exactly, and psi'(-d) = psi'(0) (free flight does not change the derivative)   3276 (word, d) pairs, exact over Q[eps]
+   [PASS] D(sign)  the SQUARING is handled: psi is the unique polynomial square root of 1 - dA with value 1 at eps = 0, recovered coefficient by coefficient; both boundary functions are therefore determined by the two area responses   1092 words over a 3-letter alphabet, n = 1..6, exact over Q
+   [PASS] D1  TWO-WINDOW IDENTIFIABILITY THEOREM: two complete amplitude-resolved endpoint-area response functions, measured at starting locations separated by a known stress-free interval, determine the centred positive point-pulse train UNIQUELY -- count, spacing and ordered masses   1092 words, n = 1..6, 3-letter alphabet, reconstructed from the two AREA responses alone, with no derivative measured
+   [PASS] D1b  ASSUMPTIONS, stated: strictly positive point masses; equally spaced centred slots; Neumann terminal data (1,0) at L; the offset d known and nonzero; and TWO FULL amplitude-indexed functions, not two scalar measurements   this is a mathematical identifiability statement; no claim is made that gravitational observations provide this access
+   [PASS] D3  CONDITIONING: psi'(0) is recovered as a DIFFERENCE QUOTIENT, so independent measurement errors in the two area responses are amplified by 1/d. Exact identifiability is not stable numerical reconstruction   the trade-off is explicit: a short offset d gives a weakly perturbed geometry but a badly conditioned recovery
+   -> all assertions in this block: PASS

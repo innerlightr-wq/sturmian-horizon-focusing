@@ -1,0 +1,61 @@
+==============================================================================
+B1  the complete endpoint observer determines psi and the mass count
+==============================================================================
+
+==============================================================================
+B2  rearrangement bounds, even AND odd high-mass counts
+==============================================================================
+
+==============================================================================
+B3  attainment by an exact endpoint collision
+==============================================================================
+      n  l*  collision  |mu2 gap|   (a-b)h^2 n floor(n^2/16)
+      2   0       True          0                          0
+      4   1       True          4                          4
+      6   1       True         12                         12
+      8   2       True         32                         32
+     10   2       True         60                         60
+     12   3       True        108                        108
+     14   3       True        168                        168
+     16   4       True        256                        256
+
+==============================================================================
+B4  the sharp theorem, checked against exhaustive censuses
+==============================================================================
+      n   exhaustive omega    formula
+      2                  0          0
+      4                  4          4
+      6                 12         12
+      8                 32         32
+     10                 60         60
+     12                108        108
+
+==============================================================================
+B5  ODD pulse-train lengths: an ARITHMETIC dichotomy
+==============================================================================
+      n   omega   degenerate fibres   rearrangement UB  prime?
+      3       0                   0                  1    True
+      5       0                   0                  7    True
+      7       0                   0                 20    True
+      9      24                   4                 44   False
+     11       0                   0                 81    True
+     13       0                   0                135    True
+==============================================================================
+B  the sharp discrete ambiguity theorem
+==============================================================================
+   [PASS] B1  TOP COEFFICIENT: J_n = (h^n/2) prod_i w_i exactly, and it is the eps^n coefficient of psi(0;eps) up to (-1/2)^n   3279 words over a 3-letter alphabet, n = 1..7, exact over Q
+   [PASS] B1b  COUNT DETERMINATION: every pair of words with equal endpoint polynomials has the same number of high-mass pulses, as STEP 1 requires   16 colliding pairs found over n = 2..8, binary masses {1,2}
+   [PASS] B1c  dA determines psi: 1 - psi^2 equal on an open interval forces psi^2 equal as polynomials, and psi(0;0) = 1 fixes the sign   so O_inf and the psi-fibre coincide; this is used throughout
+   [PASS] B2  EXACT RANGE FORMULAS: for n = 2m, D(2l) = n l (m-l) and D(2l+1) = m[2l(m-l) + m - 2l - 1], both verified against direct summation   m = 1..12, every admissible l, exact rationals -- the EVEN case is NOT silently extended to odd counts
+   [PASS] B2b  the ODD-count maximum NEVER exceeds the even-count maximum n*floor(m^2/4), and the global maximum over all k equals it   m = 1..24; odd counts ATTAIN the same maximum exactly when m is odd (m = [1, 3, 5, 7, 9, 11, 13, 15]...), and fall strictly short when m is even
+   [PASS] B2c  floor(m^2/4) = floor(n^2/16) for n = 2m, so the two forms of the constant agree
+   [PASS] B3  ATTAINMENT: w_A = U U^rev and w_B = U^rev U with U = a^l b^(m-l) and l = floor(m/2) are an exact all-orders collision realising the bound   n = 2..16, a = 2, b = 1, h = 1
+   [PASS] B4  SHARP THEOREM CONFIRMED: omega_{mu2,O_inf}(0) = (a-b) h^2 n floor(n^2/16), verified by EXHAUSTIVE enumeration of all 2^n binary words   n = 2, 4, 6, 8, 10, 12 with a = 2, b = 1, h = 1 (4096 words at n = 12); matches the proof
+   [PASS] B4b  the constant scales exactly as (a-b) h^2: verified for (a,b,h) = (3,1,1), (5,2,1), (2,1,3), (7,3,2) at n = 4, 6, 8
+   [PASS] B4c  MINIMAX: for unrestricted real estimators observing O_inf exactly on the class of n-pulse binary-mass trains at fixed spacing h, the Chebyshev-centre identity gives E*_{mu2} = (a-b) h^2 n floor(n^2/16) / 2   class: n equally spaced point pulses, masses in {a,b} with a > b > 0, window L = nh fixed; estimator: any function of the observed response, no measurability or continuity assumed
+   [PASS] B5  ODD n -- ARITHMETIC DICHOTOMY: for every odd PRIME n tested the modulus is exactly ZERO, with not a single degenerate fibre: the complete endpoint response determines mu_2 outright and there is no blindness at all   n = 3, 5, 7, 11, 13 all give omega = 0 over the full 2^n-word census
+   [PASS] B5b  for odd COMPOSITE n the modulus is strictly positive: omega(9) = 24 and omega(15) = 120 (the latter from a separate 32768-word census)   n = 9: omega = 24 with 4 degenerate fibres; n = 15: omega = 120 with 48
+   [PASS] B5c  MECHANISM: the palindromic-block-word theorem needs a block length m with 1 < m < n and m | n. A prime n admits none, which explains the dichotomy; a composite odd n does   this is an explanation consistent with the data, not a proof -- it would be a proof only if the block-word theorem were known to be exhaustive for all n, and that is verified only up to n = 9
+   [PASS] B5d  the odd-length modulus does NOT attain the rearrangement upper bound, so the even-length proof has no direct analogue: the extremal arrangements for odd n are not realisable as a cyclic-exchange collision   n=3: omega=0 vs UB=1; n=5: omega=0 vs UB=7; n=7: omega=0 vs UB=20; n=9: omega=24 vs UB=44; n=11: omega=0 vs UB=81; n=13: omega=0 vs UB=135
+   [PASS] B5e  a general odd-length formula is left OPEN. Exact values recorded: omega = 0, 0, 0, 24, 0, 0 for n = 3, 5, 7, 9, 11, 13 and 120 for n = 15. This does not block the even-length theorem   no formula is fitted to two composite data points
+   -> all assertions in this block: PASS

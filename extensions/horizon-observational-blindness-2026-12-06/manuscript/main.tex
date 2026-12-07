@@ -1,0 +1,900 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rev}{\mathrm{rev}}
+\emergencystretch=1.5em
+
+\title{Exact Observational Blindness in Horizon Focusing:\\
+Transfer-Matrix Symmetry and Sharp Limits on Source Reconstruction}
+\author{Elias De Jes\'us\\\small Independent Researcher\\\small ORCID 0009-0007-0190-9143}
+\date{Version 1.0, 6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a shear-free null congruence crossing a finite window of a local Rindler horizon,
+with transverse area $A=\psi^2$, the Raychaudhuri equation is exactly
+$\psi''=-\tfrac{\varepsilon}{2}f\psi$ on $[0,L]$ with Jacobson's terminal conditions
+$\psi(L)=1$, $\psi'(L)=0$. We ask what the complete amplitude-resolved endpoint area
+response $\varepsilon\mapsto\Delta A_f(\varepsilon)=1-\psi_f(0;\varepsilon)^2$
+determines about the source $f$.
+
+We prove a necessary and sufficient criterion for two cyclic exchanges of source blocks
+to share that response --- the vanishing of an off-diagonal determinant --- and show
+that every block word over $\{X,X^\rev\}$ that is a palindrome in the blocks satisfies
+it, a family containing the reflection and arbitrary-power constructions and exhausting
+all cyclic-exchange degeneracies for binary trains up to length nine. We then compute
+\emph{sharp} ambiguity moduli. For $n=2m$ equally spaced point pulses of spacing $h$
+with masses in $\{a,b\}$, the modulus of the midpoint-centred second moment is exactly
+$(a-b)h^2n\lfloor n^2/16\rfloor$, with matching extremisers. For every \emph{composite}
+$n=dm$ we construct explicit degenerate pairs with second-moment gap
+$2(a-b)h^2mjk\ell(m-\ell)$, giving a positive lower bound at every composite length and
+recovering the sharp even-length constant at $d=2$; injectivity at prime lengths is
+recorded as a conjecture, not a theorem. For bounded measurable profiles at fixed window
+and fixed total stress, the normalised modulus is exactly
+$(a-b)p(1-p)/\bigl(4[b+(a-b)p]\bigr)$, and the exact deficit identity
+$F_{\max}-F(\bar f)=(\bar f-\sqrt{ab})^2/\bigl(4(a-b)\bar f\bigr)$ shows without
+differentiation that it is maximised when the mean stress is the geometric mean, with
+value $\tfrac14\tanh\bigl(\tfrac14\ln(a/b)\bigr)$. Identifiability is restored by one
+complementary boundary datum, and also by a second area response measured across a known
+stress-free offset, from which a classical inverse-string algorithm recovers the pulse
+count, the spacing and the ordered masses. Finally the blindness is \emph{not}
+compositional: an exact obstruction says when an invisible local difference becomes
+visible after embedding. \emph{The transfer-matrix, rearrangement and inverse-spectral
+machinery is classical and is attributed as such.} We claim no new result of
+gravitational physics, no contradiction of Jacobson's derivation, and no equality of
+spacetime geometries.
+\end{abstract}
+
+\section{Introduction and scope}
+Constraints on a source may leave a collective geometric response exactly predictable
+while the distribution of activity producing it stays ambiguous. This paper makes that
+precise for one controlled model and computes the ambiguity exactly.
+
+\paragraph{What is classical, and used as such.}
+The reversal identity for one-dimensional transfer matrices and its optical form
+(reciprocity, Stokes relations); cyclic trace invariance $\tr(AB)=\tr(BA)$ and the
+resulting independence of a Floquet discriminant from the unit-cell origin;
+Cayley--Hamilton in $SL(2)$; Volterra iteration; the bathtub principle and rearrangement
+extremisers; Krein's inverse string problem and its solution by Stieltjes continued
+fractions in the purely discrete case \cite{tourigny}; Borg--Marchenko uniqueness
+\cite{borg,marchenko}; and the optimal-recovery/Chebyshev-centre identity
+\cite{funcobs}. It is likewise classical that cyclic permutation of the blocks of a periodic
+array preserves the \emph{monodromy trace}, hence the Floquet discriminant and the
+periodic band structure \cite{magnuswinkler,damanik}; the same invariance under reversal and cyclic
+exchange is standard for layered media. Isospectral \emph{families} of strings have
+also been constructed directly, for Dirichlet data and continuous densities, by
+group-theoretic transformations \cite{gottlieb}.
+
+\paragraph{What is not the same thing.}
+Cyclic exchange of blocks preserves the monodromy trace. The observer studied here
+reads the endpoint boundary value $(M_f)_{22}$, the solution of a mixed
+Dirichlet--Neumann boundary-value problem, and cyclic exchange does \emph{not} preserve
+that: only $20$ of $3487$ binary conjugate pairs up to length nine are degenerate for
+it. So within the cyclic-exchange family our criterion is a \emph{strictly stronger
+requirement} than equality of the discriminant. We do not assert that endpoint
+equivalence refines spectral equivalence as relations on arbitrary profiles --- that
+comparison is not made here --- and every sharp constant below is a statement about the
+boundary response.
+
+\paragraph{Standing hypotheses.}
+Shear-free and twist-free congruence; two transverse dimensions; Jacobson's endpoint
+condition $\theta=0$ at the stationary point; affine normalisation; the null-contracted
+Einstein equation $R_{ab}k^ak^b=8\pi G\,T_{ab}k^ak^b$ \emph{assumed}, not derived; a
+\emph{prescribed} curvature profile, not a self-consistent Einstein--matter evolution;
+and $\psi\neq0$ wherever an interpretation through $\theta=2\psi'/\psi$ is used. Every
+statement is conditional on these.
+
+\section{Horizon focusing and endpoint observation}
+Write $R_{kk}(x)=\varepsilon f(x)$ on the translated window $x\in[0,L]$. With $A=\psi^2$
+and $\theta=2\psi'/\psi$ the shear-free Raychaudhuri equation is \emph{exactly}
+\begin{equation}\label{eq:ray}
+\psi''=-\tfrac{\varepsilon}{2}f(x)\psi,\qquad \psi(L)=1,\quad\psi'(L)=0,
+\end{equation}
+and the endpoint area response is $\Delta A_f(\varepsilon)=1-\psi_f(0;\varepsilon)^2$.
+
+Let $v=(\psi,\psi')^{\mathsf T}$ and let $M_f$ be the forward transfer matrix,
+$v(L)=M_fv(0)$. Free flight over $d$ is $P(d)=\begin{psmallmatrix}1&d\\0&1\end{psmallmatrix}$
+and a point pulse of mass $a$ is
+$B_a=\begin{psmallmatrix}1&0\\-\varepsilon a/2&1\end{psmallmatrix}$; a cell of width $h$
+with the pulse at its centre is $M_a=P(h/2)B_aP(h/2)$, and for a train
+$w=(a_1,\dots,a_n)$ read left to right, $M_w=M_{a_n}\cdots M_{a_1}$. Since
+$\det M_f=1$ and $v(L)=(1,0)^{\mathsf T}$,
+\begin{equation}\label{eq:readout}
+\psi_f(0)=(M_f)_{22},\qquad \psi'_f(0)=-(M_f)_{21}.
+\end{equation}
+
+\begin{definition}[Observers]\label{def:obs}
+Fix a nonempty open interval $I\subseteq\R$ of amplitudes. The observers are the
+\emph{amplitude-indexed functions}
+\[
+O_\infty(f)=\bigl(\varepsilon\mapsto\Delta A_f(\varepsilon)\bigr)\big|_I,\qquad
+O_+(f)=\bigl(\varepsilon\mapsto(\psi_f(0;\varepsilon),\psi'_f(0;\varepsilon))\bigr)\big|_I,
+\]
+and $O(f)=O(g)$ means equality \emph{at every} $\varepsilon\in I$, not equality of the
+sets of attained values. For a target $F$ the \emph{exact ambiguity modulus} is
+$\omega_{F,O}(0)=\sup\{|F(f)-F(g)|:O(f)=O(g)\}$, and the \emph{minimax error} is
+$E^*(F,O)=\inf_{\hat F}\sup_f|\hat F(O(f))-F(f)|$ over \emph{arbitrary} functions
+$\hat F$ of the observation, with no measurability, continuity or boundedness assumed.
+\end{definition}
+
+\begin{lemma}[Scalar optimal recovery]\label{lem:cheb}
+$E^*(F,O)=\tfrac12\,\omega_{F,O}(0)$.
+\end{lemma}
+\begin{proof}
+The fibres $O^{-1}(\{v\})$ partition the source class, and an estimator is exactly a
+choice of one real number $t_v$ per fibre, the choices being unconstrained and
+independent. Hence
+$\sup_f|\hat F(O(f))-F(f)|=\sup_v\sup_{f\in O^{-1}(v)}|t_v-F(f)|$, and the infimum may
+be taken fibrewise. For a nonempty bounded $S\subseteq\R$ with
+$\alpha=\inf S$, $\beta=\sup S$, the function $t\mapsto\sup_{y\in S}|t-y|
+=\max(t-\alpha,\beta-t)$ is the maximum of an increasing and a decreasing affine
+function, minimised where they meet, at $t=\tfrac12(\alpha+\beta)$, with value
+$\tfrac12(\beta-\alpha)=\tfrac12\diam S$. Taking the supremum over fibres gives
+$\tfrac12\omega_{F,O}(0)$.
+\end{proof}
+
+This is the classical scalar optimal-recovery identity; we include the three-line proof
+so that nothing in the paper depends on an external statement of it. The
+target-specific framing --- a target, an observer, and a modulus --- is that of
+functional observability \cite{funcobs}.
+
+\begin{remark}[What $(M_f)_{22}$ is]\label{rem:charfn}
+Two objects must be kept apart. The \emph{terminal-value solution} is the particular
+$\psi$ fixed by $\psi(L)=1$, $\psi'(L)=0$; it is a function of $x$ and $\varepsilon$.
+Evaluating it at the left endpoint produces
+$\psi_f(0;\varepsilon)=(M_f)_{22}$, a function of $\varepsilon$ alone: this is the
+\emph{endpoint characteristic function} of the mixed Dirichlet--Neumann problem
+(Neumann at $L$, Dirichlet at $0$), whose zeros are exactly that problem's eigenvalues.
+The observer sees the characteristic function; the solution is the device used to
+construct it.
+\end{remark}
+
+\begin{remark}[Analyticity and why an interval suffices]\label{rem:analytic}
+Iterating the Volterra form of \eqref{eq:ray},
+$\psi(x)=1-\tfrac{\varepsilon}{2}\int_x^L(t-x)f(t)\psi(t)\,dt$, gives
+$\psi(0;\varepsilon)=1+\sum_{m\ge1}(-\varepsilon/2)^mJ_m(f)$ with
+$|J_m|\le L^m\|f\|_1^m/m!$, so for any $f\in L^1[0,L]$ the map
+$\varepsilon\mapsto\psi_f(0;\varepsilon)$ is \emph{entire}. Agreement on an interval of
+positive length therefore forces agreement everywhere, and for point pulses $J_m=0$
+beyond the pulse count, so $\psi_f(0;\cdot)$ is a polynomial and the fibres of
+$O_\infty$ are computed exactly over $\mathbb Q$ with no sampling of $I$.
+\end{remark}
+
+\begin{remark}[A caustic-free window]\label{rem:caustic}
+With $\kappa=\tfrac12|\varepsilon|LM_0$, $M_0=\|f\|_1$, the Volterra form gives
+$\|\psi-1\|_\infty\le\kappa(1+\|\psi-1\|_\infty)$, so $\|\psi-1\|_\infty\le
+\kappa/(1-\kappa)$ for $\kappa<1$ and hence $\psi>0$ throughout the window whenever
+\[
+|\varepsilon|\,L\,M_0<1,
+\]
+which for the bounded class $f\le a$ is implied by $|\varepsilon|<1/(aL^2)$, uniformly
+over the class. All statements involving $\theta=2\psi'/\psi$ are made on such an
+interval; statements about $\psi$ and $A=\psi^2$ need no such restriction.
+\end{remark}
+
+\section{The reversal involution and the exchange criterion}
+\begin{proposition}[Reversal identity]\label{prop:rev}
+For \emph{any} integrable $f$ on $[0,L]$, with $f_\rev(x)=f(L-x)$ and
+$S=\mathrm{diag}(1,-1)$,
+\[
+M_{f_\rev}=SM_f^{-1}S=:\tau(M_f),\qquad
+\tau\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}d&b\\c&a\end{pmatrix}.
+\]
+Thus $\tau$ exchanges the diagonal and \textbf{fixes both off-diagonal entries}, and
+$\tau$ is an anti-homomorphism. If $f$ is reflection-symmetric then
+$(M_f)_{11}=(M_f)_{22}$ and $\psi_f(0)=\tfrac12\tr M_f$.
+\end{proposition}
+\begin{proof}
+Put $\varphi(x)=\psi(L-x)$. Then $\varphi'(x)=-\psi'(L-x)$ and
+$\varphi''=-\tfrac{\varepsilon}{2}f_\rev\varphi$, so $\varphi$ solves the reversed
+problem and $(\varphi,\varphi')(x)=S(\psi,\psi')(L-x)$. Evaluating at the two endpoints
+gives $M_{f_\rev}Sv(L)=Sv(0)=SM_f^{-1}v(L)$ for all $v(L)$. The displayed form of
+$\tau$ follows from $\det M_f=1$; anti-multiplicativity is a direct computation. For
+symmetric $f$, $M_f=\tau(M_f)$ forces $a=d$, and \eqref{eq:readout} gives the last
+claim.
+\end{proof}
+
+\begin{theorem}[Exchange criterion]\label{thm:crit}
+Let $w=p\cdot s$ and $v=s\cdot p$, and put $P=M_p$, $Q=M_s$, so $M_w=QP$ and $M_v=PQ$.
+Then
+\begin{equation}\label{eq:crit}
+\psi_w(0;\varepsilon)-\psi_v(0;\varepsilon)=P_{12}Q_{21}-P_{21}Q_{12},
+\end{equation}
+so the two complete endpoint responses agree if and only if the determinant
+$\det\begin{psmallmatrix}P_{12}&P_{21}\\Q_{12}&Q_{21}\end{psmallmatrix}$ vanishes
+identically in $\varepsilon$.
+\end{theorem}
+\begin{proof}
+$(QP)_{22}=Q_{21}P_{12}+Q_{22}P_{22}$ and $(PQ)_{22}=P_{21}Q_{12}+P_{22}Q_{22}$;
+subtract.
+\end{proof}
+
+\begin{remark}
+The determinant form is the correct statement. Describing the two off-diagonal vectors
+as \emph{proportional} presumes at least one is nonzero; the criterion also holds when
+either vanishes. For nonempty point-pulse blocks with positive masses neither vanishes
+identically --- $M_{12}$ carries the free-flight length at order $\varepsilon^0$ and
+$M_{21}$ carries $-\varepsilon\sum a_i/2$ --- so there the readings coincide, but that
+is a verified fact about this class, not part of the criterion.
+\end{remark}
+
+\section{Degeneracy families}
+\begin{theorem}[Arbitrary powers]\label{thm:power}
+For any block $X$, $R=X^\rev$, and any $j,k\ge1$, the trains $X^jR^k$ and $R^kX^j$ have
+identical complete endpoint responses.
+\end{theorem}
+\begin{proof}
+Let $N=M_X$ with off-diagonal entries $(\beta,\gamma)$. Since $\det N=1$,
+Cayley--Hamilton gives $N^j=u_jN+v_jI$, so $(N^j)_{12}=u_j\beta$ and
+$(N^j)_{21}=u_j\gamma$. By Proposition~\ref{prop:rev}, $M_R=\tau(N)$ has the same
+off-diagonal entries, hence $\tau(N)^k$ has $(u'_k\beta,u'_k\gamma)$. The determinant in
+\eqref{eq:crit} is $u_ju'_k(\beta\gamma-\gamma\beta)=0$.
+\end{proof}
+
+If $X$ is itself reflection-symmetric then $R=X$ and every such word is a palindrome
+(and $w=v$). For $X\neq X^\rev$ the two words are palindromic exactly when $j=k$, and
+their total length $|X|(j+k)$ may be \emph{odd}. This is a different mechanism from the construction $UcU^\rev$ versus
+$U^\rev cU$, which fails because the obstruction $\tr(\tau(A)[C,A])$ need not vanish.
+
+\begin{remark}[Degenerate off-diagonal cases]\label{rem:degen}
+The set $\mathcal D(N)$ below is defined by the single linear condition
+$M_{12}\gamma=M_{21}\beta$. It always contains every $M$ with $M_{12}=M_{21}=0$; and if
+$\beta=\gamma=0$ the condition reads $0=0$, so $\mathcal D(N)$ is then \emph{all} of
+$M_2$ and the theorem below is vacuous. For nonempty
+point-pulse blocks with positive masses this degeneracy does not arise: $M_{12}$ carries
+the free-flight length at order $\varepsilon^0$ and $M_{21}$ carries
+$-\varepsilon\sum a_i/2$, so neither vanishes identically. The lemma and theorem are
+stated for general $N$ and are valid in the degenerate cases as well, where the
+conclusion is simply weaker.
+\end{remark}
+
+\begin{lemma}[Off-diagonal ray]\label{lem:ray}
+Fix $N$ with off-diagonal entries $(\beta,\gamma)$ and put
+$\mathcal D(N)=\{M:M_{12}\gamma=M_{21}\beta\}$. If $K$ has off-diagonal entries
+$(\beta,\gamma)$ and $M\in\mathcal D(N)$, then $KMK\in\mathcal D(N)$.
+\end{lemma}
+\begin{proof}
+Write $K=\begin{psmallmatrix}k_1&\beta\\\gamma&k_4\end{psmallmatrix}$ and
+$M=\begin{psmallmatrix}m_1&\lambda\beta\\\lambda\gamma&m_4\end{psmallmatrix}$. A direct
+computation gives
+\[
+(KMK)_{12}=\beta\bigl[(k_1m_1+\lambda\beta\gamma)+k_4(k_1\lambda+m_4)\bigr],\qquad
+(KMK)_{21}=\gamma\bigl[k_1(m_1+k_4\lambda)+(\lambda\beta\gamma+k_4m_4)\bigr],
+\]
+and the two bracketed scalars agree term by term.
+\end{proof}
+
+\begin{theorem}[Palindromic block words]\label{thm:blockword}
+Let $X$ be a block and $R=X^\rev$. Every block word $B$ over the alphabet $\{X,R\}$
+which is a palindrome \emph{in the blocks} satisfies $M_B\in\mathcal D(N)$, $N=M_X$.
+Consequently, for any two palindromic block words $B_1,B_2$, the trains $B_1B_2$ and
+$B_2B_1$ have identical complete endpoint responses.
+\end{theorem}
+\begin{proof}
+Induct on $|B|$. The empty word gives $I$ ($\lambda=0$); a single block gives $N$ or
+$\tau(N)$, both in $\mathcal D(N)$ because $\tau$ fixes off-diagonals. A longer
+palindrome has equal first and last blocks, $B=cB'c$ with $B'$ palindromic, and
+$M_B=M_cM_{B'}M_c$, so Lemma~\ref{lem:ray} applies with $K=M_c$. The corollary is
+Theorem~\ref{thm:crit}, since both off-diagonal vectors lie in the ray spanned by
+$(\beta,\gamma)$.
+\end{proof}
+
+Theorem~\ref{thm:blockword} contains Theorem~\ref{thm:power} ($B_1=X^j$, $B_2=R^k$), the
+reflection half-shift $UU^\rev$ versus $U^\rev U$ ($B_1=X$, $B_2=R$), and pairs outside
+both, such as $B_1=X$, $B_2=XRX$. The natural over-generalisation to arbitrary block
+words is false: $244$ of $340$ tested pairs are not degenerate, so \emph{the palindrome
+hypothesis cannot be dropped in general}. It is a sufficient condition, not a necessary
+one --- the criterion \eqref{eq:crit} is what is necessary and sufficient, and
+non-palindromic block words may satisfy it.
+
+Over the binary alphabet the family accounts for every degenerate \emph{cyclic exchange}
+up to length nine: $20$ degenerate pairs among $3487$, none unexplained. \emph{We do not
+infer that it exhausts all endpoint collisions.} The census tested cyclic-exchange pairs
+only, up to length nine, over one alphabet; collisions between words that are not cyclic
+conjugates, and collisions at larger lengths, were not searched for. A complete
+classification of the criterion \eqref{eq:crit} is open.
+
+\section{Sharp discrete ambiguity}
+Fix $n=2m$ equally spaced point pulses of spacing $h$, masses in $\{a,b\}$ with
+$a>b>0$, window $L=nh$. The target is the \emph{midpoint-centred} second moment
+\[
+\mu_2(w)=h^2\sum_{i=0}^{n-1}w_i\Bigl(i-\tfrac{n-1}{2}\Bigr)^2,
+\]
+about the fixed point $L/2$, which is not in general the source's own centroid.
+
+\begin{theorem}[Sharp modulus]\label{thm:sharp}
+On this class,
+\[
+\omega_{\mu_2,O_\infty}(0)=(a-b)\,h^2\,n\,\Bigl\lfloor\frac{n^2}{16}\Bigr\rfloor,
+\qquad
+E^*_{\mu_2}=\frac{(a-b)h^2n}{2}\Bigl\lfloor\frac{n^2}{16}\Bigr\rfloor.
+\]
+\end{theorem}
+\begin{proof}
+\emph{Step 1.} $\Delta A=1-\psi(0)^2$, so equality on an open interval gives equality of
+$\psi(0;\cdot)^2$ as polynomials; two polynomials with equal squares differ by a sign,
+fixed by $\psi(0;0)=1$. Hence $\psi_w(0;\cdot)=\psi_v(0;\cdot)$. For pulses at
+$x_i=(i+\tfrac12)h$ the top Volterra moment is
+$J_n=x_0\prod_{j=0}^{n-2}(x_{j+1}-x_j)\prod_iw_i=(h^n/2)\prod_iw_i$, the
+$\varepsilon^n$-coefficient of $\psi(0;\varepsilon)$ up to $(-1/2)^n$. Since
+$\prod_iw_i=a^kb^{n-k}$ is strictly monotone in the high-mass count $k$, that count is
+determined.
+
+\emph{Step 2.} With $k$ fixed and $c_i=i-\tfrac{n-1}{2}$, rearrangement shows $\mu_2$ is
+maximised by placing the high masses at the $k$ largest $c_i^2$ and minimised at the $k$
+smallest, so $|\mu_2(w)-\mu_2(v)|\le(a-b)h^2D(k)$ with $D(k)$ the corresponding range.
+
+\emph{Step 3.} With $n=2m$ the values $c_i^2$ are $((2t-1)/2)^2$, $t=1,\dots,m$, each
+twice. Writing $S(r)=\sum_{t\le r}(2t-1)^2=r(4r^2-1)/3$ and using
+$m^3-(m-\ell)^3-\ell^3=3\ell(m-\ell)m$,
+\[
+D(2\ell)=\tfrac12\bigl[S(m)-S(m-\ell)-S(\ell)\bigr]=n\,\ell(m-\ell),\qquad
+D(2\ell+1)=m\bigl[2\ell(m-\ell)+m-2\ell-1\bigr].
+\]
+Now $\max_\ell\ell(m-\ell)=\lfloor m^2/4\rfloor$, and the odd bracket is maximised at
+$\ell=(m-1)/2$ giving $m(m^2-1)/2\le 2m\lfloor m^2/4\rfloor$, with equality exactly when
+$m$ is odd. So the global maximum over all $k$ is $n\lfloor m^2/4\rfloor=n\lfloor
+n^2/16\rfloor$.
+
+\emph{Step 4.} With $U=a^\ell b^{m-\ell}$, the pair
+$w_A=UU^\rev=a^\ell b^{2(m-\ell)}a^\ell$ and $w_B=U^\rev U=b^{m-\ell}a^{2\ell}b^{m-\ell}$
+is a reflection half-shift, hence an exact collision by Theorem~\ref{thm:blockword}, and
+realises the two extremes of Step 2 for $k=2\ell$. Choosing $\ell=\lfloor m/2\rfloor$
+attains the bound. The minimax statement is Lemma~\ref{lem:cheb}.
+\end{proof}
+
+\section{Composite lengths and the prime-length conjecture}
+The even-length theorem is the case $d=2$ of a general composite-length construction.
+
+\begin{theorem}[Composite lengths]\label{thm:composite}
+Let $n=dm$ with $d,m\ge2$, let $X=a^\ell b^{m-\ell}$ with $1\le\ell\le m-1$, $R=X^\rev$,
+and let $j+k=d$ with $j,k\ge1$. Put $w=X^jR^k$ and $v=R^kX^j$. Then $w$ and $v$ have
+identical complete endpoint responses and
+\begin{equation}\label{eq:compgap}
+\mu_2(w)-\mu_2(v)=2(a-b)h^2\,m\,j\,k\,\ell(m-\ell).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:compbound}
+\omega_{\mu_2,O_\infty}(0)\;\ge\;2(a-b)h^2\,m\,\Bigl\lfloor\frac{d^2}{4}\Bigr\rfloor
+\Bigl\lfloor\frac{m^2}{4}\Bigr\rfloor,
+\end{equation}
+maximised over the nontrivial factorisations of $n$.
+\end{theorem}
+\begin{proof}
+Equality of the responses is Theorem~\ref{thm:power}. Split $[0,n)$ into $d$ blocks of
+length $m$; block $t$ has centre $C_t=m\bigl(t-\tfrac{d-1}{2}\bigr)$ relative to the
+window midpoint, and with local coordinate $s$,
+$\sum_{i\in t}w_ic_i^2=MC_t^2+2C_tm_1(u_t)+m_2(u_t)$, where $M$, $m_1$, $m_2$ are the
+block mass and its local first and second moments. Reflection sends $m_1\mapsto-m_1$ and
+fixes $M$ and $m_2$, and $w$ and $v$ use the same multiset of blocks, so the $MC_t^2$ and
+$m_2$ terms cancel in the difference. Writing $\mu=m_1(X)$ and $\sigma=\pm1$ for an $X$
+or $R$ block,
+\[
+\frac{\mu_2(w)-\mu_2(v)}{h^2}=2\mu\Bigl[\sum_t\sigma_w(t)C_t-\sum_t\sigma_v(t)C_t\Bigr].
+\]
+Put $A_r=\sum_{t<r}C_t=m\bigl[\tfrac{r(r-1)}{2}-\tfrac{r(d-1)}{2}\bigr]=-\tfrac m2r(d-r)$;
+since $\sum_{t<d}C_t=0$ we get $\sum_t\sigma_wC_t=2A_j$ and $\sum_t\sigma_vC_t=-2A_k$, so
+the bracket is $2(A_j+A_k)=-2mjk$ using $j+k=d$. Finally $\sum_ss=0$ kills the uniform
+part of $X$, leaving
+$\mu=(a-b)\sum_{t<\ell}\bigl(t-\tfrac{m-1}{2}\bigr)=-\tfrac12(a-b)\ell(m-\ell)$, and
+\eqref{eq:compgap} follows. Optimising, $\max_{j+k=d}jk=\lfloor d^2/4\rfloor$ and
+$\max_\ell\ell(m-\ell)=\lfloor m^2/4\rfloor$.
+\end{proof}
+
+\begin{corollary}\label{cor:comp}
+Every composite pulse-train length admits two distinct source words with identical
+complete endpoint responses and different midpoint-centred second moments. This holds
+for every amplitude alphabet with $a>b>0$.
+\end{corollary}
+
+At $d=2$ one has $\lfloor d^2/4\rfloor=1$ and \eqref{eq:compbound} reads
+$2(a-b)h^2m\lfloor m^2/4\rfloor=(a-b)h^2n\lfloor n^2/16\rfloor$, recovering the sharp
+constant of Theorem~\ref{thm:sharp}. For $a=2$, $b=1$, $h=1$ the bound gives
+$24,120,336,360,720,1008$ at $n=9,15,21,25,27,35$, and it coincides with the exhaustive
+modulus at every length where an exhaustive census is available
+($n=4,6,8,9,10,12$).
+
+\begin{remark}[Three distinct claims]\label{rem:three}
+These must be kept apart.
+\begin{enumerate}\itemsep1pt
+\item[(i)] \emph{Theorem.} Every composite length has positive ambiguity
+(Corollary~\ref{cor:comp}), for every alphabet with $a>b>0$.
+\item[(ii)] \emph{Computational finding.} For the alphabets $\{1,2\}$, $\{1,3\}$,
+$\{2,5\}$ and $\{3,7\}$, exhaustive $2^n$ censuses show the endpoint observer is
+\emph{injective} --- every fibre a singleton --- at $n=3,5,7,11,13$.
+\item[(iii)] \emph{Open conjecture.} Every odd prime length has an injective endpoint
+observer, for every positive binary alphabet. This is \textbf{not} proved. Even for a
+fixed alphabet it is open; the evidence in (ii) is finite.
+\end{enumerate}
+For odd composite $n$, \eqref{eq:compbound} is a \emph{lower bound}: no matching upper
+bound is proved there, and the modulus is \textbf{not} claimed sharp. Its agreement with
+the census at $n=9$ and $n=15$ is evidence, not a proof.
+\end{remark}
+
+\section{Sharp normalised continuous ambiguity}
+Fix $L$, bounds $0<b<a$, and the total stress $M_0=L[b+(a-b)p]$, $0\le p\le1$,
+\emph{as a class assumption}; sources are measurable with $b\le f\le a$ and
+$\int f=M_0$. Put $\mu_2(f)=\int_0^L(x-\tfrac L2)^2f$ and
+$\widehat\mu_2=\mu_2/(M_0L^2)$.
+
+Let $f_A$ carry $a$ on the two outer intervals of length $pL/2$ and $b$ in the centre,
+and $f_B$ carry $a$ on the central interval of length $pL$ and $b$ outside. With $U$
+the block ``$a$ on $pL/2$, then $b$ on $(1-p)L/2$'' of length $L/2$, we have
+$f_A=UU^\rev$ and $f_B=U^\rev U$, so Theorem~\ref{thm:blockword} applies exactly: this
+is a statement about the ODE \eqref{eq:ray}, with no narrow-pulse or weak-drive
+approximation.
+
+\begin{theorem}[Sharp normalised modulus]\label{thm:cont}
+On this class,
+\[
+\mu_2(f_A)-\mu_2(f_B)=\frac{(a-b)L^3p(1-p)}{4},\qquad
+\omega_{\widehat\mu_2,O_\infty}(0)=\frac{(a-b)p(1-p)}{4\bigl[b+(a-b)p\bigr]},
+\]
+and both are sharp. At $p=\tfrac12$ the normalised modulus is $(a-b)/\bigl(8(a+b)\bigr)$,
+equal to $1/24$ for $a=2$, $b=1$.
+\end{theorem}
+\begin{proof}
+The displayed difference is a direct integration, using
+$1-(1-p)^3-p^3=3p(1-p)$. For sharpness write $f=b+(a-b)g$ with $0\le g\le1$ and
+$\int g=pL$; then $\mu_2(f)=bL^3/12+(a-b)\int(x-\tfrac L2)^2g$, so extremising $\mu_2$
+extremises a weighted integral of $g$ under a box constraint and a fixed mass. By the
+bathtub principle the maximiser is the indicator of a superlevel set of $(x-L/2)^2$,
+i.e.\ $f_A$, and the minimiser the indicator of a sublevel set, i.e.\ $f_B$. Both lie in
+the class and, by the previous paragraph, in a single $O_\infty$ fibre, so the modulus
+equals the whole-class range.
+\end{proof}
+
+\begin{proposition}[Exact geometric-mean deficit]\label{prop:gm}
+Write $\bar f=b+(a-b)p=M_0/L$ for the mean stress and let $F$ denote the normalised
+modulus of Theorem~\ref{thm:cont}. Then
+\[
+F(\bar f)=\frac{(\bar f-b)(a-\bar f)}{4(a-b)\bar f}
+=\frac{a+b-\bar f-ab/\bar f}{4(a-b)},
+\qquad
+F_{\max}-F(\bar f)=\frac{\bigl(\bar f-\sqrt{ab}\bigr)^2}{4(a-b)\bar f},
+\]
+where $F_{\max}=\dfrac{\sqrt a-\sqrt b}{4(\sqrt a+\sqrt b)}$. In particular the maximum
+is attained exactly at $\bar f=\sqrt{ab}$, i.e.\ at
+$p_*=\sqrt b/(\sqrt a+\sqrt b)$.
+\end{proposition}
+\begin{proof}
+Substituting $p=(\bar f-b)/(a-b)$ and $1-p=(a-\bar f)/(a-b)$ gives the first two forms.
+Since $a-b=(\sqrt a-\sqrt b)(\sqrt a+\sqrt b)$,
+$F_{\max}=(a+b-2\sqrt{ab})/\bigl(4(a-b)\bigr)$, so
+\[
+F_{\max}-F(\bar f)=\frac{\bar f-2\sqrt{ab}+ab/\bar f}{4(a-b)}
+=\frac{\bar f^2-2\sqrt{ab}\,\bar f+ab}{4(a-b)\bar f}
+=\frac{(\bar f-\sqrt{ab})^2}{4(a-b)\bar f}.
+\]
+The right-hand side is a square over a positive quantity, hence nonnegative and zero
+exactly at $\bar f=\sqrt{ab}$.
+\end{proof}
+
+The deficit identity establishes the optimiser \emph{without differentiation}, and
+quantifies the loss of maximal ambiguity as the mean stress is displaced from the
+geometric mean. In the square-root normalisation
+$u=\sqrt a/(\sqrt a+\sqrt b)$, $v=\sqrt b/(\sqrt a+\sqrt b)$, so $u+v=1$,
+\[
+F_{\max}=\frac{u-v}{4}=\frac14\tanh\Bigl(\frac14\ln\frac ab\Bigr).
+\]
+The logarithmic coordinate is an algebraic substitution; it is not interpreted as a
+physical rapidity. The geometric mean arises from the extremal problem itself and is not
+imposed as a normalisation.
+
+\begin{proposition}[Smooth approximation]\label{prop:smooth}
+The reflection identity holds for arbitrary integrable $f$, so the two-block half-shift
+needs \emph{no} cell-symmetry hypothesis: for any $g$ on $[0,L/2]$, the pair ``$g$ then
+its reflection'' and ``its reflection then $g$'' is an exact collision. Moreover,
+regard $f_A,f_B$ as functions on the circle $\R/L\Z$, so that $f_B$ is the half-period
+translate of $f_A$, and let $(K_\sigma)_{\sigma>0}$ be a \emph{periodic approximate
+identity}: each $K_\sigma$ smooth, nonnegative, symmetric, with $\int K_\sigma=1$ and
+$\int_{|y|>\delta}K_\sigma\to0$ for every $\delta>0$ as $\sigma\to0$. Then $f_A*K_\sigma$ and $f_B*K_\sigma$ are smooth, satisfy
+$b\le\cdot\le a$, have the same total stress $M_0$, remain reflection-symmetric, remain
+a half-period translate pair, and hence remain an \emph{exact} endpoint collision. As
+$\sigma\to0$, $f_\bullet*K_\sigma\to f_\bullet$ in $L^1$, so their second-moment
+difference converges to the sharp value of Theorem~\ref{thm:cont}.
+\end{proposition}
+\begin{proof}
+Convolution commutes with translation, so the half-period relation is preserved;
+convolution with a symmetric kernel preserves reflection symmetry; averaging preserves
+the pointwise bounds; and $\int f*K=\int f$ since $\int K=1$. Exactness is then
+Theorem~\ref{thm:blockword}. The last claim follows from $L^1$ convergence and
+boundedness of the weight $(x-L/2)^2$ on $[0,L]$.
+\end{proof}
+
+Thus for $0<p<1$ the sharp supremum is \emph{approached through a family of exact
+collisions, each smooth}, but is \emph{not attained} in a smooth class, the extremisers
+being indicators. At $p=0$ or $p=1$ the constraint forces the constant source $f\equiv
+b$ or $f\equiv a$, which is already smooth; there the modulus is $0$ and is attained.
+Convergence is asserted; \emph{monotone} convergence is not --- it was observed for the
+kernels tested but is not claimed for arbitrary mollification.
+
+\begin{remark}[Scope]
+Fixed total stress is a class assumption or a separately supplied observation. We do
+\emph{not} claim that the continuous endpoint response determines $M_0$ for arbitrary
+profiles; that was proved only for equally spaced two-mass point pulses, via Step 1 of
+Theorem~\ref{thm:sharp}. Proposition~\ref{prop:gm} maximises over fixed-mass classes
+indexed by $p$ and is not a modulus over their union.
+\end{remark}
+
+\section{Complementary boundary reconstruction}
+\begin{theorem}[Reconstruction]\label{thm:recon}
+Let $w=(a_1,\dots,a_n)$ be a train of \emph{strictly positive} point masses on $n$
+equally spaced centred slots of width $h$, with terminal data $\psi(L)=1$,
+$\psi'(L)=0$ at $L=nh$. Assume known: the centred-slot convention and the terminal
+data. Assume unknown: $n$, $h$ and the masses. From the two polynomials
+$\psi_w(0;\cdot)$ and $\psi'_w(0;\cdot)$ one recovers $n$, $h$ and the \emph{ordered}
+list of masses, by
+\[
+n=\deg\psi_w(0;\cdot),\qquad
+h=\frac{-2\,[\varepsilon^n]\psi_w(0)}{[\varepsilon^n]\psi'_w(0)},\qquad
+a_i=\frac{2\,[\varepsilon^{\,n-i+1}]\psi'_{i-1}}{[\varepsilon^{\,n-i}]\psi_i},
+\]
+where $\psi_i=\psi_{i-1}+g_i\psi'_{i-1}$ with $g_1=h/2$ and $g_i=h$ otherwise, and
+$\psi'_i=\psi'_{i-1}-\tfrac{\varepsilon a_i}{2}\psi_i$.
+\end{theorem}
+\begin{proof}
+For a configuration of $k$ point pulses with terminal data $(1,0)$, observed from a
+point at distance $y_1$ before the first of them and with subsequent separations
+$y_{l+1}-y_l$, the top Volterra moment is
+$J_k=y_1\prod_{l=1}^{k-1}(y_{l+1}-y_l)\prod a$, and the observed value has
+$\varepsilon^k$-coefficient $(-1/2)^kJ_k$.
+
+\emph{The original observation} sits a \emph{half}-gap $h/2$ before the first pulse, so
+$y_1=h/2$ and the remaining separations are $h$: the leading coefficient is
+$(-1/2)^n(h^n/2)\prod_ia_i$, nonzero by strict positivity. Its vanishing after the
+first propagation step is the condition defining $h$, and that step involves no mass.
+
+\emph{At step $i$} the recursion evaluates $\psi$ \emph{at the location of pulse $i$}.
+The pulse sitting at that very point has zero lever arm, $y_1=0$, so it contributes
+nothing at top order; only the $n-i$ pulses strictly to its right matter, and they sit
+at distances $h,2h,\dots,(n-i)h$ --- \emph{full} gaps, not a half-gap. Hence
+\[
+[\varepsilon^{\,n-i}]\psi_i=(-1/2)^{\,n-i}\,h^{\,n-i}\prod_{m>i}a_m\neq0,
+\]
+again by strict positivity, so no denominator in the recursion vanishes. The degree
+therefore drops by exactly one at each step, and the displayed cancellation conditions
+determine the masses in order.
+\end{proof}
+
+\begin{remark}
+The factor $\tfrac12$ in the original leading coefficient comes solely from the initial
+half-gap of the centred-slot convention and does \emph{not} recur at later steps; the
+two cases are verified separately (over $3\,276$ words and $18\,045$ peel steps).
+\end{remark}
+
+This is the Stieltjes continued-fraction algorithm for a discrete Krein string
+\cite{tourigny} specialised to \eqref{eq:ray}; \emph{no originality is claimed for it}.
+
+\begin{remark}
+Stress-free terminal padding is \emph{not} identifiable from Neumann terminal data
+alone: appending an empty interval beyond the last pulse changes neither $\psi$ nor
+$\psi'$ at the left boundary. The centred-slot convention, which fixes the final gap to
+$h/2$, is what removes this freedom, and it is assumed, not derived.
+\end{remark}
+
+\begin{corollary}\label{cor:sep}
+Two distinct trains cannot share both boundary polynomials. Hence on every
+endpoint-degenerate pair, $\psi'(0;\cdot)$ differs as a polynomial, and
+$\omega_{F,O_+}(0)=0$ for every target $F$ on this class.
+\end{corollary}
+
+For a half-shift pair the separation is explicit:
+$\psi'_{w_A}(0)-\psi'_{w_B}(0)=2c(d-a)$ with
+$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=M_U$, which vanishes only when $U$ is
+reversal-symmetric, in which case $w_A=w_B$. Exact identifiability says nothing about
+conditioning, and no stability claim is made; for continuous densities we cite the
+classical theory \cite{tourigny,borg,marchenko} rather than reprove it.
+
+\section{Two-window recovery}
+The complementary datum can be obtained without measuring a derivative, by moving the
+boundary instead.
+
+\begin{theorem}[Two-window identifiability]\label{thm:twowindow}
+Extend the window to the left by a known stress-free interval of length $d>0$, so that
+$f\equiv0$ on $[-d,0]$. Then $\psi$ is affine there and
+\begin{equation}\label{eq:twowin}
+\psi_f(-d;\varepsilon)=\psi_f(0;\varepsilon)-d\,\psi'_f(0;\varepsilon),
+\qquad
+\psi'_f(0;\varepsilon)=\frac{\psi_f(0;\varepsilon)-\psi_f(-d;\varepsilon)}{d}.
+\end{equation}
+Moreover the two area responses $1-\psi_f(0;\varepsilon)^2$ and
+$1-\psi_f(-d;\varepsilon)^2$ determine both boundary functions, and hence --- for a
+train of strictly positive point masses on equally spaced centred slots --- determine
+the pulse count, the spacing and the ordered masses uniquely.
+\end{theorem}
+\begin{proof}
+On $[-d,0]$ the equation is $\psi''=0$, giving \eqref{eq:twowin}. For the second claim,
+each observed response determines the square of an entire function of $\varepsilon$
+which equals $1$ at $\varepsilon=0$. If $g^2=G$ with $g$ entire and $g(0)=1$ then $g$ is
+the unique such square root, since the only alternative is $-g$, which has value $-1$ at
+$\varepsilon=0$; for point pulses $g$ is a polynomial and its coefficients are obtained
+recursively from those of $G$. So $\psi_f(0;\cdot)$ and $\psi_f(-d;\cdot)$ are
+determined, hence $\psi'_f(0;\cdot)$ by \eqref{eq:twowin}, and
+Theorem~\ref{thm:recon} finishes.
+\end{proof}
+
+This is a change of \emph{observation geometry}: the first observer is blind to certain
+source differences, and moving the boundary makes the previously invisible
+transfer-matrix entries visible. The strategy of restoring identifiability by modifying
+the system and re-measuring is classical --- Rundell and Sacks recover a string density
+by adding known masses and re-measuring the Dirichlet spectrum \cite{rundellsacks} ---
+and no originality is claimed for the strategy, only for this instance of it.
+
+Two cautions. The theorem concerns \emph{two full amplitude-indexed functions}, not two
+scalar area measurements at a single amplitude; and nothing here suggests that
+gravitational observations provide such access. Numerically, \eqref{eq:twowin}
+reconstructs the derivative as a difference quotient, so independent errors in the two
+responses are amplified by $1/d$: a short offset perturbs the geometry least and
+conditions the recovery worst. Exact identifiability is not stable reconstruction.
+
+\section{Stability under embedding}
+\begin{theorem}[Embedding obstruction]\label{thm:embed}
+Let $A$ and $B$ have equal diagonal entries and put $\Delta=A-B$. For any $P,Q$,
+\[
+(PAQ)_{22}-(PBQ)_{22}=P_{21}\Delta_{12}Q_{22}+P_{22}\Delta_{21}Q_{12}.
+\]
+\end{theorem}
+With $P=Q=I$ this vanishes, which is why an isolated substitution is invisible. For a
+half-shift pair it becomes $2(d-a)\bigl[bP_{21}Q_{22}-cP_{22}Q_{12}\bigr]$. Embedding
+the invisible core between external words leaves it invisible in only $2$ of $84$ tested
+cases.
+
+\begin{corollary}
+Equality of complete transfer matrices is compositional; equality of the endpoint entry
+alone is not. An all-orders endpoint collision is a statement about a \emph{closed}
+system, and in particular does not establish equality of the two configurations inside a
+larger one.
+\end{corollary}
+
+\section{Target-specific visibility}
+Four targets must be kept apart: the \emph{midpoint-centred} second moment
+$\mu_2=h^2\sum_iw_i(i-\tfrac{n-1}{2})^2$, about the fixed point $L/2$; the
+\emph{centroid-centred} second moment, about $\bar\lambda=M_1/M_0$; and either of these
+normalised by $M_0L^2$. They are different quantities. Within one $O_\infty$ fibre,
+however, $M_0$ and $M_1$ agree (Theorem~\ref{thm:sharp}, Step~1, and the
+$\varepsilon$-coefficient), and the two unnormalised moments differ by
+$M_0(\bar\lambda-L/2)^2$, which is then also a fibre invariant. Hence on the
+fixed-count binary class a midpoint-moment difference transfers to a
+\emph{numerically equal} centroid-moment difference, and the two have the same modulus
+while remaining distinct targets. Normalising by $M_0L^2$ divides both by the same
+fibre-constant.
+
+Under $O_\infty$ on the binary point-pulse class: $M_0$ and $M_1$ are \emph{recoverable}
+($\omega=0$); the midpoint and centroid second moments are \emph{not}, with the sharp
+modulus of Theorem~\ref{thm:sharp}; and the stress in a quarter-window is not. The
+stress in the first half-window has $\omega=0$ at every $n$ tested to $12$. That is
+\emph{proved} only on the palindromic subclass, where both halves carry $M_0/2$ and
+$M_0$ is recoverable; in general it is finite computational evidence and is not promoted
+to a theorem. In short: the complete endpoint observer determines the source's total and
+its centre exactly, and is blind to its spread and to the ordering of its internal
+activity.
+
+\section{Controlled coarse-grained predictability}
+\begin{proposition}[Homogenisation bound]\label{prop:homog}
+Let $f_\eta,\bar f\in L^1[0,L]$, let $\psi_\eta,\psi_{\bar f}$ solve \eqref{eq:ray} with
+the same terminal data, and set $G(t)=\int_0^t(f_\eta-\bar f)\,ds$, so $G(0)=0$. Suppose
+$\sup_t|G(t)|\le C\eta$, and let $P=\sup_{[0,L]}|\psi_\eta|$ and
+$P'=\sup_{[0,L]}|\psi'_\eta|$, both finite. Then
+\[
+\sup_{x\in[0,L]}\bigl|\psi_\eta(x)-\psi_{\bar f}(x)\bigr|
+\;\le\;\frac{|\varepsilon|}{2}\,L\,C\eta\,(1+P+LP')\,
+\exp\Bigl(\frac{|\varepsilon|}{2}L\|\bar f\|_1\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+With $D=\psi_\eta-\psi_{\bar f}$, subtracting the Volterra forms gives
+\[
+D(x)=-\frac{\varepsilon}{2}\int_x^L(t-x)(f_\eta-\bar f)\psi_\eta\,dt
+      -\frac{\varepsilon}{2}\int_x^L(t-x)\bar f\,D\,dt .
+\]
+Integrate the first term by parts against $dG$ with $u(t)=(t-x)\psi_\eta(t)$. Here
+$u(x)=0$, and the \emph{terminal condition} gives $u(L)=(L-x)\psi_\eta(L)=L-x$, so
+$|u(L)|\le L$ --- no bound on $P$ is needed at the endpoint. With $|u'|\le P+LP'$ and
+$|G|\le C\eta$,
+\[
+\Bigl|\int_x^L u\,dG\Bigr|\le|u(L)||G(L)|+\int_x^L|u'||G|
+\le C\eta\bigl(L+L(P+LP')\bigr)=LC\eta\,(1+P+LP'),
+\]
+so the first term is at most $\tfrac{|\varepsilon|}{2}LC\eta(1+P+LP')$ --- the stated
+constant, with no absorption step. Gr\"onwall applied to the remaining Volterra term,
+whose kernel is bounded by $L|\bar f|$, gives the exponential factor.
+\end{proof}
+
+\begin{remark}
+For a \emph{family} $\{f_\eta\}$ the conclusion is $O(\eta)$ only if $P$ and $P'$ are
+controlled \emph{uniformly} in $\eta$; the bound is otherwise pointwise in $\eta$ with
+an $\eta$-dependent constant. On the bounded class $f\le a$ with
+$|\varepsilon|LM_0<1$, Remark~\ref{rem:caustic} supplies such a uniform bound on $P$,
+and then $P'\le\tfrac{|\varepsilon|}{2}M_0P$ from the Volterra form for $\psi'$.
+\end{remark}
+
+The hypothesis is \emph{small integrated discrepancy}, which is strictly stronger than
+unrestricted weak convergence: no claim is made that every weakly convergent
+measure-valued family has uniformly convergent solutions, let alone derivatives, when
+atomic limits are allowed. Within a bounded-discrepancy family the spread of the
+response contracts while the number of admissible sources grows; over the unrestricted
+class it does not, because clumped extremes remain available. Two negative findings are
+preserved: the decay is \emph{not} a clean factor two per refinement (measured ratios
+$2.31,2.34,1.01,1.02,2.26$), and the error is \emph{not} monotone in $\varepsilon$. Only
+the $O(\eta)$ bound is claimed.
+
+The blindness of \S5--\S7 is stronger than any such limit: the responses are
+\emph{identical}, with the sources separated by $a-b$ in sup norm at every $n$. That is
+non-identifiability, not ill-conditioning.
+
+\section{Relation to Sturmian structure}
+For mechanical words of slope $\beta$, convergent parity controls the first-order
+moments, and at even index the prefix is a palindrome, which is exactly the hypothesis
+making $\psi(0)=\tfrac12\tr M$. It does \emph{not} control the second-order coefficient:
+$J_2$ is not a function of the pair (number of ones, sum of their positions), as the
+words $0000110$ and $0001001$ show. That negative result is retained; no higher-order
+arithmetic transfer is claimed.
+
+\section{Prior art and limitations}
+Classical, used as such and attributed: the reversal identity and its optical form; the
+invariance of the monodromy trace under cyclic exchange, and the Floquet discriminant
+\cite{damanik}; Cayley--Hamilton; Volterra iteration; the bathtub principle and
+rearrangement; Krein's inverse string problem and its solution by Stieltjes continued
+fractions in the discrete case \cite{tourigny}; Borg--Marchenko uniqueness
+\cite{borg,marchenko}; group-theoretic constructions of isospectral strings for
+Dirichlet data and continuous densities \cite{gottlieb}; the recovery of a string
+density by adding known masses and re-measuring \cite{rundellsacks}; and the scalar optimal-recovery
+identity, which we prove directly as Lemma~\ref{lem:cheb} rather than cite; the
+target-specific framing is that of functional observability \cite{funcobs}. Jacobson's local thermodynamic argument
+\cite{jacobson} supplies the bridge we assume.
+
+Not located in the literature reviewed: the exchange criterion \eqref{eq:crit} as a
+condition on the mixed Dirichlet--Neumann \emph{boundary value} rather than on the
+spectrum; the palindromic-block-word family in that setting; the sharp moduli of
+Theorems~\ref{thm:sharp} and~\ref{thm:cont} with matching extremisers; the
+composite-length bound \eqref{eq:compbound}; and the geometric-mean deficit identity.
+\emph{Exhaustive priority is not claimed.} The audit comprised targeted
+English-language queries and abstract-level reads of \cite{tourigny},
+\cite{gottlieb}, \cite{rundellsacks} and \cite{jacobson}, with no full-text monograph
+consultation and no citation-graph traversal; a reviewer with access to the
+inverse-spectral monograph literature could plausibly locate a closer antecedent,
+particularly for the discrete case.
+
+Limitations. Everything is conditional on the standing hypotheses of \S1. The
+block-word census covers cyclic-exchange pairs only, one alphabet, and lengths to nine;
+a complete classification of \eqref{eq:crit} is open. For odd composite $n$ the
+composite bound is a lower bound, not a proved modulus. Prime-length injectivity is a
+conjecture. We give no uniqueness theorem for continuous densities, no conditioning
+analysis, and no modulus over unions of fixed-mass classes. We claim no new result of
+gravitational physics, no derivation of Einstein's equations, no contradiction of
+Jacobson's derivation, no universal hierarchy in which geometry is slower than matter,
+and no experimental detectability. In particular an all-orders endpoint collision does
+\emph{not} establish equality of complete spacetime geometries --- by
+Theorem~\ref{thm:embed} it does not even survive embedding the window in a larger
+system.
+
+\section*{AI-assistance disclosure}
+The research questions, the governing principle, the choice of targets and all
+scientific and release judgements are the author's.
+
+\emph{ChatGPT} (OpenAI) proposed the arbitrary-power generalisation, the candidate
+formulas for the sharp discrete modulus, the continuous second-moment difference, the
+normalised constant and the optimal asymmetry, the composite-length gap
+\eqref{eq:compgap} and its optimisation, the geometric-mean deficit identity, and the
+two-window recovery identity, together with proof sketches; and it reviewed the
+compiled manuscript and produced the correction list acted on in this version.
+
+\emph{Claude} (Anthropic) verified every one of those independently in exact arithmetic;
+found that the arbitrary-power family is \emph{not} exhaustive and proved the stronger
+palindromic-block-word theorem (Lemma~\ref{lem:ray}, Theorem~\ref{thm:blockword}) that
+replaces it; supplied the four-step proof of Theorem~\ref{thm:sharp}, including the odd
+high-mass count the sketch omitted; found the prime/composite dichotomy and isolated the
+prime case as a conjecture; proved Theorems~\ref{thm:composite}, \ref{thm:recon},
+\ref{thm:twowindow} and~\ref{thm:embed}, Propositions~\ref{prop:gm},
+\ref{prop:smooth} and~\ref{prop:homog}, and the caustic-free bound of
+Remark~\ref{rem:caustic}; implemented the verification suites and the Lean files;
+conducted the prior-art audit; and drafted the manuscript. It also corrected several of
+its own earlier statements, recorded in the accompanying correction ledger.
+
+Responsibility for the content rests with the author.
+
+\section*{Reproducibility}
+All computational claims are reproduced by the three verification suites shipped with
+this paper. The counts are, and must be quoted as, separate:
+
+\begin{center}
+\small
+\begin{tabular}{lrl}
+\toprule
+suite & assertions & content \\
+\midrule
+Campaign I   & 69 & reflection identity, half-shift family, continuous profiles \\
+Campaign II  & 62 & exchange criterion, block words, sharp moduli \\
+Final audit  & 33 & composite lengths, geometric-mean deficit, two-window recovery \\
+\midrule
+\textbf{this paper} & \textbf{164} & \textbf{0 failures} \\
+\midrule
+host repository & 65 & the \emph{pre-existing} first-order results, unchanged \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The host repository's 65 checks are a separate, earlier body of work; they are
+reproduced unmodified and are \emph{not} part of the 164. All three suites are
+deterministic: the exact logs are byte-identical across two runs, and the one
+randomised element is seeded. The exact layers use the Python standard library only,
+with \texttt{fractions} arithmetic and no floating-point comparison; the continuous
+layers use closed-form piecewise-constant transfer matrices and state every claim as an
+inequality against the arithmetic floor.
+
+\paragraph{Lean coverage, precisely.} Two files, Lean~4.36.0, \textbf{no imports beyond
+the core and no mathlib}, \textbf{0} \texttt{sorry}, axioms
+\texttt{[propext, Classical.choice, Quot.sound]} (the standard classical trio;
+\texttt{Classical.choice} enters through \texttt{grind}).
+\texttt{HalfShift.lean} has 12 theorems and \texttt{SharpAmbiguity.lean} 16. Together
+they formalise: the involution $\tau$ and its action on the diagonal and off-diagonal
+entries; anti-multiplicativity of $\tau$; the exchange identity \eqref{eq:crit} and the
+criterion; the off-diagonal-ray lemma (Lemma~\ref{lem:ray}); the even and odd range
+identities of Theorem~\ref{thm:sharp} Step~3 and the inequality $4\ell(m-\ell)\le m^2$;
+the block partial-sum and first-moment identities of Theorem~\ref{thm:composite}; and
+the geometric-mean deficit of Proposition~\ref{prop:gm} in cleared polynomial form.
+
+They do \textbf{not} formalise: that $M_{22}$ is $\psi(0)$ for \eqref{eq:ray}; the
+Volterra hierarchy; Step~1 of Theorem~\ref{thm:sharp}; the rearrangement argument; the
+floor comparison; the bathtub principle; the continuous extremisers; the mollification
+argument; Theorems~\ref{thm:recon} and~\ref{thm:twowindow}; Lemma~\ref{lem:cheb}; or
+Proposition~\ref{prop:homog}. \emph{Lean verification of $2\times2$ matrix identities
+and four polynomial identities is not formal verification of general relativity, of
+inverse-string theory, or of this manuscript.}
+
+\begin{thebibliography}{99}
+\bibitem{jacobson} T.~Jacobson. \emph{Thermodynamics of spacetime: the Einstein equation
+of state.} Phys.\ Rev.\ Lett.\ \textbf{75} (1995), 1260--1263.
+\url{https://doi.org/10.1103/PhysRevLett.75.1260}
+\bibitem{tourigny} Y.~Tourigny. \emph{Continued fraction solution of Krein's inverse
+problem.} Preprint, 2011. \url{https://arxiv.org/abs/1101.2989}
+\bibitem{borg} G.~Borg. \emph{Eine Umkehrung der Sturm--Liouvilleschen
+Eigenwertaufgabe.} Acta Math.\ \textbf{78} (1946), 1--96; and the 1952 two-spectra
+uniqueness theorem.
+\bibitem{marchenko} V.~A.~Marchenko. \emph{Some questions in the theory of
+one-dimensional linear differential operators of the second order.} Trudy Moskov.\ Mat.\
+Ob\v{s}\v{c}.\ \textbf{1} (1952), 327--420.
+\bibitem{gottlieb} H.~P.~W.~Gottlieb. \emph{Isospectral strings.} Inverse Problems
+\textbf{18} (2002), 971--978. \url{https://doi.org/10.1088/0266-5611/18/4/302}
+\bibitem{rundellsacks} W.~Rundell, P.~E.~Sacks. \emph{An inverse eigenvalue problem for
+a vibrating string with two Dirichlet spectra.} SIAM J.\ Appl.\ Math.\ \textbf{73}
+(2013), 1020--1037. \url{https://doi.org/10.1137/120896426}
+\bibitem{damanik} M.~Baake, U.~Grimm, D.~Joseph. \emph{Trace maps, invariants, and
+some of their applications.} Internat.\ J.\ Modern Phys.\ B \textbf{7} (1993),
+1527--1550.
+\bibitem{magnuswinkler} W.~Magnus, S.~Winkler. \emph{Hill's Equation.} Interscience
+Tracts in Pure and Applied Mathematics 20, Wiley, 1966; Dover reprint 1979.
+\bibitem{funcobs} A.~N.~Montanari, C.~Duan, L.~A.~Aguirre, A.~E.~Motter. \emph{Functional
+observability and target state estimation in large-scale networks.} Proc.\ Natl.\ Acad.\
+Sci.\ USA \textbf{119} (2022), e2113750119.
+\url{https://doi.org/10.1073/pnas.2113750119}
+\bibitem{satblind} E.~De Jes\'us. \emph{Exact observational blind spots and the limits of
+constraint-based predictability in Boolean solution spaces}, version 1.1. Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24909194} (concept DOI
+\texttt{10.5281/zenodo.24909193}).
+\bibitem{horizonrepo} E.~De Jes\'us. \emph{Sturmian convergent parity and the two
+first-order horizon weightings.} Software and documentation, 2026.
+\url{https://github.com/innerlightr-wq/sturmian-horizon-focusing}
+\bibitem{clusterblind} E.~De Jes\'us. \emph{Confluent interpolation and cluster blind
+spots in finite-window Weil detectors.} Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23643690}
+\end{thebibliography}
+
+\end{document}
