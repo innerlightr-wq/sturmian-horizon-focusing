@@ -1,0 +1,34 @@
+DETERMINISM
+
+Two FULL passes of code/run_all.py over the final code and Lean sources, per-script logs
+compared byte for byte.  Neither pass was partial and neither result is projected: both
+SUITE lines below are copied from the completed driver output.
+
+pass F1 (out/passA/, driver log out/runF1.log):
+  TOTAL assertions: 163   pass 163   fail 0   (1441.6s)
+  SUITE: ALL PASS (163/163 expected assertions, 12/12 scripts)
+pass F2 (out/*.log,   driver log out/runF2.log):
+  TOTAL assertions: 163   pass 163   fail 0   (1376.7s)
+  SUITE: ALL PASS (163/163 expected assertions, 12/12 scripts)
+
+  ck2.log      IDENTICAL  (9431 bytes)
+  ck345.log    IDENTICAL  (9459 bytes)
+  ck5.log      IDENTICAL  (9130 bytes)
+  ck67.log     IDENTICAL  (12098 bytes)
+  ck7.log      IDENTICAL  (7771 bytes)
+  ck8.log      IDENTICAL  (11119 bytes)
+  ckN.log      IDENTICAL  (10229 bytes)
+  ckO.log      IDENTICAL  (6104 bytes)
+  ckP.log      IDENTICAL  (3304 bytes)
+  ckQ.log      IDENTICAL  (10814 bytes)
+  ckR.log      IDENTICAL  (4815 bytes)
+  ckS.log      IDENTICAL  (4313 bytes)
+
+scripts compared: 12, differing: 0
+
+All arithmetic is exact rational or mpmath at fixed precision; there is no RNG in any
+script.  No code or Lean source was modified between the two passes or after them, so
+these logs correspond exactly to the shipped sources; the fourth-review corrections were
+confined to manuscript/main.tex and docs/, and added no assertion to the suite.
+PDF byte-reproducibility is a SEPARATE and weaker matter and is not claimed:
+pdflatex embeds a timestamp.

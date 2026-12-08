@@ -1,0 +1,110 @@
+==============================================================================
+5.1  THE CLOSED FORM ON THE ALL-ZERO SEQUENCE
+==============================================================================
+   V_(0^n) = W_0^n e_2 = (P_(x,+) + T^(7n) P_(x,-)) e_2 = ((1-T^(7n))/2, (1+T^(7n))/2),
+   so at T = t, writing theta_0 = 7/10,
+       |V_1|^2 = sin^2(n theta_0 / 2) ... no: |1 - e^(i n theta_0)|^2/4 = sin^2(n theta_0/2),
+   and chi_(0^n) = |V_1|^2 - |V_2|^2 = -cos(n theta_0).  Therefore
+       S_n = 2 sqrt[1 + p^2 (1 - cos^2(n theta_0))] = 2 sqrt[1 + p^2 sin^2(n theta_0)].
+  [PASS] 5.1.1  chi_(0^n) = -cos(n theta_0) and S_n = 2 sqrt[1 + p^2 sin^2(n theta_0)]
+         n = 0..59 at 50-digit precision, against the exact Laurent evaluation
+   DIFFERENCE FORMULA.  Using A - B = (A^2 - B^2)/(A + B) and
+   sin^2((n+1)th) - sin^2(n th) = sin((2n+1)th) sin(th),
+       S_(n+1) - S_n = 4 p^2 sin(theta_0) sin((2n+1) theta_0) / (S_(n+1) + S_n).
+  [PASS] 5.1.2  the difference formula holds for n = 0..79
+
+==============================================================================
+5.2  THE THREE CONSEQUENCES
+==============================================================================
+   (1) NONZERO AT EVERY FINITE n.  The denominator is at least 4 and sin(theta_0) != 0, so
+   the difference vanishes only if sin((2n+1) theta_0) = 0, i.e. (2n+1)(7/10) = k pi for an
+   integer k, i.e. pi = 7(2n+1)/(10k), a RATIONAL number.  Since pi is irrational this is
+   impossible.  HYPOTHESIS USED: the irrationality of pi -- nothing stronger.
+   (2) INFIMUM ZERO.  The map n -> (2n+1) theta_0 mod pi is the orbit of the rotation by
+   2 theta_0 = 7/5 started at theta_0.  Its rotation number 2 theta_0 / pi = 7/(5 pi) is
+   irrational, again because pi is, so by Weyl the orbit is DENSE in [0, pi).  Hence
+   sin((2n+1) theta_0) comes arbitrarily close to 0 and
+       inf_n |S_(n+1) - S_n| = 0,
+   while every individual term is nonzero.  HYPOTHESIS USED: density of an irrational
+   rotation orbit (Weyl / Jacobi), applied to one explicit rotation number.
+   (3) delta_N -> 0.  Since 0^n is itself a prefix, delta_N <= min_(n < N)|S_(n+1) - S_n|,
+   and the right side tends to 0 by (2).  So no uniform all-length noise margin exists.
+  [PASS] 5.2.1  (1) the difference is nonzero: sin((2n+1) theta_0) != 0 for n = 0..19999, and the PROOF is that a zero would force pi = 7(2n+1)/(10k) to be rational
+         the computation is a sanity check; the proof is the one line above and holds for all n
+        n            |S_(n+1) - S_n|                 dist((2n+1)theta_0, pi Z)
+    1494         0.00011227411822318            0.001010415432
+    3269         7.2345592474249e-5             0.0007089718982
+    5044         4.5283246836372e-5             0.0004075283646
+    6819         1.0825210754312e-5             0.0001060848309
+    22233        1.8679799757038e-6             1.681095915e-5
+    126581       5.3256999489262e-7             5.219076017e-6
+  [PASS] 5.2.2  (2) the infimum is 0: an explicit sequence of n drives |S_(n+1) - S_n| toward zero
+         smallest found 5.325699949e-7 at n = 126581, from the continued-fraction convergents of pi/theta_0.  This EXHIBITS the infimum; the PROOF is the density of the irrational rotation orbit, which no finite search can establish.
+
+      N        delta_N (all words, exhaustive)      min over the all-ZERO family only
+        4    0.0008824844181412898                0.00266899278088
+        8    0.0003298460123280879                0.00266899278088
+       13    5.516353388472385e-7                 0.00266899278088
+      100    (not computed: 2^N words)            0.00167870472406
+     1000    (not computed: 2^N words)            0.000133865962865
+    20000    (not computed: 2^N words)            1.08252107543e-5
+  [PASS] 5.2.3  (3) the all-zero family alone drives delta_N down: its minimum is non-increasing in N and strictly decreases over the tested range
+         from 0.0026689928 at N = 10 to 1.0825211e-5 at N = 20000, a factor 246.55; and the continued-fraction witness of 5.2.2 reaches 5.3257e-7 at n = 126581, so delta_N < 5.3257e-7 for N > 126581.  delta_N <= all of these because 0^n is one of the prefixes.  TWO CAVEATS: delta_N itself is computed exhaustively only for N <= 13, and the N = 100/1000/20000 figures are the all-zero SUB-FAMILY minimum, an UPPER BOUND for delta_N rather than delta_N.  That delta_N -> 0 is PROVED by the irrational-rotation density argument, not by this table; I first asserted an arbitrary factor-1000 drop here, which no finite range need exhibit.
+
+==============================================================================
+5.3  THE FULL-STATE DISTANCE IS CONSTANT ALONG THE SAME FAMILY
+==============================================================================
+   With D(rho,sigma) = (1/2)||rho - sigma||_1 and both states pure,
+   D = sqrt(1 - |<psi|phi>|^2).  Now V_(0^(n+1)) = W_0 V_(0^n), and writing P_(x,+-),
+       <V|W_0|V> = q_+ + e^(i theta_0) q_-,    q_+- = |<x,+-|V_(0^n)>|^2.
+   Up to a global phase V_(0^n) = (-i sin(phi/2), cos(phi/2)) with phi = n theta_0, and
+   |<x,+-|V>|^2 = |cos(phi/2) +- i sin(phi/2)|^2 / 2 = 1/2 for BOTH signs, independently of n.
+   So <V_(0^n)|W_0|V_(0^n)> = (1 + e^(i theta_0))/2 for every n, and
+       <psi_(0^n)(p)|psi_(0^(n+1))(p)> = (1-p) + p (1 + e^(i theta_0))/2
+                                       = 1 - p/2 + (p/2) e^(i theta_0),
+   whose modulus squared is 1 - p(2-p) sin^2(theta_0/2).  Therefore
+       D(rho_(0^n), rho_(0^(n+1))) = sqrt[p(2-p)] |sin(theta_0/2)|,   INDEPENDENT of n.
+  [PASS] 5.3.1  the overlap is exactly 1 - p/2 + (p/2) exp(i theta_0), for every n
+         4 values of p x n = 0..39, at 50-digit precision
+  [PASS] 5.3.2  D(rho_(0^n), rho_(0^(n+1))) = sqrt[p(2-p)] |sin(theta_0/2)|, independent of n
+         at p = 1/2 this is 0.296958212158406
+
+   KEEP THESE TWO DISTANCES APART.  The quantity above is the distance between CONSECUTIVE
+   ALL-ZERO states, rho_(0^n) and rho_(0^(n+1)).  Campaign II's D_min was the distance
+   between the two ALTERNATIVE CONTINUATIONS rho_(u0) and rho_(u1) of a common prefix, a
+   different pair, and it used the numerical range of W_0^dagger W_1.  Neither statement
+   implies the other.
+   THE CONCLUSION.  Along the single family 0^n, the full state moves by the FIXED positive
+   amount 0.296958212158 at every step, while
+   |S_(n+1) - S_n| has infimum zero.  So arbitrarily small changes in the optimized Bell
+   score coexist with a fixed positive change in the quantum state.
+   WHY THAT IS COMPATIBLE WITH EXACT DECODING.  The decoder of Task 4 needs only that each
+   difference be NONZERO, which 5.2(1) gives for every finite n.  A noise-tolerant decoder
+   needs a positive LOWER BOUND on those differences, which 5.2(2) denies uniformly in n.
+   Exactness is a statement about the field; robustness is a statement about a margin, and
+   the margin degrades with the horizon while never reaching zero at any finite n.
+  [PASS] 5.3.3  the two statements are compatible, and the reason is the difference between 'every term nonzero' and 'the terms bounded away from zero'
+         no contradiction arises; the finite-horizon guarantee of 4.10 is exactly the quantitative form of this distinction
+
+==============================================================================
+5.4  ROBUSTNESS IN THE PULSE ANGLES
+==============================================================================
+   (a) ALL-WORD FAITHFULNESS IS NOT AN OPEN PROPERTY OF THE ANGLES.  If theta_0 = 2 pi r/s
+   with s ODD and gcd(r,s) = 1, take j = (s+1)/2; then (2j-1) theta_0 = s * 2 pi r/s * ... is
+   an integer multiple of pi, so sin^2(j theta_0) = sin^2((j-1) theta_0) and S_(0^j) =
+   S_(0^(j-1)): the decoder misreads the j-th pulse as a 1.  Such angles are DENSE, so every
+   neighbourhood of every angle contains one and the faithful set has empty interior.
+   (b) FAITHFULNESS ON A FIXED FINITE WORD SET IS STABLE.  On a finite set of words the
+   relevant separations are finitely many continuous functions of (theta_0, theta_1) that are
+   positive at the stipulated point, so they remain positive on a neighbourhood.
+   These two statements are about different quantifiers and must not be merged.
+  [PASS] 5.4.1  (a) theta_0 = 2 pi/9 lies within 0.002 of the stipulated 7/10 and BREAKS the decoder at length 5
+         |2 pi/9 - 7/10| = 0.0018683; there S_(0^5) = S_(0^4) exactly, because (2*5-1)*2 pi/9 = 9 * (2 pi/9) = 2 pi is a multiple of pi.  W_0 then has finite order and 0^9 returns the initial state.
+  [PASS] 5.4.2  and at that angle the all-zero family is genuinely periodic: S_(0^(n+9)) = S_(0^n)
+  [PASS] 5.4.3  (b) the decoder still reads every word of length <= 8 correctly after perturbing BOTH angles
+         perturbations 0.001:ok, 0.0001:ok, 1.0e-6:ok; 511 words.  This is the finite-set statement (b), NOT all-word faithfulness.
+  [PASS] 5.4.4  and the finite-set margin remains positive under that perturbation
+         smallest 0-letter separation over the 511-word set = 0.0005457692601
+
+
+  5  the instability witness and angle robustness: 12 assertions, 12 pass, 0 fail

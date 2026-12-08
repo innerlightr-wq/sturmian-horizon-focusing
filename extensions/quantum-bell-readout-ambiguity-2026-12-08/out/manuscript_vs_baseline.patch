@@ -1,0 +1,606 @@
+--- /home/elias/scratch/quantum-realizers-bell-readout-final-audit-2026-12-08/manuscript/main.tex	2026-12-08 08:56:07.100889845 -0500
++++ manuscript/main.tex	2026-12-08 14:32:52.717281884 -0500
+@@ -35,8 +35,11 @@
+ \maketitle
+ 
+ \begin{abstract}
+-We study an exactly solvable two-qubit model in which a binary pulse schedule is encoded by
+-a Laurent polynomial vector over $\Q$ and read out through an optimized CHSH functional.
++We study an exactly solvable two-qubit model in which a binary pulse schedule --- an
++isotropic exchange pulse and a local $z$-rotation --- is encoded by a Laurent polynomial
++vector over $\Q$ and read out through an optimized CHSH functional. The two letter matrices
++are the single-excitation action of those two gates, with the vacuum serving as phase
++reference.
+ Three unconditional results are established. First, the low-order response of the Bell
+ deficit records exactly two combinatorial statistics of the schedule and no others: the
+ second-order coefficient returns the number of exchange pulses, $\sum_e e^2c_e=-49n_0(w)^2$,
+@@ -58,11 +61,20 @@
+ explicitly labelled hypotheses, one of which we here reduce to its non-palindromic half. The
+ full-matrix uniqueness underlying the decoder is an instance of Haah's quantum
+ signal processing theorem; the ambiguity framework is that of one-dimensional phase retrieval.
++Two further matters are treated explicitly. We separate five notions of equality --- of
++histories, states, polynomials, evaluations and terminal scores --- and tag every
++identifiability and blindness claim with the one it concerns; the passage from a single
++terminal number to the whole polynomial uses the transcendence of $e^{i/10}$ and is available
++in exact arithmetic only. And we state as a protocol what history recovery would require: a
++known model, a reproducible preparation, a fresh ensemble per prefix, and settings optimized
++per candidate continuation, under which a Hoeffding bound gives an explicit shot budget.
++This is a schedule-recovery procedure for a reproducible preparation, not nondisturbing
++monitoring of one unknown system, and not a device-independent Bell test.
+ \end{abstract}
+ 
+ \tableofcontents
+ 
+-\section{Model, preparation, and four distinct observers}
++\section{Model, preparation, and five distinct observers}
+ \label{sec:model}
+ 
+ \subsection{The gate alphabet}
+@@ -85,6 +97,63 @@
+ \end{equation}
+ so that $t^{7}=e^{i\theta_0}$ and $t^{11}=e^{i\theta_1}$.
+ 
++The letter matrices are not postulated on the sector: they are the sector action of two
++standard two-qubit gates. Let
++\begin{equation}\label{eq:physgates}
++  U_0(\theta_0)=\exp\bigl(-i\theta_0\,S_1\!\cdot\!S_2\bigr),\quad
++  S_1\!\cdot\!S_2=\tfrac14\sum_{a\in\{x,y,z\}}\sigma_a\otimes\sigma_a,
++  \qquad
++  U_1(\theta_1)=\exp\bigl(-i\tfrac{\theta_1}{2}\,\sigma_z\otimes I\bigr),
++\end{equation}
++an isotropic (Heisenberg) exchange pulse of angle $\theta_0$ and a local $z$-rotation of the
++first qubit by $\theta_1$. Both commute with the total excitation number, so both preserve
++$\operatorname{span}\{\lvert01\rangle,\lvert10\rangle\}$ and act on the vacuum
++$\lvert00\rangle$ by a scalar.
++
++\begin{proposition}[physical origin of the alphabet]\label{prop:physgates}
++In the basis $e_1=\lvert01\rangle$, $e_2=\lvert10\rangle$, and after dividing out the scalar
++that each gate applies to $\lvert00\rangle$,
++\[
++  \frac{U_0\rvert_{\mathrm{sector}}}{\langle00\rvert U_0\lvert00\rangle}=W_0(t),
++  \qquad
++  \frac{U_1\rvert_{\mathrm{sector}}}{\langle00\rvert U_1\lvert00\rangle}=W_1(t),
++\]
++with $t=e^{i/10}$, $\theta_0=7/10$ and $\theta_1=11/10$ as in \eqref{eq:t}.
++\end{proposition}
++
++\begin{proof}
++On the sector $S_1\!\cdot\!S_2=\tfrac12\sigma_x-\tfrac14I$, while
++$S_1\!\cdot\!S_2\lvert00\rangle=\tfrac14\lvert00\rangle$. Hence $U_0$ acts on the sector by
++$e^{i\theta_0/4}\exp(-i\tfrac{\theta_0}{2}\sigma_x)$ and on the vacuum by $e^{-i\theta_0/4}$,
++so the quotient is
++$e^{i\theta_0/2}\exp(-i\tfrac{\theta_0}{2}\sigma_x)
++ =e^{-i\theta_0/2}\Px^{+}e^{i\theta_0/2}+e^{i\theta_0/2}\Px^{-}e^{i\theta_0/2}
++ =\Px^{+}+e^{i\theta_0}\Px^{-}$,
++which is $W_0(t)$ by \eqref{eq:letters}. For $U_1$, the operator $\sigma_z\otimes I$ has
++eigenvalue $+1$ on $\lvert01\rangle$ and on $\lvert00\rangle$ and $-1$ on
++$\lvert10\rangle$, so the sector action is
++$\operatorname{diag}(e^{-i\theta_1/2},e^{i\theta_1/2})$ against the vacuum factor
++$e^{-i\theta_1/2}$, and the quotient is $\operatorname{diag}(1,e^{i\theta_1})=W_1(t)$.
++\end{proof}
++
++\begin{scope}[what the vacuum normalization does and does not discard]\label{scope:gauge}
++The quotient in Proposition~\ref{prop:physgates} divides \emph{both} sector components by the
++same scalar, namely the amplitude the gate gives the vacuum. This is exactly the convention
++of \eqref{eq:state}, in which the vacuum amplitude $\sqrt{1-p}$ is real and positive; the
++vacuum is the phase reference, and the relative phase between the sector and the vacuum ---
++which is observable precisely because $p<1$ --- is untouched. What is removed is a common
++factor, not a relative one.
++\end{scope}
++
++\begin{scope}[one coupling, not two]\label{scope:onecoupling}
++The two angles are not independent: $\theta_0=7x$ and $\theta_1=11x$ with the single
++parameter $x$, so the alphabet has \emph{one} coupling scale and the ratio
++$\theta_1/\theta_0=11/7$ is fixed. Every statement below in which $x$ varies --- the
++amplitude-indexed observer \ref{O4}, and the calibration bound
++Proposition~\ref{prop:gate} --- moves both angles together along the ray $(7,11)$. Errors
++that move the two angles independently are outside the scope of those statements.
++\end{scope}
++
+ \begin{definition}[chronological convention]\label{def:chrono}
+ For a word $w=w_0w_1\cdots w_{N-1}\in\{0,1\}^N$, read \emph{chronologically} so that $w_0$ is
+ applied \emph{first}, set
+@@ -95,6 +164,12 @@
+ $0$ and $1$ letters, and $d(w)=\deg V_{w,1}$ when that is defined.
+ \end{definition}
+ 
++For words $u,v$ the convention \eqref{eq:realizer} composes as
++$M_{uv}=M_vM_u$, that is, $v$ is applied \emph{after} $u$; and $w|_j=w_0\cdots w_{j-1}$
++denotes the length-$j$ prefix, so $M_{w|_{j}}=W_{w_{j-1}}M_{w|_{j-1}}$ and prefixes grow by
++left multiplication. Concatenation of words is therefore anti-homomorphic to matrix
++multiplication, and we never write $M_{uv}=M_uM_v$.
++
+ Each letter is unitary on the unit circle, and more is true formally.
+ 
+ \begin{lemma}[formal unitarity]\label{lem:unitary}
+@@ -171,10 +246,14 @@
+ $\chi=\alpha-\beta$ gives $\alpha\beta=(1-\chi^2)/4$, whence $C^2=p^2(1-\chi^2)$.
+ \end{proof}
+ 
+-Since $S_{*}\le2\sqrt2$ with equality exactly at $p=1$, the model never exceeds Tsirelson's
++The ceiling $S_{*}=2\sqrt{1+p^2}$ is a feature of the chosen excitation weight, and must not
++be confused with the universal quantum bound. At the stipulated $p=1/2$ it equals
++$\sqrt5=2.2360679\ldots$, which is \emph{strictly below} Tsirelson's bound
++$2\sqrt2=2.8284271\ldots$; so $\sqrt5$ is a model-specific supremum and carries no
++information about Tsirelson's bound. Since $S_{*}\le2\sqrt2$ with equality exactly at $p=1$,
+ bound.
+ 
+-\subsection{Four observers, kept apart}
++\subsection{Five observers, kept apart}
+ 
+ The paper distinguishes, and never conflates:
+ \begin{enumerate}[label=(O\arabic*),leftmargin=*]
+@@ -201,6 +280,121 @@
+ the metric sense of Section~\ref{sec:stability}.
+ \end{scope}
+ 
++\subsection{Notation, and five notions of equality}
++\label{sec:notation}
++
++\begin{center}
++\begin{tabular}{@{}lll@{}}
++\toprule
++Symbol & Meaning & Fixed at \\
++\midrule
++$w=w_0\cdots w_{N-1}$ & control word; $w_0$ applied first; $0=$ exchange, $1=$ local
++  & Def.~\ref{def:chrono}\\
++$N=\lvert w\rvert$, $w|_j$ & length; the prefix $w_0\cdots w_{j-1}$ & Def.~\ref{def:chrono}\\
++$n_0(w),n_1(w)$ & number of exchange, resp.\ local, letters & Def.~\ref{def:chrono}\\
++$\mathrm{core}(w)$ & $w$ with its maximal leading and trailing runs of $1$s deleted
++  & Lem.~\ref{lem:trail}\\
++$\ell_j$ & number of local pulses strictly before the $j$th exchange pulse
++  & \S\ref{sec:fourth}\\
++$G(w)$ & $\sum_{i<j}(\ell_i-\ell_j)^2$, the ordering statistic & \eqref{eq:G}\\
++$U_0,U_1$ & the physical two-qubit gates (exchange, local $z$) & \eqref{eq:physgates}\\
++$W_0,W_1$ & their reduced single-excitation representation & \eqref{eq:letters}\\
++$M_w,V_w$ & realizer matrix $W_{w_{N-1}}\cdots W_{w_0}$ and vector $M_we_2$
++  & \eqref{eq:realizer}\\
++$T$, $x$, $t=e^{ix}$ & formal variable; common coupling; evaluation point, $x=1/10$
++  & \eqref{eq:t}\\
++$p\in[0,1]$ & excitation weight; $p=1/2$ stipulated; $p>0$ needed throughout
++  & \eqref{eq:state}\\
++$\rho_w(p)$ & the two-qubit state, with $\lvert00\rangle$ the phase reference
++  & \eqref{eq:state}\\
++$C$ & concurrence of $\rho_w(p)$; $C^2=p^2(1-\chi_w^2)$ & Prop.~\ref{prop:S}\\
++$\chi_w$ & the Bell polynomial $\sum_ec_eT^e$, self-reciprocal, $\chi_w(1)=-1$
++  & \eqref{eq:chi}\\
++$S_w(x)$, $S_{*}$ & optimized CHSH score $2\sqrt{1+p^2(1-\chi_w^2)}$; ceiling
++  $2\sqrt{1+p^2}$ & \eqref{eq:S}\\
++$\Delta_w(x)$ & squared Bell deficit $S_{*}^2-S_w^2=4p^2\chi_w^2$ & \eqref{eq:Delta}\\
++$\delta_N$ & $\min_{\lvert u\rvert\le N-1}\lvert S_{u0}-S_u\rvert$, the decoding margin
++  & Def.~\ref{def:delta}\\
++$\eta$ & absolute error in one estimated score & \eqref{eq:eta}\\
++$\epsilon$ & shift in the \emph{common} coupling $x$, moving both angles & \eqref{eq:gate}\\
++\bottomrule
++\end{tabular}
++\end{center}
++
++\begin{scope}[score conventions and the exact conversions]\label{scope:conv}
++$S_w(x)$ is the \emph{maximum over measurement settings} of the CHSH expression, normalized
++so that the local-realistic bound is $2$ and the quantum bound is $2\sqrt2$. It is a function
++of the state alone. The conversions used below are exact and are all algebraic consequences
++of \eqref{eq:S}:
++\[
++  C^2=p^2\bigl(1-\chi_w^2\bigr),\quad
++  S_w=2\sqrt{1+C^2},\quad
++  \Delta_w=S_{*}^2-S_w^2=4p^2\chi_w^2,\quad
++  S_{*}-S_w=\frac{\Delta_w}{S_{*}+S_w}.
++\]
++We use the \emph{squared} deficit $\Delta_w$ for the moment expansions, because it is a
++polynomial in $\chi_w$, and the \emph{unsquared} difference $S_{*}-S_w$ only where a
++difference of scores is what an experiment would report. The two differ by the factor
++$S_{*}+S_w\in[2+\,\cdot\,,\,2S_{*}]$ and we never silently exchange them.
++\end{scope}
++
++Five different equalities occur in this paper, and conflating any two of them would produce a
++false statement. For words $w,v$:
++\begin{center}
++\begin{tabular}{@{}llp{0.46\textwidth}@{}}
++\toprule
++ & Equality & Content \\
++\midrule
++(E5) & $w=v$ & the full ordered history \\
++(E3) & $\rho_w(p)=\rho_v(p)$ & the physical state; for $0<p<1$ equivalent to
++  $V_w(t)=V_v(t)$, since the real positive vacuum amplitude pins the global phase \\
++(E1) & $\chi_w=\chi_v$ in $\Q[T,T^{-1}]$ & formal polynomial equality \\
++(E2) & $\chi_w(t)^2=\chi_v(t)^2$ & equality after evaluation \\
++(E4) & $S_w(1/10)=S_v(1/10)$ & one terminal real number \\
++\bottomrule
++\end{tabular}
++\end{center}
++
++\begin{proposition}[the equality lattice]\label{prop:lattice}
++For $0<p<1$,
++\[
++  \text{(E5)}\implies\text{(E3)}\implies\text{(E1)}\iff\text{(E2)}\iff\text{(E4)},
++\]
++and the implication $\text{(E3)}\Rightarrow\text{(E1)}$ is \emph{strict}.
++\end{proposition}
++
++\begin{proof}
++(E5)$\Rightarrow$(E3) is trivial and (E3)$\Rightarrow$(E1) holds because $\rho_w$ determines
++$\lvert V_{w,1}(t)\rvert^2$, hence $\chi_w(t)$ by \eqref{eq:chi2V}, hence $\chi_w$ by the
++transcendence step below. (E1)$\Rightarrow$(E2) is evaluation. (E2)$\iff$(E4) is strict
++monotonicity of $r\mapsto2\sqrt{1+p^2(1-r)}$ for $p>0$. (E2)$\Rightarrow$(E1):
++$\chi_w^2-\chi_v^2$ is a Laurent polynomial over $\Q$ vanishing at $t=e^{i/10}$, which is
++transcendental by the Hermite--Lindemann theorem because $i/10$ is a nonzero algebraic
++number; hence $\chi_w^2=\chi_v^2$ identically, and $\chi_w(1)=\chi_v(1)=-1$ by
++\eqref{eq:Vat1} excludes the sign flip. Strictness: $\chi_{u1}=\chi_u$ for every $u$, whereas
++$V_{u1}(t)=\bigl(V_{u,1}(t),\,t^{11}V_{u,2}(t)\bigr)\neq V_u(t)$ whenever
++$V_{u,2}(t)\neq0$, so the states differ while the scores agree.
++\end{proof}
++
++\begin{scope}[where transcendence enters, and only there]\label{scope:transc}
++The transcendence of $e^{i/10}$ is used exactly once, in (E2)$\Rightarrow$(E1): it upgrades
++the vanishing of a rational Laurent polynomial \emph{at one point} to its vanishing
++\emph{identically}. That single step is what lets one terminal real number carry the whole
++polynomial, and hence $n_0$, $m$, $r$ and $G$. It is an external classical theorem, cited and
++not proved here, and it is used in exact arithmetic only: see
++Scope~\ref{scope:transcunstable} for why no finite-precision estimate inherits it.
++\end{scope}
++
++\begin{scope}[tagging rule]\label{scope:tag}
++Every injectivity or blindness claim below names the notion it concerns. In particular: the
++terminal observer's invariances (Theorem~\ref{thm:invariances}) and the fibre
++\eqref{eq:fibre} are statements about (E4); ``the prefix sequence determines the word''
++(Theorem~\ref{thm:decode}) is a statement about (E5); ``the state moves while the score does
++not'' (Theorem~\ref{thm:instability}) is a contrast between (E3) and (E4); and
++Hypothesis~\ref{hyp:sci} is a statement about formal equality of $V_1$, which is neither
++(E1) nor (E3).
++\end{scope}
++
+ \section{Established ingredients}
+ \label{sec:ingredients}
+ 
+@@ -520,6 +714,12 @@
+ successive prefix and each followed by the CHSH measurement optimal for that prefix's state.
+ The optimal settings differ from prefix to prefix. It is \emph{not} repeated nondisturbing
+ measurement of a single trajectory.
++
++This raises an apparent circularity: the optimal settings depend on the state, which depends
++on the very word being decoded. It is resolved by the sequential structure --- after
++$w|_{j-1}$ is known only two continuations remain, so both candidate states and both optimal
++setting choices are computable. Section~\ref{sec:operational} states this as
++Protocol~\ref{scope:protoP} and derives a finite-shot guarantee from it.
+ \end{scope}
+ 
+ \section{Finite-horizon guarantee and all-length instability}
+@@ -569,17 +769,17 @@
+ 
+ \begin{proposition}[gate-calibration tolerance]\label{prop:gate}
+ A shift $\epsilon$ in the common coupling $x$ moves every score by at most
+-$44p^2N\epsilon$. Hence correct decoding at horizon $N$ is guaranteed when
++$88p^2N\epsilon$. Hence correct decoding at horizon $N$ is guaranteed when
+ \begin{equation}\label{eq:gate}
+-  \epsilon<\frac{\delta_N}{176\,p^2N}.
++  \epsilon<\frac{\delta_N}{352\,p^2N}.
+ \end{equation}
+ \end{proposition}
+ 
+ \begin{proof}
+-$\lvert dS/d\chi\rvert=2p^2\lvert\chi\rvert/S\le p^2$ since $S\ge2$ and
++$\lvert dS/d\chi\rvert=4p^2\lvert\chi\rvert/S\le2p^2$ since $S\ge2$ and
+ $\lvert\chi\rvert\le1$; and $\lvert d\chi\rvert\le4\lvert dV_1\rvert$. Each letter has
+ $\lVert dW_k/dx\rVert\le\max(a,b)=11$, so differentiating a product of $N$ unitaries gives
+-$\lVert d\psi_w/dx\rVert\le11N$, whence $\lvert dS\rvert\le44p^2N\epsilon$. Combining with
++$\lVert d\psi_w/dx\rVert\le11N$, whence $\lvert dS\rvert\le88p^2N\epsilon$. Combining with
+ the threshold $\delta_N/2$ of Theorem~\ref{thm:guarantee} gives \eqref{eq:gate}.
+ \end{proof}
+ 
+@@ -716,6 +916,56 @@
+ the evolution with inverse gates: $M_{w^{\mathrm{rev}}}=M_w^{\mathsf T}$, not $M_w^{-1}$.
+ \end{scope}
+ 
++\begin{proposition}[exactly which local pulses are invisible, and to whom]\label{prop:which}
++Let $c=\mathrm{core}(w)$.
++\begin{enumerate}[label=(\roman*),leftmargin=*]
++\item $\chi_w=\chi_c$, so the maximal leading and trailing \emph{runs} of local pulses are
++  invisible to \ref{O2} and to \ref{O4}.
++\item Every \emph{internal} local pulse is visible to \ref{O4}: deleting one changes
++  $\chi$. We verify this exhaustively for every internal local pulse of every core of
++  length at most $12$.
++\item Placement alone is visible: $01000$ and $00100$ have the same letter counts and are
++  not reverses of one another, yet $\chi$ differs: their accumulated local-pulse counts at
++  the exchange locations are $(0,1,1,1)$ and $(0,0,1,1)$, giving $G=3$ and $G=4$.
++\item All local pulses, internal or not, are visible to \ref{O1} and to \ref{O3}: appending
++  a local pulse maps $V_u(t)$ to $\bigl(V_{u,1}(t),t^{11}V_{u,2}(t)\bigr)$, which differs
++  whenever $V_{u,2}(t)\neq0$, and Theorem~\ref{thm:decode} recovers the word.
++\end{enumerate}
++\end{proposition}
++
++\begin{scope}[phrases we do not use]\label{scope:phrases}
++Four formulations are available and wrong, and we avoid all four.
++\begin{itemize}[leftmargin=*]
++\item ``\emph{The local pulses are invisible}.'' False: only the leading and trailing runs
++  are, by Proposition~\ref{prop:which}(ii).
++\item ``\emph{The terminal score sees only the letter counts}.'' False, by
++  Proposition~\ref{prop:which}(iii); it also sees $G$ and the internal run count.
++\item ``\emph{The direction of time is erased}.'' Reversal of the pulse order is invariance
++  under $M_w\mapsto M_w^{\mathsf T}$, a relabelling of a fixed schedule. Physical time
++  reversal is $M_w\mapsto M_w^{-1}$, which is a different map and is \emph{not} a symmetry
++  of $\chi$. The invariance concerns the order in which a list of pulses is written, not the
++  arrow of time.
++\item ``\emph{Trimming and reversal are all the collisions}'' and ``\emph{the
++  classification is complete}.'' These are the content of \eqref{eq:fibre}, which is
++  \emph{conditional} on Hypotheses~\ref{hyp:rsf} and~\ref{hyp:sci}. Unconditionally we have
++  only the $\Leftarrow$ direction. We say ``every collision we have found is of this form,
++  exhaustively up to core length $11$'', which is a different and weaker statement.
++\end{itemize}
++\end{scope}
++
++\begin{scope}[a negative finding we preserve]\label{scope:sturmian}
++An earlier exploration asked whether schedules of a distinguished combinatorial type
++(mechanical, i.e.\ Sturmian, words) are confined to a special region of the Bell statistics.
++The apparent separation was an \emph{artefact} of a defective random-word generator which
++reseeded on each draw and therefore emitted constant words, so the comparison class was
++$0^N$ and $1^N$ rather than random schedules. On correction the effect disappeared. We
++record the finding as negative, make no claim that such schedules are physically
++distinguished, and do not reintroduce the rejected claim. What does survive is purely
++combinatorial and is not asserted as a physical statement: palindromic cores have singleton
++fibres under \eqref{eq:fibre}, and mechanical words have palindromic prefixes at an
++unbounded set of lengths --- a classical fact about words, cited and not proved here.
++\end{scope}
++
+ \subsection{Two hypotheses, verbatim}
+ 
+ \begin{hypothesis}[H-RSF]\label{hyp:rsf}
+@@ -782,6 +1032,42 @@
+ equality of $V_1$ into equality of cores.
+ \end{proof}
+ 
++\subsection{Dependency map}
++
++Hypotheses~\ref{hyp:rsf} and~\ref{hyp:sci} are used in exactly one place, and nothing else in
++the paper rests on them.
++
++\begin{center}
++\begin{tabular}{@{}llc@{}}
++\toprule
++Result & Depends on & Hypothesis-free? \\
++\midrule
++Theorem~\ref{thm:second} (second moment) & \eqref{eq:norm}, \eqref{eq:Vat1} & yes \\
++Theorem~\ref{thm:fourth} (fourth moment) & path expansion, self-reciprocity & yes \\
++Corollary~\ref{cor:response} (Bell response) & Theorems \ref{thm:second}, \ref{thm:fourth}
++  & yes \\
++Theorem~\ref{thm:decode} (prefix decoder) & $\chi_{u1}=\chi_u$, $\chi_{u0}\neq\chi_u$
++  & yes \\
++Proposition~\ref{prop:deltapos}, Thm~\ref{thm:guarantee} & finiteness; Thm~\ref{thm:decode}
++  & yes \\
++Proposition~\ref{prop:gate} (calibration) & norm estimates & yes \\
++Theorem~\ref{thm:instability} (instability) & the family $0^n$; irrationality of $\theta_0/\pi$
++  & yes \\
++Proposition~\ref{prop:lattice} (lattice) & transcendence of $e^{i/10}$ & yes \\
++Proposition~\ref{prop:targets} (targets) & \cite{Horodecki1995,VerstraeteWolf} & yes \\
++Proposition~\ref{prop:shots} (finite shots) & Hoeffding; \ref{P1}--\ref{P4} & yes \\
++Theorem~\ref{thm:invariances} (invariances) & Lemmas \ref{lem:trail}, \ref{lem:rev} & yes \\
++\midrule
++\eqref{eq:fibre} $\Leftarrow$ & Lemmas \ref{lem:trail}, \ref{lem:rev} & yes \\
++\eqref{eq:fibre} $\Rightarrow$ & Hyp.~\ref{hyp:rsf} \emph{and} Hyp.~\ref{hyp:sci} & \textbf{no} \\
++\bottomrule
++\end{tabular}
++\end{center}
++
++So the moment hierarchy, the decoder, the error guarantee, the calibration bound, the
++instability witness, the equality lattice and the completeness statement are all
++unconditional; only the forward direction of the fibre classification is not.
++
+ \subsection{Progress, and what remains}
+ 
+ \begin{proposition}[the palindromic half is a theorem]\label{prop:palhalf}
+@@ -819,6 +1105,146 @@
+ even though they are over $\C$.
+ \end{remark}
+ 
++\section{Target-relative completeness}
++\label{sec:complete}
++
++An observable can be complete for one target and badly incomplete for another. The terminal
++score is a case in point, and saying ``the score loses information'' without naming a target
++is not a statement.
++
++\begin{proposition}[what the terminal score settles exactly]\label{prop:targets}
++For the pure state \eqref{eq:state} with concurrence $C$, the optimized score
++$B_{\max}=2\sqrt{1+C^2}$ determines
++\[
++  C^2=\frac{B_{\max}^2}{4}-1,
++  \qquad
++  \lambda_{\pm}=\frac{1\pm\sqrt{1-C^2}}{2}
++  =\frac{1\pm\sqrt{2-B_{\max}^2/4}}{2},
++\]
++where $\lambda_{\pm}$ are the Schmidt coefficients, i.e.\ the eigenvalues of either reduced
++one-qubit state. Hence it determines the concurrence, the Schmidt spectrum, and every
++function of them, including the entanglement entropy.
++\end{proposition}
++
++\begin{proof}
++$C^2=4\det\rho_A$ and $\operatorname{tr}\rho_A=1$ give the stated eigenvalues; the first
++relation inverts \eqref{eq:S}.
++\end{proof}
++
++Both relations are classical and neither is claimed here: $B_{\max}=2\sqrt{1+C^2}$ for pure
++states is the Horodecki criterion \cite{Horodecki1995} specialized to pure states, and
++the $\lambda_{\pm}$ expression is the pure-state specialization in the proof of Theorem~1 of
++Verstraete and Wolf \cite{VerstraeteWolf}. They are recorded here only to make the
++completeness statement precise.
++
++\begin{center}
++\begin{tabular}{@{}lll@{}}
++\toprule
++Target & Determined by the terminal score? & Notion \\
++\midrule
++concurrence $C$ & yes, exactly & (E4)\\
++Schmidt spectrum, entanglement entropy & yes, exactly & (E4)\\
++the Bell polynomial $\chi_w$, hence $n_0,m,r,G$ & yes, by transcendence & (E4)$\Rightarrow$(E1)\\
++the full state $\rho_w(p)$ & no & (E3)\\
++the final control word $w$ & no & (E5)\\
++the ordered history as a sequence & no & (E5)\\
++\bottomrule
++\end{tabular}
++\end{center}
++
++\begin{scope}[the limits of Proposition~\ref{prop:targets}]\label{scope:targets}
++Proposition~\ref{prop:targets} is a statement about \emph{pure} two-qubit states and about the
++\emph{optimized} CHSH value. For mixed states the first relation becomes
++$B_{\max}=2\sqrt{M(\rho)}$ with $M$ the sum of the two largest eigenvalues of
++$T^{\mathsf T}T$, which is not a function of the concurrence alone, and the Schmidt spectrum
++is not defined at all. We do not extend any conclusion of this paper to mixed states.
++\end{scope}
++
++\section{What history recovery means experimentally}
++\label{sec:operational}
++
++Theorem~\ref{thm:decode} is an exact statement about a sequence of numbers computed from
++states. Turning it into a procedure requires assumptions, and they are strong enough that
++they must be stated as a protocol rather than left implicit.
++
++\begin{scope}[protocol P]\label{scope:protoP}
++\begin{enumerate}[label=(P\arabic*),leftmargin=*]
++\item\label{P1} The model is \emph{known}: the weight $p$, both pulse angles, the alphabet
++  \eqref{eq:physgates} and the chronological convention of Definition~\ref{def:chrono}.
++\item\label{P2} The preparation is \emph{reproducible}: for each $j\le N$ one can prepare
++  independent copies of $\rho_{w|_j}(p)$ on demand. Each prefix is measured on its own
++  freshly prepared ensemble.
++\item\label{P3} Decoding is \emph{sequential}: having determined $w|_{j-1}$, the only two
++  candidates for $w|_j$ are $w|_{j-1}0$ and $w|_{j-1}1$, so both candidate states, and the
++  CHSH settings that maximize the expression for each, are computable.
++\item\label{P4} For each prefix the four correlators are each estimated from $m$ independent
++  shots, and $\widehat S$ is the corresponding combination.
++\end{enumerate}
++\end{scope}
++
++\begin{scope}[what this is not]\label{scope:notmonitoring}
++Protocol~\ref{scope:protoP} is \emph{not} continuous nondisturbing monitoring of one
++unknown evolving system. Measurement destroys the state, so every prefix needs its own
++ensemble; the total number of preparations grows with the horizon. The protocol recovers the
++\emph{control schedule} of a \emph{reproducible} preparation whose model is known. It does
++not read a history off a single unknown system, and nothing here circumvents the
++no-cloning theorem or the destructive nature of projective measurement.
++
++It is also \emph{not} a device-independent Bell test. By \ref{P1} and \ref{P3} the settings
++are computed from the model, so $\widehat S$ estimates a model-dependent score. A certified
++Bell test would require settings chosen without reference to the state and a loophole-free
++arrangement; neither is claimed, and no conclusion here depends on one.
++\end{scope}
++
++\begin{scope}[three roles the settings could play]\label{scope:settings}
++We distinguish: settings \emph{fixed} in advance, independent of the word --- then the
++measured quantity is not $S_w$ and Theorem~\ref{thm:decode} does not apply as stated;
++settings \emph{optimized} per candidate state, which is \ref{P3} and is what the theorem
++needs; and settings varied to perform \emph{tomography}, which would determine $\rho_w$
++outright and make the score superfluous. Only the middle case is the subject of this section.
++\end{scope}
++
++\begin{proposition}[a finite-shot guarantee under protocol P]\label{prop:shots}
++Assume \ref{P1}--\ref{P4} and fix a horizon $N$ and a failure probability $\delta\in(0,1)$.
++If
++\begin{equation}\label{eq:shots}
++  m\ \ge\ \frac{800}{\delta_N^{2}}\,\log\frac{8N}{\delta},
++\end{equation}
++then with probability at least $1-\delta$ the decoder of Theorem~\ref{thm:decode} returns $w$
++correctly for every word of length at most $N$. The total number of shots is $4Nm$.
++\end{proposition}
++
++\begin{proof}
++Each correlator is an average of $m$ independent $\pm1$ variables, so Hoeffding's inequality
++gives $\Pr\bigl(\lvert\widehat E-E\rvert\ge s\bigr)\le2e^{-ms^2/2}$. A union bound over the
++four correlators and the $N$ prefixes bounds the probability that any deviation exceeds $s$
++by $8Ne^{-ms^2/2}$. On the complementary event
++$\lvert\widehat S-S\rvert\le4s$. Take $s=\delta_N/20$, so that $\eta=4s=\delta_N/5<\delta_N/4$
++and Theorem~\ref{thm:guarantee} applies; then $8Ne^{-ms^2/2}\le\delta$ is exactly
++\eqref{eq:shots}.
++\end{proof}
++
++\begin{scope}[how weak this guarantee is]\label{scope:shotscope}
++Proposition~\ref{prop:shots} is a \emph{sufficient} concentration bound, not an optimal one,
++and it inherits every limitation of $\delta_N$. Since $\delta_N\to0$ by
++Theorem~\ref{thm:instability}, the shot budget \eqref{eq:shots} is \emph{not} uniformly
++bounded in the horizon: it grows at least like $\delta_N^{-2}$, and no choice of $m$ works for
++all $N$. At the exhaustively computed $\delta_{13}=5.5163534\times10^{-7}$ and $\delta=10^{-2}$
++the bound already asks for $m\ge2.4\times10^{16}$ shots per correlator per prefix. The
++numbers are reported to show the shape of the obstruction, not to propose an experiment.
++\end{scope}
++
++\begin{scope}[finite precision does not inherit transcendence]\label{scope:transcunstable}
++The step (E2)$\Rightarrow$(E1) of Proposition~\ref{prop:lattice} is exact-arithmetic only.
++A measured score is a real number with error bars, and \emph{every} interval of positive
++length contains the evaluation of infinitely many distinct rational Laurent polynomials. So
++the observer \ref{O5} does not determine $\chi_w$, however small the error, and the passage
++from one number to the whole polynomial must never be quoted as an experimental conclusion.
++What survives at finite precision is the \emph{thresholded} statement
++Theorem~\ref{thm:guarantee}, which is why the decoder and not the moment hierarchy is the
++part of this paper with an error guarantee.
++\end{scope}
++
+ \section{Operational interpretation, attribution, open questions}
+ \label{sec:interp}
+ 
+@@ -865,15 +1291,49 @@
+ 
+ \subsection{Attribution}
+ 
+-Haah's Theorem~2 \cite{Haah2019} supplies the full-matrix factorization uniqueness and the
+-leading-coefficient recovery that the vector decoder uses; those are instances, not new.
+-Beinert--Plonka \cite{BeinertPlonka} supply the trivial-ambiguity classification --- shift,
+-reflection with conjugation, rotation --- which is exactly our monomial shift, reversal and
+-sign, and the complex count up to $2^{N-2}$; Edidin \cite{Edidin} gives the geometric form.
+-The score formula \eqref{eq:S} is the Horodecki criterion \cite{Horodecki1995} specialized to a
+-pure state. Hermite--Lindemann, the irrationality of $\pi$ and Weyl's density theorem are
+-quoted. ``Not located in the literature reviewed'' is not evidence of originality and is not
+-used as such anywhere.
++Attribution is given at the level of the individual theorem used, not of the paper cited.
++
++\begin{center}
++\begin{tabular}{@{}llp{0.38\textwidth}@{}}
++\toprule
++Used here & External source & Exactly what is borrowed \\
++\midrule
++full-matrix uniqueness; recovery of the
++  projectors & Haah \cite{Haah2019}, Thm.~2 & unique product decomposition of
++  $SU(2)$-valued Laurent polynomials, and $P_n=C_n^{\dagger}C_n/\Tr(C_n^{\dagger}C_n)$ from
++  the leading coefficient; our $W_j$ are the case
++  $E_P(z)=zP+z^{-1}(I-P)$ with $m_0=7$, $m_1=11$ \\
++\eqref{eq:S} & Horodecki--Horodecki--Horodecki \cite{Horodecki1995} & the CHSH criterion
++  $2\sqrt{M(\rho)}$, specialized to a pure state \\
++$\lambda_{\pm}$ in Prop.~\ref{prop:targets} & Verstraete--Wolf \cite{VerstraeteWolf},
++  proof of Thm.~1 & $\beta=\sqrt{1+C^2}$ for pure states and the Schmidt probabilities
++  $[1\pm\sqrt{1-C^2}]/2$ \\
++ambiguity framework & Beinert--Plonka \cite{BeinertPlonka}, Prop.~2.1, Cor.~3.5 & the
++  trivial ambiguities (shift, reflection with conjugation, rotation) and the count up to
++  $2^{N-2}$; the unit-circle criterion, which does \emph{not} apply here
++  (Remark~\ref{rem:Qbuys}) \\
++geometric form of the ambiguity & Edidin \cite{Edidin} & the variety of spectral factors \\
++(E2)$\Rightarrow$(E1) & Hermite--Lindemann & $e^{\alpha}$ is transcendental for algebraic
++  $\alpha\neq0$ \\
++$\delta_N\to0$ & irrationality of $\pi$; Weyl & nonvanishing of
++  $\sin\bigl((2n+1)\theta_0\bigr)$, and density of the orbit of an irrational rotation \\
++Prop.~\ref{prop:shots} & Hoeffding & the concentration inequality for bounded i.i.d.\ means \\
++palindromic prefixes of mechanical words & combinatorics on words & de Luca's iterated
++  palindromic closure; used only in Scope~\ref{scope:sturmian} and not asserted as physics \\
++\bottomrule
++\end{tabular}
++\end{center}
++
++What is claimed as new here is the arithmetic of this particular alphabet: the two moment
++identities and their combinatorial right-hand sides, the prefix decoder with its margin and
++calibration bounds, the instability witness separating score motion from state motion, the
++equality lattice, and the conditional fibre classification. ``Not located in the literature
++reviewed'' is not evidence of originality and is not used as such anywhere.
++
++In every case the borrowed statement is used as a black box: we verify that our objects
++satisfy its hypotheses, and we prove none of it. In particular the correspondence to Haah's
++setting is $W_j(z^2)=z^{m_j}E_{P_{j,-}}(z)^{m_j}$, so our alphabet is a two-letter
++specialization of his $E_n$ and the uniqueness we invoke is his, not ours.
+ 
+ \subsection{Scope}
+ 
+@@ -922,6 +1382,10 @@
+ \bibitem{Horodecki1995} R.~Horodecki, P.~Horodecki and M.~Horodecki, \emph{Violating Bell
+ inequality by mixed spin-$\tfrac12$ states: necessary and sufficient condition}, Phys.\
+ Lett.\ A \textbf{200} (1995), 340--344. \texttt{doi:10.1016/0375-9601(95)00214-N}.
++
++\bibitem{VerstraeteWolf} F.~Verstraete and M.~M.~Wolf, \emph{Entanglement versus
++Bell violations and their behaviour under local filtering operations}, Phys.\ Rev.\ Lett.\
++\textbf{89} (2002) 170401; arXiv:quant-ph/0112012.
+ \end{thebibliography}
+ 
+ \end{document}

@@ -1,0 +1,114 @@
+==============================================================================
+N1  THE PHYSICAL TWO-QUBIT GATES AND THEIR SECTOR REPRESENTATION
+==============================================================================
+   The manuscript defines the letter matrices directly on the single-excitation sector.
+   For a paper about a CONTROLLED TWO-QUBIT MODEL the physical gates should be named, and
+   the correspondence proved.  The gates are
+       U_0(theta_0) = exp(-i theta_0 S_1 . S_2),        S_1.S_2 = (1/4) sum_a sigma_a (x) sigma_a
+       U_1(theta_1) = exp(-i (theta_1/2) sigma_z (x) I),
+   i.e. a HEISENBERG EXCHANGE pulse and a LOCAL z-ROTATION on the first qubit.  Both are
+   block diagonal with respect to the excitation number, so both preserve the sector
+   span{|01>, |10>} and act on |00> by a scalar.
+   CLAIM.  In the basis e_1 = |01>, e_2 = |10>, after dividing out the phase each gate
+   applies to the vacuum |00> --- which is the correct normalization, because the state
+   \eqref{eq:state} is written with a REAL POSITIVE vacuum amplitude --- the sector actions
+   are exactly W_0(t) and W_1(t) of \eqref{eq:letters}.
+  [PASS] N1.1  S_1.S_2 is block diagonal: it preserves span{|01>,|10>} and fixes |00>, |11>
+         so the excitation number is conserved and the sector is invariant
+  [PASS] N1.2  on the sector, S_1.S_2 = sigma_x/2 - I/4
+         computed block = [[-1/4, 1/2], [1/2, -1/4]]
+  [PASS] N1.3  and S_1.S_2 |00> = (1/4)|00>, so U_0 multiplies the vacuum by exp(-i theta_0/4)
+  [PASS] N1.4  *** vacuum-normalized sector action of U_0 equals W_0(t) = P_(x,+) + t^7 P_(x,-) ***
+         vacuum phase divided out: exp(-7*I/40) = exp(-i theta_0/4); the quotient is exp(i theta_0/2) exp(-i (theta_0/2) sigma_x) = P_(x,+) + exp(i theta_0) P_(x,-)
+  [PASS] N1.5  *** vacuum-normalized sector action of U_1 equals W_1(t) = diag(1, t^11) ***
+         vacuum phase exp(-11*I/20) = exp(-i theta_1/2); the quotient is diag(1, exp(i theta_1))
+  [PASS] N1.6  and the exponents are exactly the angle encoding: t^7 = exp(i theta_0) and t^11 = exp(i theta_1) for t = exp(i/10), theta_0 = 7/10, theta_1 = 11/10
+  [PASS] N1.7  the vacuum normalization is NOT a discarded global phase of the full state: it is divided out of BOTH components, so the relative phase the vacuum reference makes observable is preserved
+         dividing the whole 4-vector by the vacuum amplitude's phase leaves the state's physical equivalence class unchanged while fixing the real-positive convention of eq:state; the sector-to-vacuum RELATIVE phase, which p > 0 makes observable, is untouched
+
+==============================================================================
+N2  TARGET-RELATIVE COMPLETENESS: WHAT THE FINAL STATISTIC DETERMINES
+==============================================================================
+   For the pure state eq:state, with C the concurrence and local CHSH bound 2,
+       B_max = 2 sqrt(1 + C^2),      lambda_+- = [1 +- sqrt(1 - C^2)]/2,
+   the lambda being the Schmidt probabilities (= eigenvalues of the reduced state).  Both
+   relations are CLASSICAL -- Horodecki for the first, and Verstraete-Wolf for the pure-state
+   specialization together with the Schmidt spectrum in terms of C.  Neither is new here.
+  [PASS] N2.1  C^2 = 4 det rho_A and tr rho_A = 1, so the eigenvalues are [1 +- sqrt(1-C^2)]/2
+         the vacuum amplitude cancels from det rho_A, leaving exactly the concurrence
+  [PASS] N2.2  and C^2 = B_max^2/4 - 1, so lambda_+- = [1 +- sqrt(2 - B_max^2/4)]/2
+
+      TARGET                               determined by the FINAL statistic B_max?
+      concurrence C                        YES  (C^2 = B_max^2/4 - 1)
+      Schmidt spectrum / entanglement      YES  (lambda_+- above; hence also the entropy)
+      full quantum state rho_w(p)          NO   (local bases and phases are not fixed)
+      final control word w                 NO   (invariances below)
+      ordered history of controls          NO   (strictly more than the word)
+  [PASS] N2.3  the final statistic does NOT determine the word: chi_(u1) = chi_u identically, and chi_(rev core) = chi_core, so distinct words share B_max
+         so an observable can be COMPLETE for the Schmidt spectrum and INCOMPLETE for the preparing word -- the target-relative statement
+  [PASS] N2.4  the restrictions are necessary: these relations are for PURE two-qubit states and the OPTIMIZED CHSH value, at state level, and do NOT extend unchanged to mixed states
+         for mixed states B_max = 2 sqrt(M(rho)) with M the sum of the two largest eigenvalues of T^T T, and the Schmidt spectrum is not even defined; no OU theorem is imported anywhere
+
+==============================================================================
+N3  WHICH PULSES ARE INVISIBLE TO THE TERMINAL OBSERVER
+==============================================================================
+   It would be WRONG to say that the 1-pulses are invisible to the terminal observer.
+   Exactly the LEADING and TRAILING 1-runs are invisible; every INTERNAL 1-pulse is
+   visible.  Precisely, with core(w) the word obtained by deleting the maximal leading
+   and trailing runs of 1s:
+       (a)  chi_w depends only on core(w), so the leading and trailing 1-runs are
+            invisible to EVERY observer that sees only chi (hence to O2 and O4);
+       (b)  deleting an internal 1-pulse CHANGES chi, so internal 1-pulses are visible
+            to O4, and generically to O2;
+       (c)  but all of them are visible to O1 and O3, which see the state and the
+            history: invisibility is observer-relative and must be stated that way.
+  [PASS] N3.1  (a) chi_w = chi_(core w) for every word of length <= 12: the leading and trailing 1-runs are invisible to chi
+         8191 words, exhaustive
+  [PASS] N3.2  (b) deleting an INTERNAL 1-pulse always changes chi: verified for every internal 1 of every core of length <= 12
+         28779 deletions tested, 0 left chi unchanged
+  [PASS] N3.3  and PLACEMENT alone is visible: 01000 and 00100 have identical letter counts (n_0 = 4, n_1 = 1) and are not reverses of one another, yet their chi differ
+         so 'the final score sees only the letter counts' is also false
+  [PASS] N3.4  the ordering statistic G is what the fourth moment adds: G separates placements with equal letter counts
+         G(01000) = 3, G(00100) = 4: the squared dispersion of the accumulated 1-pulse counts at the exchange locations
+  [PASS] N3.5  the two moments are NOT a complete invariant, and the manuscript must not say they are: 0000110 and 0001010 share (n_0, n_1, G) yet have different chi
+         both have (n_0,n_1,G) = (5, 2, 16), and neither is the reverse of the other
+
+==============================================================================
+N4  A FINITE-SHOT DECODING GUARANTEE
+==============================================================================
+   PROTOCOL P, stated in full, since the guarantee is meaningless without it.
+     (P1) The model parameters -- p, both angles, the chronological convention -- are KNOWN.
+     (P2) The preparation and the control sequence are REPRODUCIBLE: for each j independent
+          copies of rho_(w|_j)(p) can be prepared on demand.  Each prefix is measured on its
+          OWN freshly prepared ensemble; nothing is monitored continuously and no state is
+          reused after measurement.
+     (P3) Decoding is SEQUENTIAL.  Having determined w|_(j-1), the only two candidates for
+          w|_j are w|_(j-1)0 and w|_(j-1)1, both fully known; so the CHSH settings that
+          maximise the expression for each candidate state are COMPUTABLE.  This is what
+          resolves the circularity: the 'optimized' score needs optimal settings, which
+          depend on the unknown word, but at each step only two candidates remain.
+     (P4) For the realised prefix the four correlators E_(ab) are each estimated from m
+          independent shots, and Shat = Ehat_11 + Ehat_12 + Ehat_21 - Ehat_22.
+   PROPOSITION.  Under (P1)-(P4), for any horizon N and any failure probability delta, if
+       m >= (800/delta_N^2) * log(8N/delta)
+   then the decoder returns w correctly for every word of length at most N, with probability
+   at least 1 - delta.  The total number of shots is 4Nm.
+   PROOF.  Each correlator is a mean of m i.i.d. +-1 variables, so Hoeffding gives
+   P(|Ehat - E| >= s) <= 2 exp(-m s^2/2).  Over 4 correlators and N prefixes, a union bound
+   gives failure probability at most 8N exp(-m s^2/2).  Since
+   |Shat - S| <= sum of the four deviations <= 4s, choosing s = eta/4 with eta = delta_N/5
+   (so eta < delta_N/4 strictly) yields the stated m, and the deterministic guarantee
+   eta < delta_N/4 then decodes correctly.                                            QED
+  [PASS] N4.1  Hoeffding bookkeeping: 8N exp(-m s^2/2) <= delta with s = eta/4 and eta = delta_N/5 gives m >= (800/delta_N^2) log(8N/delta)
+         s = eta/4 = delta_N/20, so s^2/2 = delta_N^2/800
+  [PASS] N4.2  and 4s = eta, so |Shat - S| <= eta: the four deviations add
+         |Shat - S| = |sum of four (Ehat - E)| <= sum |Ehat - E| <= 4s
+      N = 13, delta = 0.01:  delta_N = 5.5163534e-7,  m >= 2.43168e+16 shots per correlator per prefix,  total 4Nm = 1.26448e+18
+      N = 13, delta = 0.001:  delta_N = 5.5163534e-7,  m >= 3.03703e+16 shots per correlator per prefix,  total 4Nm = 1.57925e+18
+  [PASS] N4.3  a concrete budget at the manuscript's own exhaustive delta_13
+         delta_13 = 5.516353388e-7 (exhaustive over all prefixes of length < 13); the budget grows like delta_N^(-2), and since delta_N -> 0 the shot cost is NOT uniformly bounded in the horizon -- the same limitation the instability theorem states
+  [PASS] N4.4  SCOPE.  This is a sufficient concentration bound under a FULLY SPECIFIED protocol. No optimality is claimed, and no claim is made that the procedure is a device-independent Bell test: it estimates a model-dependent score with settings computed FROM the model.
+         (P1)-(P3) are strong assumptions and are stated as such; without (P3) the optimal settings are not available and the 'optimized' score is not the measured quantity
+
+
+  N  gates, targets, visibility, and finite-shot decoding: 20 assertions, 20 pass, 0 fail

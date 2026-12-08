@@ -1,0 +1,117 @@
+==============================================================================
+3  TRANSLATING THE COEFFICIENTS INTO THE BELL RESPONSE
+==============================================================================
+   CONVENTIONS, fixed once.  In the single-excitation basis (|01>,|10>),
+       W_0(T) = P_(x,+) + T^7 P_(x,-),   W_1(T) = P_(z,+) + T^11 P_(z,-) = diag(1,T^11),
+       t = exp(i/10),   e_2 = (0,1)^T,
+       V_w(T) = W_(w_(N-1))(T) ... W_(w_0)(T) e_2        [CHRONOLOGICAL: w_0 acts FIRST]
+       |psi_w(p)> = sqrt(1-p)|00> + sqrt p [V_(w,1)(t)|01> + V_(w,2)(t)|10>]
+       chi_w(T)   = V_(w,1)(T)V_(w,1)(1/T) - V_(w,2)(T)V_(w,2)(1/T) = sum_e c_e T^e
+       S_w(x)     = 2 sqrt[1 + p^2(1 - chi_w(e^(ix))^2)],   S_* = 2 sqrt(1+p^2)
+       Delta_w(x) = S_*^2 - S_w(x)^2 = 4 p^2 chi_w(e^(ix))^2.
+   S_w is the OPTIMIZED CHSH score COMPUTED FROM THE STATE VECTOR -- not a measured value.
+   The Horodecki criterion for a pure two-qubit state gives max CHSH = 2 sqrt(1 + C^2) with
+   C the concurrence; here C = 2p|V_1 V_2| and |V_1|^2 + |V_2|^2 = 1, so
+   C^2 = 4p^2 |V_1|^2|V_2|^2 = p^2(1 - chi^2), which is where S_w comes from.
+  [PASS] 3.0  the chi route and the Horodecki/concurrence route give the same S_w
+         1533 (word, p) pairs at 40-digit precision; C = 2p|V_1 V_2| and p^2(1-chi^2) = 4p^2|V_1|^2|V_2|^2
+  [PASS] 3.0b  the normalisation |V_1|^2 + |V_2|^2 = 1 holds formally, so |psi_w(p)> is a unit vector for every word
+         verified as an identity in Q[T,1/T], not numerically
+
+    word     n_0   G     Delta''(0) numeric        -392 p^2 n_0^2      Delta^(4)(0) numeric      32p^2a^4n^4+96p^2a^2b^2G
+    0          1    0                  -98.0               -98.0          19207.9999373                  19208.0
+    010        2    1                 -392.0              -392.0          449623.987132                 449624.0
+    001        2    0                 -392.0              -392.0          307327.995984                 307328.0
+    01010      3    6                 -882.0              -882.0          2409623.83327                2409624.0
+    1101001    3    2                 -882.0              -882.0          1840439.91564                1840440.0
+    1          0    0                    0.0                 0.0                    0.0                      0.0
+    (empty)    0    0                    0.0                 0.0                    0.0                      0.0
+    0010       3    2                 -882.0              -882.0          1840439.91564                1840440.0
+  [PASS] 3.1  Delta_w''(0) = -392 p^2 n_0(w)^2, with respect to x in T = exp(ix)
+         central second differences at 40-digit precision; the EXACT statement is the x^2 coefficient of chi^2, which Task 2 establishes
+  [PASS] 3.2  Delta_w^(4)(0) = 32 p^2 a^4 n_0^4 + 96 p^2 a^2 b^2 G(w)
+         so once p, the coupling calibration and n_0 are known, the FOURTH derivative of the squared deficit determines G(w) exactly: G = [Delta^(4)(0) - 32p^2a^4n_0^4]/(96p^2a^2b^2)
+  [PASS] 3.3  the same two coefficients derived SYMBOLICALLY from the chi expansion of Task 2
+         an exact symbolic identity, independent of the numerical differences above
+
+    COUPLING PARAMETRISATION.  If theta_0(s) = 0.7 s and theta_1(s) = 1.1 s then, since the
+    model's exponents are a = 7 and b = 11 with theta_j = m_j x, one has x = s/10.  Hence
+        d^2 Delta_w / ds^2 |_(s=0) = (1/100)(-392 p^2 n_0^2) = -(98/25) p^2 n_0(w)^2.
+  [PASS] 3.4  d^2 Delta_w/ds^2 at s = 0 equals -(98/25) p^2 n_0(w)^2
+         the chain rule factor is (dx/ds)^2 = 1/100; quoting the x-coefficient as an s-coefficient would be wrong by exactly that factor
+  [PASS] 3.5  the UNSQUARED deficit has a DIFFERENT coefficient: (S_* - S_w)''(0) = -98 p^2 n_0^2, one quarter of Delta''(0), and it does not vanish at x = 0
+         S_w(0) = 2 and S_* = 2 sqrt(1+p^2), so S_* - S_w(0) = 0.2360679775 > 0 at p = 1/2.  The two conventions must not be interchanged.
+  [PASS] 3.6  SCOPE: an exact functional identity is not an estimation procedure.  Delta^(4)(0) determines G, but numerically differentiating an estimated response four times amplifies error as h^-4
+         no claim is made here that G is extractable from finite-precision data; that would require a stated measurement and regression model, which this campaign does not supply
+
+==============================================================================
+4  THE EXACT HISTORY DECODER
+==============================================================================
+   THEOREM.  For every finite prefix u and every fixed p with 0 < p <= 1,
+       S_(u1) = S_u      and      S_(u0) != S_u.
+   PROOF.  (i) POPULATION PRESERVATION.  The final letter acts leftmost.  W_1 = diag(1,T^11)
+   is diagonal, so it multiplies V_1 by 1 and V_2 by T^11; both products V_i(T)V_i(1/T) are
+   therefore unchanged and chi_(u1) = chi_u IDENTICALLY in Q[T,1/T].  Since S depends on the
+   word only through chi, S_(u1) = S_u.
+   (ii) THE COUNT INVARIANT.  By the second-moment identity,
+       sum_e e^2 c_e(u0) = -49(n_0(u)+1)^2   while   sum_e e^2 c_e(u) = -49 n_0(u)^2,
+   and these differ for every n_0(u) >= 0.  Hence chi_(u0) != chi_u as polynomials over Q.
+   (iii) THE SIGN ALTERNATIVE.  S sees only chi^2, so chi_(u0) = -chi_u must also be excluded.
+   It is: chi_w(1) = -1 for every w, and -1 = +1 is false.
+   (iv) TRANSCENDENCE.  By (ii) and (iii), chi_(u0)^2 - chi_u^2 is a NONZERO element of
+   Q[T,1/T]; t = exp(i/10) is transcendental over Q, so it does not vanish at t.  Finally
+   S = 2 sqrt(1 + p^2(1 - chi^2)) is strictly decreasing in chi^2 for p > 0, so distinct
+   values of chi^2 give distinct scores.                                            QED
+   None of this is inferred from a census.
+   DECODER.  S_empty = 2 (chi_empty = -1).  Then
+       pulse j is 1  iff  S_j = S_(j-1),        pulse j is 0  iff  S_j != S_(j-1).
+  [PASS] 4.1  (i) chi_(u1) = chi_u identically, so S_(u1) = S_u exactly
+         4095 prefixes, |u| <= 11; an identity in Q[T,1/T]
+  [PASS] 4.2  (ii) the second moments of the two continuations always differ
+         4095 prefixes
+  [PASS] 4.3  (iii) chi_(u0) = -chi_u never happens, because chi_w(1) = -1 always
+         4095 prefixes
+  [PASS] 4.4  S_empty = 2, since chi_empty = -1
+  [PASS] 4.5  the decoder returns the word, for every schedule
+         4095 words, |u| <= 11, at 40-digit precision; equality of consecutive scores is tested exactly in the sense of mpmath equality after a 40-digit evaluation
+  [PASS] 4.6  the decoder extends to p = 1
+         S = 2 sqrt(2 - chi^2) is still strictly decreasing in chi^2, so the whole argument survives; this is the one Bell-observer result that does extend to p = 1
+  [PASS] 4.7  and it FAILS at p = 0: S == 2 identically, so every word decodes as all-1s
+         p = 0 is the degenerate control: with no vacuum phase reference there is no signal at all
+   OBSERVATION PROTOCOL, stated explicitly.  A "history of optimized scores" means an
+   ENSEMBLE of experiments, each halted after a successive prefix and each followed by the
+   CHSH measurement that is optimal for that prefix's state.  It is NOT repeated
+   non-disturbing measurement of one individual trajectory, and the optimal measurement
+   settings differ from prefix to prefix.
+
+    FINITE-HORIZON ERROR GUARANTEE
+   For a maximum length N put  delta_N = min over |u| <= N-1 of |S_(u0) - S_u|.
+   Each of these finitely many numbers is nonzero by the theorem, so delta_N > 0: the
+   minimum of a finite set of positive reals is positive.  Nothing here asserts that
+   delta_N is efficiently computable, nor that a sampled smallest value equals delta_N.
+   Suppose every estimated prefix score has absolute error at most eta.  Then each
+   estimated consecutive difference has error at most 2 eta.  The TRUE difference is either
+   exactly 0 (letter 1) or at least delta_N in absolute value (letter 0).  Thresholding the
+   absolute estimated difference at delta_N/2 therefore decodes correctly whenever
+       eta < delta_N / 4:
+   if the letter is 1 the estimate is at most 2 eta < delta_N/2; if it is 0 the estimate is
+   at least delta_N - 2 eta > delta_N/2.  This is a SUFFICIENT deterministic guarantee under
+   the EXACT gate model.  Gate-calibration error is a different perturbation and is NOT
+   covered by it; Task 5 bounds that separately.
+     N    delta_N (EXHAUSTIVE over all |u| <= N-1)     words examined
+      1    0.10119404828537422                       1
+      2    0.10119404828537422                       3
+      4    0.000882484418141289833                   15
+      6    0.000882484418141289833                   63
+      8    0.000329846012328087878                   255
+     10    0.0000792309814868615185                  1023
+     12    0.0000792309814868615185                  4095
+     13    5.51635338847238464e-7                    8191
+  [PASS] 4.8  delta_N > 0 at every horizon, computed EXHAUSTIVELY over all prefixes of length < N for N <= 13
+         delta_13 = 5.51635338847238464e-7; these are exhaustive minima, not sampled ones
+  [PASS] 4.9  delta_N is non-increasing in N, as a minimum over a growing set must be
+  [PASS] 4.10  the threshold rule decodes correctly under adversarially-signed perturbations of size just under delta_N/4
+         three horizons N = 6, 9, 12 with eta = delta_N/5, all words of the tested length
+
+
+  3/4  Bell response and the exact history decoder: 18 assertions, 18 pass, 0 fail

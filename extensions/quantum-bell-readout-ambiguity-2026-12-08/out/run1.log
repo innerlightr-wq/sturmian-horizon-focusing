@@ -1,0 +1,14 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08/.venv, got /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08/../quantum-bell-readout-manuscript-integration-2026-12-08/.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08/.venv, got /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08/../quantum-bell-readout-manuscript-integration-2026-12-08/.venv
+  ck2.py      20 assertions   20 pass    0 fail   exit 0
+  ck345.py    18 assertions   18 pass    0 fail   exit 0
+  ck5.py      12 assertions   12 pass    0 fail   exit 0
+  ck67.py     18 assertions   18 pass    0 fail   exit 0
+  ck7.py       7 assertions    7 pass    0 fail   exit 0
+  ck8.py       9 assertions    9 pass    0 fail   exit 0
+  ckN.py      20 assertions   20 pass    0 fail   exit 0
+  ckO.py      14 assertions   14 pass    0 fail   exit 0
+  ckP.py       6 assertions    6 pass    0 fail   exit 0
+
+TOTAL assertions: 124   pass 124   fail 0   (1042.3s)
+SUITE: ALL PASS (124/124 expected assertions, 9/9 scripts)

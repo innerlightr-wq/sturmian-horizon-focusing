@@ -1,0 +1,123 @@
+--- /home/elias/scratch/quantum-realizers-bell-readout-final-audit-2026-12-08/lean/BellReadout.lean	2026-12-08 08:40:46.374309996 -0500
++++ lean/BellReadout.lean	2026-12-08 14:33:50.136961344 -0500
+@@ -192,8 +192,103 @@
+   have hpos : 0 < P * (v - u) := Int.mul_pos hP (by omega)
+   rw [e1, e2]; omega
+ 
++/-
++  ADDED IN THE INTEGRATION PASS.  Three groups, all strict arithmetic, none a tautology.
++
++  (1) THE CORRECTED LIPSCHITZ STEP.  The manuscript's calibration bound rested on
++      |dS/dchi| = 4 p^2 |chi| / S <= 2 p^2, using S >= 2 and |chi| <= 1.  After clearing
++      p^2 and S the content is exactly  2*c <= s  for 0 <= c <= 1 <= 2 <= s.  The EARLIER
++      version of the bound asserted the strictly stronger 4*c <= s, and we certify that it
++      is FALSE at the extreme point c = 1, s = 2 -- so the correction from 44 to 88 is a
++      genuine repair, not a loosening.
++-/
++theorem lipschitz_correct (c s : Int) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) (hs : 2 ≤ s) :
++    2 * c ≤ s := by omega
++
++theorem lipschitz_old_bound_false :
++    ¬ (∀ c s : Int, 0 ≤ c → c ≤ 1 → 2 ≤ s → 4 * c ≤ s) := by
++  intro h
++  have := h 1 2 (by omega) (by omega) (by omega)
++  omega
++
++/-
++  And the constant that results: with the Lipschitz factor 2 p^2, the chain factor 4 and
++  the per-letter factor 11, the product is 2*4*11 = 88, and the threshold delta_N/4 turns
++  it into 4*88 = 352.  The arithmetic is checked, so a transcription slip cannot survive.
++-/
++theorem calibration_constant : 2 * 4 * 11 = 88 ∧ 4 * (2 * 4 * 11) = 352 := by
++  exact ⟨by omega, by omega⟩
++
++theorem calibration_constant_was_wrong : (44 : Int) ≠ 88 ∧ (176 : Int) ≠ 352 := by
++  exact ⟨by omega, by omega⟩
++
++/-
++  (2) THE SCHMIDT / CONCURRENCE ALGEBRA of Proposition "targets", in integer form.
++      With r the integer stand-in for sqrt(1 - C^2), i.e. r*r + C*C = 1, the two Schmidt
++      probabilities (1 +- r)/2 have product (1 - r*r)/4 = C*C/4 and sum 1.  Cleared of
++      denominators:
++-/
++theorem schmidt_product (r C : Int) (h : r * r + C * C = 1) :
++    (1 + r) * (1 - r) = C * C := by
++  have e : (1 + r) * (1 - r) = 1 - r * r := by grind
++  omega
++
++theorem schmidt_sum (r : Int) : (1 + r) + (1 - r) = 2 := by omega
++
++/-
++      And the inversion B^2 = 4(1 + C^2)  =>  4 C^2 = B^2 - 4.
++-/
++theorem concurrence_from_score (B C : Int) (h : B * B = 4 + 4 * (C * C)) :
++    4 * (C * C) = B * B - 4 := by omega
++
++/-
++      The model ceiling is strictly below Tsirelson's.  Squaring both: (sqrt 5)^2 = 5 and
++      (2 sqrt 2)^2 = 8, and 5 < 8.  This is the whole content of the comparison.
++-/
++theorem ceiling_below_tsirelson : (5 : Int) < 8 := by omega
++
++theorem ceiling_at_half (p2num p2den : Int) (h : 4 * p2num = p2den) :
++    4 * (p2den + p2num) = 5 * p2den := by omega
++
++/-
++  (3) THE ORDERING STATISTIC SEPARATES THE TWO PLACEMENTS of Proposition "which".
++      For 01000 the accumulated counts are (0,1,1,1) and for 00100 they are (0,0,1,1);
++      with n = 4, G = n * sum l^2 - (sum l)^2 gives 4*3 - 9 = 3 and 4*2 - 4 = 4.
++      These are the numbers quoted in the manuscript, so they are checked here.
++-/
++theorem G_01000 : 4 * (0*0 + 1*1 + 1*1 + 1*1) - (0 + 1 + 1 + 1) * (0 + 1 + 1 + 1) = 3 := by
++  omega
++
++theorem G_00100 : 4 * (0*0 + 0*0 + 1*1 + 1*1) - (0 + 0 + 1 + 1) * (0 + 0 + 1 + 1) = 4 := by
++  omega
++
++theorem G_separates_placements : (3 : Int) ≠ 4 := by omega
++
++/-
++      And the witness pair of the fourth-moment section shares its invariants: for
++      0000110 the counts are (0,0,0,0,2) and for 0001010 they are (0,0,0,1,2), with
++      n = 5 in both cases.  G = 5*4 - 4 = 16 and 5*5 - 9 = 16: EQUAL, which is why the
++      pair is a witness that (n_0, n_1, G) is not a complete invariant.
++-/
++theorem witness_same_G :
++    5 * (0*0 + 0*0 + 0*0 + 0*0 + 2*2) - (0 + 0 + 0 + 0 + 2) * (0 + 0 + 0 + 0 + 2) = 16 ∧
++    5 * (0*0 + 0*0 + 0*0 + 1*1 + 2*2) - (0 + 0 + 0 + 1 + 2) * (0 + 0 + 0 + 1 + 2) = 16 := by
++  exact ⟨by omega, by omega⟩
++
++/-
++  NOT FORMALISED in this group, and not claimed:
++    * that 0000110 and 0001010 have DIFFERENT chi.  That is a polynomial computation,
++      verified in code/ckN.py, not here.
++    * the derivative dS/dchi itself, or any analytic step.  Only the integer inequality
++      that the analytic step reduces to is formalised above.
++    * Hoeffding's inequality and the shot budget of Proposition "shots", which involve
++      exp and log and are outside this core-only development.
++    * the equality lattice, which is a statement about polynomials and states.
++-/
++
+ end BellReadout
+ 
++
+ -- AXIOM AUDIT, inline and part of the artefact.  Each theorem must depend only on
+ -- [propext, Classical.choice, Quot.sound] or a subset.  `sorryAx` on ANY line below
+ -- invalidates that theorem.
+@@ -213,3 +308,16 @@
+ #print axioms BellReadout.fourth_order_combination
+ #print axioms BellReadout.second_order_combination
+ #print axioms BellReadout.radicand_strict_anti
++#print axioms BellReadout.lipschitz_correct
++#print axioms BellReadout.lipschitz_old_bound_false
++#print axioms BellReadout.calibration_constant
++#print axioms BellReadout.calibration_constant_was_wrong
++#print axioms BellReadout.schmidt_product
++#print axioms BellReadout.schmidt_sum
++#print axioms BellReadout.concurrence_from_score
++#print axioms BellReadout.ceiling_below_tsirelson
++#print axioms BellReadout.ceiling_at_half
++#print axioms BellReadout.G_01000
++#print axioms BellReadout.G_00100
++#print axioms BellReadout.G_separates_placements
++#print axioms BellReadout.witness_same_G

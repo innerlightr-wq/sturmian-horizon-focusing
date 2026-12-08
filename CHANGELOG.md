@@ -2,6 +2,44 @@
 
 All notable changes to this repository.
 
+## [Unreleased] — quantum Bell-readout ambiguity
+
+Additive. No tag, no release and no new Zenodo deposit accompanies this entry; the paper was
+deposited separately by the author. `v1.1.0`, `v1.0.0` and both existing extensions are
+**unchanged**, and nothing in any of them is retracted.
+
+### Added
+- `extensions/quantum-bell-readout-ambiguity-2026-12-08/` — manuscript (26 pages), 12
+  verification scripts, Lean file with inline axiom audit, documentation, completed
+  verification logs, provenance record and manifest for
+  *Exact Pulse-History Identifiability and Bell-Readout Ambiguity in a Two-Qubit Model*
+  (**preprint — not peer reviewed**), archived at
+  [doi:10.5281/zenodo.24988947](https://doi.org/10.5281/zenodo.24988947).
+  The committed `manuscript/main.pdf` is **byte-identical to the deposited file**
+  (`sha256 d251e2d2…`, `md5 a317b3fe…`) and was not rebuilt to insert the DOI.
+  - **Second and fourth order.** `sum_e e^2 c_e = -49 n_0(w)^2` returns the exchange-pulse
+    count; `sum_e e^4 c_e = -2401 n_0(w)^4 - 71148 G(w)` returns in addition a dispersion
+    statistic of the exchange positions. Exact and unconditional for arbitrary finite words.
+  - **Exact prefix decoder.** The optimized CHSH scores at successive prefixes determine the
+    schedule exactly, with a sufficient finite-horizon guarantee `eta < delta_N/4` and a
+    gate-calibration tolerance `|eps| < delta_N/(176 p^2 N)`.
+  - **No uniform margin.** Along `0^n` the consecutive score differences are nonzero for
+    every `n` yet have infimum zero, while the state moves by the fixed
+    `sqrt(p(2-p))·|sin(theta_0/2)|` at every step.
+  - **Conditional classification.** The complete description of the terminal score's fibre is
+    conditional on two stated open hypotheses; only the `<=` direction is unconditional, and
+    **both halves of (H-RSF) are open** — an earlier claim to have proved the palindromic
+    half is withdrawn in that extension's `docs/CORRECTION_LEDGER.md`.
+  - Verification carried over from the campaign workspace: `163/163` assertions in 12 scripts
+    across two completed passes with 12/12 byte-identical logs, and 36 Lean theorems with 36
+    axiom reports and no `sorryAx`.
+- `CITATION.cff` — the new paper added as a `references:` entry. The repository-wide citation
+  identity, version and identifiers are **unchanged**; per-paper metadata lives in the
+  extension's own `CITATION.cff`.
+- `README.md` — an extension section, licence-table paths and citation guidance for the above.
+- `.gitignore` — `.venv/`, since the extension's documented reproduction recipe creates a
+  virtual environment at its root.
+
 ## [v1.1.0] — 2026-12-07 — relativistic observational ambiguity
 
 Additive minor release. `v1.0.0` and the `horizon-observational-blindness-2026-12-06`

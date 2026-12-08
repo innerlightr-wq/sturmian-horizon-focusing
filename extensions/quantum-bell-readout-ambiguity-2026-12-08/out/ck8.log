@@ -1,0 +1,124 @@
+==============================================================================
+8.1  THE QSP CORRESPONDENCE (Haah 2019, Theorem 2)
+==============================================================================
+   Haah's elementary factor is  E_P(z) = z P + z^(-1)(I - P)  with P a rank-one orthogonal
+   projector, and his class E_n consists of 2x2-matrix Laurent polynomials F with
+   F(eta) in SU(2) for |eta| = 1 and exponents in {-n, -n+2, ..., n}.  THEOREM 2: every
+   F in E_n of degree n has a UNIQUE decomposition E_(P_1)...E_(P_n) E_0 with E_0 in SU(2),
+   the projectors being uniquely determined and recovered from the LEADING COEFFICIENT via
+   P_n = C_n^dagger C_n / Tr(C_n^dagger C_n).
+   THE CORRESPONDENCE.  Since E_P(z)^m = z^m P + z^(-m)(I - P) for a projector P,
+       z^(m_j) E_(P_(j,-))(z)^(m_j) = z^(2 m_j) P_(j,-) + (I - P_(j,-)) = W_j(z^2),
+   with m_0 = 7 and m_1 = 11.  So each letter is a z^(m_j)-scaled m_j-fold power of one
+   elementary factor, and M_w(z^2) = z^D * (product of D elementary factors) with
+   D = 7 n_0 + 11 n_1.  The model is therefore a SUB-FAMILY of Haah's class, in which the
+   projectors are constrained to repeat in blocks of 7 and 11.
+  [PASS] 8.1.1  W_j(z^2) = z^(m_j) E_(P_(j,-))(z)^(m_j) exactly, for both letters
+         verified symbolically; m_0 = 7 with P = P_(x,-), m_1 = 11 with P = P_(z,-)
+  [PASS] 8.1.2  E_P(z)^m = z^m P + z^(-m)(I-P) for a projector P, which is why the power collapses
+         P^2 = P makes E_P diagonal in the P eigenbasis with eigenvalues z and 1/z
+   WHAT HAAH'S THEOREM SUPPLIES, after normalisation: uniqueness of the FULL MATRIX
+   factorisation, hence injectivity of w -> M_w as a Laurent-matrix function, and a recovery
+   procedure reading the leading coefficient -- which is precisely the mechanism of the
+   Campaign I/II decoder.  Those results should be presented as an INSTANCE of Theorem 2.
+   WHAT IT DOES NOT SUPPLY, and this is the whole gap:
+     (a) The Bell observable sees only chi_w = 2 V_(w,1)(T)V_(w,1)(1/T) - 1, the
+         AUTOCORRELATION OF ONE SCALAR COMPONENT of M_w e_2.  That is strictly less data
+         than the matrix, and Theorem 2 says nothing about it.  (H-SCI) and (H-RSF) live
+         exactly here, which is why a full-matrix factorisation theorem cannot settle them.
+     (b) The observable is evaluated at ONE transcendental point t, not known as a function.
+         Passing from equal values at t to equal polynomials needs transcendence, which is
+         external to QSP.
+     (c) The monomial prefactor z^D takes M_w(z^2) out of Haah's even-spaced exponent
+         support, so the correspondence is up to that explicit monomial.
+  [PASS] 8.1.3  the scalar component is strictly less data than the matrix: V_(1,u1) = V_(1,u) while M_(u1) != M_u
+         so no amount of matrix-level uniqueness bears on the scalar question
+
+==============================================================================
+8.2  THE PHASE-RETRIEVAL AMBIGUITY LITERATURE
+==============================================================================
+   Beinert and Plonka, "Ambiguities in one-dimensional discrete phase retrieval from
+   Fourier magnitudes", give the classification this problem sits inside.
+     PROPOSITION 2.1: the TRIVIAL ambiguities are (i) shifts x[n] -> x[n - n_0],
+       (ii) the reflected conjugated signal x[-k]-bar, (iii) rotation by e^(i alpha).
+     COROLLARY 3.5: "the number of nontrivial solutions B(omega) of |B(omega)|^2 = A(omega)
+       may vary from 1 up to 2^(N-2) depending on the zero set.  In particular, the phase
+       problem is uniquely solvable up to trivial ambiguities if either P_A(z) has only
+       zeros on the unit circle or if all zeros up to one pair {gamma_j, gamma_j^(-1)} lie
+       on the unit circle."
+   THEIR THREE TRIVIAL AMBIGUITIES ARE EXACTLY MY THREE, and must be attributed as such:
+       shift        <-> multiplication by T^k, which 6C.1 shows preserves the autocorrelation
+       reflect+conj <-> reversal; conjugation is trivial here because the coefficients are real
+       rotation     <-> the sign +-1, the only unimodular rational scalar
+   SO THE NORMALISATIONS (N1)-(N5) OF 6C ARE THE CLASSICAL TRIVIAL-AMBIGUITY QUOTIENT, not
+   a device of this campaign.
+  [PASS] 8.2.1  all three classical trivial ambiguities verified in this model: monomial shift, reversal and sign all preserve the autocorrelation
+         3 cores
+   DOES COROLLARY 3.5 SUBSUME (H-RSF)?  NO, and the reason is worth stating, because it
+   identifies what is actually doing the work here.  Their uniqueness criterion is that the
+   autocorrelation's zeros lie ON THE UNIT CIRCLE (up to one reciprocal pair).  Here they
+   do not: V_1 has many off-circle roots.
+   BOOKKEEPING, stated carefully.  The reciprocal pairs belong to the AUTOCORRELATION
+   A = V_1(T)V_1(1/T), of degree 2d, whose root multiset is {roots of V_1} together with
+   their inverses.  V_1's OWN roots need not pair up at all.  Each root of V_1 strictly off
+   the unit circle gives one INDEPENDENT flip choice (take rho or 1/rho), so the number of
+   complex flips is the number of off-circle roots of V_1 -- which may be odd.
+      core        deg V_1   roots of V_1 off |z|=1 = #flips   complex solutions   rational count
+      0                 7                                 0                 2^0                2
+      010              25                                 0                 2^0                2
+      0010             32                                25                2^25                4
+      0110             36                                 0                 2^0                2
+      00110            43                                36                2^36                4
+      01010            43                                18                2^18                2
+      011010           54                                47                2^47                4
+  [PASS] 8.2.2  the autocorrelation zeros are NOT confined to the unit circle, so Beinert-Plonka Corollary 3.5 does not apply and (H-RSF) is NOT an instance of it
+         e.g. core 0010 has 25 of its 32 roots off the circle, giving 25 independent complex flips and up to 2^25 COMPLEX solutions, against a RATIONAL count of 4.  The count 25 is ODD and that is correct: it is a count of V_1's off-circle roots, each contributing one flippable reciprocal pair OF THE AUTOCORRELATION.  My first version of this table halved it, wrongly treating V_1's own roots as reciprocal pairs.  All counts are stable from tolerance 1e-20 to 1e-4, so they are not a precision artefact.
+  [PASS] 8.2.3  the mechanism here is Q-IRREDUCIBILITY, not unit-circle localisation: a self-reciprocal Q-irreducible factor cannot be split, so its reciprocal pairs are not independently flippable over Q even though they are over C
+         this is why the rational count (4, or 2 with the positive-constant-term convention) is vastly smaller than the classical complex bound 2^(N-2), and it is the honest statement of what the restriction to Q buys.  Edidin's root-covering description of the same ambiguity variety is the geometric form of the classical picture.
+
+==============================================================================
+8.3  THE HORODECKI CHSH CRITERION
+==============================================================================
+   Horodecki, Horodecki and Horodecki (Phys. Lett. A 200 (1995) 340) give the maximal CHSH
+   value of a two-qubit state as 2 sqrt(M(rho)) with M the sum of the two largest eigenvalues
+   of T^T T, T the correlation matrix.  For a PURE two-qubit state this reduces to
+   2 sqrt(1 + C^2) with C the concurrence.  Here C = 2p|V_1 V_2| and |V_1|^2 + |V_2|^2 = 1,
+   so C^2 = p^2(1 - chi^2) and S_w = 2 sqrt(1 + p^2(1 - chi_w^2)).  Verified independently in
+   assertion 3.0 against the concurrence route.  The ceiling S_* = 2 sqrt(1+p^2) is attained
+   only at chi = 0 and is at most Tsirelson's 2 sqrt 2, with equality iff p = 1.
+  [PASS] 8.3.1  S_* = 2 sqrt(1+p^2) <= 2 sqrt 2 with equality exactly at p = 1
+         so the model never violates Tsirelson, and the sqrt 5 boundary of Campaign II is the p = 1/2 ceiling, NOT Tsirelson's bound
+
+==============================================================================
+8.4  PROOF STATUS AND ATTRIBUTION STATUS, SEPARATELY
+==============================================================================
+   claim                                    PROOF STATUS          ATTRIBUTION STATUS
+   ---------------------------------------  --------------------  ---------------------------
+   second-moment count identity             proved                candidate contribution
+   fourth-moment identity with G(w)         proved                candidate contribution
+   Delta'' and Delta^(4) coefficients       proved                application
+   S_(u1) = S_u, S_(u0) != S_u              proved                candidate contribution
+   prefix-history decoder                   proved                candidate contribution
+   finite-horizon guarantee eta < delta/4   proved                classical thresholding
+   gate-calibration tolerance               proved                application
+   delta_N -> 0 on the all-zero family      proved                candidate contribution
+   fixed state distance along 0^n           proved                candidate contribution
+   S_w formula from the concurrence         proved                classical (Horodecki 1995)
+   trivial ambiguities = shift/reversal/sign proved               classical (Beinert-Plonka 2.1)
+   complex ambiguity count up to 2^(N-2)    quoted                classical (Beinert-Plonka 3.5)
+   full-matrix factorisation uniqueness     quoted                classical (Haah 2019, Thm 2)
+   vector decoder from leading coefficient  proved                specialization of Haah Thm 2
+   rational divisor count 4 / 2             proved                application of Fejer-Riesz
+   (H-RSF) palindromic half                 proved (this campaign) candidate contribution
+   (H-RSF) non-palindromic half             CONJECTURE (|core|<=11) candidate contribution
+   (H-SCI) on stripped cores                CONJECTURE (|core|<=16) candidate contribution
+   terminal fibre = core up to reversal     CONDITIONAL            candidate contribution
+   "not located in the literature reviewed" is NOT a proof of originality, and nothing above
+   is labelled original on that basis alone.
+  [PASS] 8.4.1  every principal claim carries BOTH a proof status and an attribution status, and the two are recorded separately
+         the table above is reproduced in docs/CLAIM_EVIDENCE_MAP.md with the evidence pointers
+  [PASS] 8.4.2  earlier Sturmian findings are retained at their ACTUAL computational scope and no new Sturmian campaign is opened
+         Campaign II's palindromic-core enrichment stands as a finite observation at matched core length <= 160, resting on the classical central-word structure (de Luca); the re-seeding bug record is preserved and the artificial signal is not rehabilitated
+
+
+  8  attribution audit: 9 assertions, 9 pass, 0 fail

@@ -1,0 +1,99 @@
+==============================================================================
+7  AUDIT OF THE REPORTED 5.734e-09 RAD QUANTITY
+==============================================================================
+   LOCATED.  Campaign II, code/ckIJ.py, assertion J2.2, printed as
+       "the resolution requirement: eps must beat 2^(-N/2)/(C N).  At N = 40 that is
+        already 5.734e-09 radians"
+   with C = 4.1581 taken from assertion J2.1.  The two ingredients come from DIFFERENT
+   computations in that script:
+     J1  the spherical-cap pigeonhole bound  min_(w != v, |w|=|v|=N) D <= 2 * 2^(-N/2),
+         a PROVED upper bound on the MINIMUM over all pairs at length N;
+     J2  C := max over a SAMPLE of 40 random words at each N in {4, 8, 12, 16} and
+         eps in {1e-6, 1e-7} of  D(psi_w(x), psi_w(x+eps)) / (N eps).
+   The quoted number is their quotient evaluated at N = 40.
+  [PASS] 7.1  the arithmetic is reproduced: 2^(-40/2)/(4.1581*40) = 5.734e-09
+         recomputed at 40 digits: 5.733834663e-9
+
+   THE EIGHT ITEMS THE BRIEF ASKS FOR.
+   (1) PARAMETER PERTURBED.  Not an angle.  The script perturbs the COMMON COUPLING
+       SCALE x in t = exp(ix), via tt = exp(i(0.1 + eps)).  Since theta_0 = 7x and
+       theta_1 = 11x, a shift eps in x shifts BOTH pulse angles, by 7 eps and 11 eps.  So
+       the number is a tolerance on x, and calling it an angle tolerance in radians
+       overstates it by a factor of 7 or 11 depending on which angle is meant.  It is also
+       a SINGLE common perturbation, not independent per-gate error.
+   (2) WORD OR PAIR.  Neither consistently.  C is a per-WORD Lipschitz ratio, maximised
+       over 40 RANDOMLY DRAWN words at each length.  The 2^(-N/2) factor is about the
+       closest PAIR among all 2^N words.  The quotient therefore mixes a sampled per-word
+       quantity with a bound on a global pairwise minimum.
+   (3) MEANING OF N = 40.  Schedule length.  But C was measured only up to N = 16, so the
+       N = 40 figure is an EXTRAPOLATION of the measured constant, not a measurement.
+   (4) OBSERVABLE AND PROTOCOL.  The half-trace-norm distance between the two-component
+       SECTOR states psi_w, not between the dressed states rho_w(p), and no measurement
+       protocol is specified at all.
+   (5) ERROR CRITERION.  Informal: "eps must beat" the packing scale.  No decoding rule, no
+       threshold, no failure probability.
+   (6) PERTURBATION NORM.  eps is an absolute shift of x; the response is a trace distance.
+   (7) STATUS.  NOT a certified bound and NOT an empirical minimum over length-40 words.
+       It is a heuristic quotient of a proved bound and an extrapolated sampled constant.
+   (8) NECESSARY, SUFFICIENT OR ILLUSTRATIVE.  Illustrative only.  It is not sufficient --
+       no decoding guarantee follows from it.  It is not necessary for anything proved
+       here: the decoder of Task 4 needs the margin delta_N, a different quantity in
+       different units (Bell score, not radians).
+
+   RECOMPUTATION WITH A CERTIFIED CONSTANT.  The sampled C can be replaced by a proved one.
+   W_0(x) = P_(x,+) + e^(i a x) P_(x,-) has dW_0/dx = i a e^(iax) P_(x,-), of operator norm
+   exactly a; likewise b for W_1.  Differentiating the product of N unitaries and using
+   ||.|| <= 1 for each factor gives  ||d psi_w/dx|| <= sum_j (rate of letter j) <= max(a,b) N,
+   and for unit vectors the trace distance is at most the Euclidean distance.  Hence
+       D(psi_w(x), psi_w(x+eps))  <=  11 N eps     for every word,  CERTIFIED.
+   The sampled 4.1581 is consistent with, and well below, this bound.
+      N      eps        max sector shift (sampled)     shift/(N eps)     certified bound 11
+      4     1.0e-6           1.39999999995e-5              3.5          11
+      8     1.0e-6           2.47492659245e-5        3.0936582          11
+     12     1.0e-6           4.08776601067e-5        3.4064717          11
+     16     1.0e-6           5.02015590783e-5        3.1375974          11
+     24     1.0e-6           7.35441568286e-5        3.0643399          11
+     40     1.0e-6           9.62746526864e-5        2.4068663          11
+  [PASS] 7.2  the CERTIFIED Lipschitz bound D <= 11 N eps holds on every sampled word, including at N = 24 and N = 40 where Campaign II never measured
+         largest sampled ratio 3.5 against the certified 11; Campaign II's C = 4.1581 is a SAMPLED maximum over N <= 16 and is not a bound on anything
+  [PASS] 7.3  with the certified constant the figure changes: 2^(-20)/(11*40) = 2.1674416e-9 rather than 5.734e-09
+         a factor 2.64544 smaller.  Neither version is a certified requirement for anything; replacing a sampled constant by a proved one does not repair the quantity's interpretation.
+  [PASS] 7.4  and the perturbation is in x, so the corresponding PULSE-ANGLE tolerances are 7 and 11 times larger: 4.01368e-8 and 6.30722e-8 rad
+         quoting the x-tolerance as an angle tolerance conflates three different numbers
+
+  7.5  WHY THE 'COST OF BEATING THE LOSS' READING IS UNSUPPORTED
+   The Bell readout's losses in this model are EXACT COINCIDENCES, not near-coincidences:
+       chi_(u1) = chi_u          IDENTICALLY in Q[T,1/T]   (Task 4, part (i))
+       chi_(core^rev) = chi_core IDENTICALLY                (Campaign II, C5)
+   For an exact equality there is no precision at which the two become distinguishable: no
+   measurement of THAT SCALAR, however precise, separates them.  Precision is therefore not
+   the currency of this loss, and a radian tolerance cannot be "the cost of beating" it.
+   THE CORRECT DISTINCTIONS, which the manuscript must make:
+     (a) An exact collision of a terminal scalar cannot be resolved by measuring that same
+         scalar more precisely -- at any precision.
+     (b) What CAN change the observational equivalence relation is a different or larger
+         observation: the prefix history (Task 4) or an amplitude-indexed response (Task 3).
+     (c) Finite-precision requirements then belong to THAT enlarged protocol.  For the
+         prefix history the requirement is the Task 4 guarantee eta < delta_N/4, in units of
+         the Bell score, together with the separate gate-calibration bound below.
+
+   GATE-CALIBRATION BOUND, derived separately as the brief requires.  A shift eps in x moves
+   every score by at most
+       |dS| <= |dS/d chi| |d chi| <= p^2 * 4 |d V_1| <= 4 p^2 * 11 N eps = 44 p^2 N eps,
+   using |dS/d chi| = 2p^2|chi|/S <= p^2 (since S >= 2, |chi| <= 1) and |d chi| <= 4|dV_1|.
+   Combining with the Task 4 threshold, correct decoding at horizon N is guaranteed when
+       44 p^2 N eps < delta_N / 4,     i.e.    eps < delta_N / (176 p^2 N).
+      N     delta_N (exhaustive)     certified gate tolerance eps at p = 1/2
+      4    0.00088248441814129      5.014116e-6
+      8    0.00032984601232809      9.3706254e-7
+     12    7.9230981486862e-5       1.5005868e-7
+     13    5.5163533884724e-7       9.6439745e-10
+  [PASS] 7.6  the score-Lipschitz bound |dS| <= 44 p^2 N eps holds on every word sampled
+         so the gate-calibration tolerance above is a genuine sufficient condition, unlike the audited quantity
+  [PASS] 7.7  RECOMMENDATION.  Remove 5.734e-09 from the main claims; keep the calculation and this correction in the ledger.  Replace it with the two Task 4/7.6 requirements, which are certified and attached to a stated protocol.
+         at N = 13 the certified requirements are eta < delta_13/4 = 1.3790883e-7 in Bell-score units and eps < 9.6439745e-10 in x
+  [PASS] 7.8  and the phrase 'minimum over all words of length 40' must not be used: nothing at length 40 was minimised.  delta_N is exhaustive only for N <= 13.
+         delta_13 = 5.5163533884724e-7 over 8191 prefixes
+
+
+  7  precision audit: 7 assertions, 7 pass, 0 fail

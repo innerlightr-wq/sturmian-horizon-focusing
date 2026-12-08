@@ -1,0 +1,69 @@
+==============================================================================
+O1  WHAT epsilon PERTURBS  (the hypothesis of the calibration bound)
+==============================================================================
+   In the model t = exp(ix) with x = 1/10, and the two pulse angles are NOT independent:
+       theta_0 = 7x,      theta_1 = 11x.
+   So a shift x -> x + epsilon is a SINGLE COMMON miscalibration that moves both angles
+   PROPORTIONALLY, by 7 epsilon and 11 epsilon respectively.  It is therefore:
+       IN SCOPE   a common fractional error in the shared coupling that sets both pulses
+                  (e.g. a drift in one physical field strength or one clock rate);
+       OUT OF SCOPE  independent errors in the two angles, per-pulse jitter varying along
+                  the word, non-unitary error, decoherence, or readout error.
+   The manuscript must say this: a 'gate-calibration tolerance' that covers only a
+   one-parameter common shift is much narrower than the phrase suggests.
+  [PASS] O1.1  the two angles share one parameter: theta_0 = 7x and theta_1 = 11x, so a shift epsilon in x is one degree of freedom, not two
+         the perturbation direction in angle space is the fixed ray (7, 11), NOT all of R^2
+  [PASS] O1.2  consequently the bound is NOT a bound on arbitrary gate error, and the manuscript's heading must be qualified accordingly
+         an arbitrary two-angle perturbation needs the two partial derivatives separately; only the common-ray directional derivative is bounded here
+
+==============================================================================
+O2  THE CONSTANT IN THE CALIBRATION BOUND IS WRONG BY A FACTOR 2
+==============================================================================
+   The manuscript (prop:gate) asserts |dS/dchi| = 2p^2|chi|/S and concludes
+   |dS| <= 44 p^2 N epsilon, hence epsilon < delta_N/(176 p^2 N).  Re-deriving:
+       S = 2 sqrt(1 + p^2(1 - chi^2))
+       dS/dchi = -2 p^2 chi / sqrt(1 + p^2(1-chi^2)) = -4 p^2 chi / S,
+   because sqrt(1 + p^2(1-chi^2)) = S/2.  So the correct derivative is 4p^2|chi|/S, TWICE
+   the stated one, and since S >= 2 and |chi| <= 1 the correct Lipschitz constant is
+       sup |dS/dchi| = 2 p^2   (attained at |chi| = 1),  not p^2.
+   The remaining two factors are confirmed as stated, so the chain is
+       |dS| <= 2p^2 . 4 . 11 N . epsilon = 88 p^2 N epsilon,
+   and the certified requirement is epsilon < delta_N/(352 p^2 N).
+  [PASS] O2.1  dS/dchi = -4 p^2 chi / S exactly  (the manuscript's 2 p^2 chi / S is half of it)
+         symbolic derivative = -2*chi*p**2/sqrt(-p**2*(chi**2 - 1) + 1)
+  [PASS] O2.2  and this is NOT equal to the manuscript's expression, so it is a genuine error and not an equivalent rewriting
+  [PASS] O2.3  sup over |chi| <= 1 of |dS/dchi| = 2 p^2, attained at |chi| = 1, so 2p^2 is SHARP and p^2 is not an upper bound at all
+         the numerator grows and the denominator shrinks in |chi|, so the max is at the endpoint
+  [PASS] O2.4  the other two factors ARE as stated: |dchi| <= 4|dV_1| since chi = 2|V_1|^2 - 1 on the circle and |V_1| <= 1
+         dchi = 4 Re(conj(V_1) dV_1), so |dchi| <= 4|V_1||dV_1| <= 4|dV_1|
+  [PASS] O2.5  and ||dW_k/dx|| <= 11: dW_0/dx = 7i t^7 P_(x,-) and dW_1/dx = 11i t^11 P_(z,-), projectors of norm 1, so a product of N unitaries has ||d/dx|| <= 11N
+         the product rule gives N terms, each a product of unitaries with one factor replaced
+   DIRECTION OF THE ERROR.  88 > 44, so the manuscript's tolerance is too PERMISSIVE: it
+   licenses an epsilon twice as large as the derivation supports.  This is an error in the
+   unsafe direction and must be corrected, not merely noted.
+  [PASS] O2.6  numerically, max over all words of length <= 9 at p = 1 of |dS/dx|/(p^2 N) = 5.7989822: below the corrected 88 and consistent with it
+         attained near w = 0; the bound is a worst-case Lipschitz estimate, so slack at x = 1/10 is expected and does not license the smaller constant
+  [PASS] O2.7  the corrected certified tolerance at N = 13, p = 1/2 is epsilon < delta_13/(352 p^2 N) = delta_13/1144
+         = 4.8219872e-10, versus the manuscript's 9.6439745e-10
+
+==============================================================================
+O3  THE MODEL SUPREMUM sqrt(5) IS NOT TSIRELSON'S BOUND
+==============================================================================
+   The ceiling in this model is S_* = 2 sqrt(1 + p^2).  At p = 1/2 this is sqrt(5)
+   = 2.2360679..., which is STRICTLY BELOW Tsirelson's bound 2 sqrt(2) = 2.8284271... .
+   The two must not be conflated: sqrt(5) is an artifact of the chosen excitation weight
+   p = 1/2, while 2 sqrt(2) is the universal quantum maximum.  The model reaches Tsirelson
+   only in the limit p -> 1 together with chi_w(x) -> 0, i.e. an equal-weight
+   single-excitation superposition with no vacuum component.
+  [PASS] O3.1  S_* = 2 sqrt(1+p^2) equals sqrt(5) at p = 1/2
+  [PASS] O3.2  and sqrt(5) < 2 sqrt(2) strictly, so the model does NOT saturate Tsirelson at p = 1/2
+         sqrt(5) = 2.236067977 vs 2 sqrt(2) = 2.828427125
+  [PASS] O3.3  S_* = 2 sqrt(2) requires p = 1, and S_w = S_* additionally requires chi_w(x) = 0
+         p = 1 removes the vacuum, which is also the phase reference, so the decoder's premise and the Tsirelson-saturating limit are in TENSION: at p = 0 decoding fails outright
+  [PASS] O3.4  chi_w(x) = 0 IS attainable at other evaluation points, so at p = 1 the ceiling 2 sqrt(2) is approached by the amplitude-indexed observer O4 but not at x = 1/10
+         502 words of length <= 8 have a zero of chi_w on (0, 4); e.g. w = 0 at x = 0.224399.  At the FIXED x = 1/10 the attained values are strictly inside the ceiling
+  [PASS] O3.5  SCOPE: the score is a model-computed quantity, so neither sqrt(5) nor 2 sqrt(2) is here presented as a measured Bell violation
+         Tsirelson's bound is cited as the external universal bound it is, and no claim is made that this model tests or modifies it
+
+
+  O  calibration constants, perturbation scope, and the Tsirelson comparison: 14 assertions, 14 pass, 0 fail

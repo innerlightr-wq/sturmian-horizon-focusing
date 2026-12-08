@@ -1,0 +1,11 @@
+source:     /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08
+extraction: /tmp/tmp.QNtY5epkp2
+
+[1] extracted 80 files
+[2] MANIFEST: 74 files, 0 mismatches
+[3] MANIFEST.sha256 does not list itself (a file cannot contain its own digest): 0 self-references (expected 0)
+[4] LEAN: exit 0, 36 axiom lines, 0 sorryAx occurrences
+[5] LATEX: 26 pages, 0 undefined/multiply-defined warnings
+[6] ckO.log in the extraction is IDENTICAL to the shipped log (modulo the two venv-provisioning warnings described above)
+
+extraction kept at /tmp/tmp.QNtY5epkp2 for inspection

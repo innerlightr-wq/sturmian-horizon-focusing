@@ -1,0 +1,2 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08/.venv, got /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08/code/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08/.venv, got /home/elias/scratch/quantum-bell-readout-manuscript-integration-2026-12-08/code/../.venv

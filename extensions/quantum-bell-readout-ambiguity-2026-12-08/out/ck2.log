@@ -1,0 +1,126 @@
+==============================================================================
+2.0  THE STATISTIC G, AND ITS TWO EQUIVALENT FORMS
+==============================================================================
+   Number the 0-pulses chronologically; let ell_j be the number of 1-pulses strictly
+   before the j-th 0-pulse.  With n = n_0(w),
+       G(w) = sum_(i<j) (ell_i - ell_j)^2  =  n sum_j ell_j^2 - (sum_j ell_j)^2,
+   and G(w) = 0 when n = 0.  The second form is the standard Lagrange identity; the first
+   makes the two invariances of 2.4 immediate.
+  [PASS] 2.0.1  the two forms of G agree on every word
+         4095 words, |w| <= 11
+  [PASS] 2.0.2  G >= 0, and G = 0 exactly when all ell_j coincide (n <= 1 included)
+         so G is a dispersion, vanishing precisely when every exchange pulse sees the same number of completed local pulses
+
+==============================================================================
+2.1  THE REQUIRED EXACT WITNESSES
+==============================================================================
+    word   n_0  n_1   (ell_j)      G    route A (Laurent)   route B (path sum)   route C (closed)
+    001      2    1   (0, 0)         0              -38416               -38416             -38416
+    010      2    1   (0, 1)         1             -109564              -109564            -109564
+    (empty)  0    0   ()             0                   0                    0                  0
+    1        0    1   ()             0                   0                    0                  0
+    111      0    3   ()             0                   0                    0                  0
+    0        1    0   (0,)           0               -2401                -2401              -2401
+    00       2    0   (0, 0)         0              -38416               -38416             -38416
+    01       1    1   (0,)           0               -2401                -2401              -2401
+    10       1    1   (1,)           0               -2401                -2401              -2401
+    01010    3    2   (0, 1, 2)      6             -621369              -621369            -621369
+    1101001  3    4   (2, 3, 3)      2             -336777              -336777            -336777
+    0010     3    1   (0, 0, 1)      2             -336777              -336777            -336777
+    0100     3    1   (0, 1, 1)      2             -336777              -336777            -336777
+  [PASS] 2.1.1  w = 001: n_0 = 2, (ell) = (0,0), G = 0, fourth moment = -38416
+  [PASS] 2.1.2  w = 010: n_0 = 2, (ell) = (0,1), G = 1, fourth moment = -109564
+  [PASS] 2.1.3  all three routes agree on every listed witness, including the edge cases empty word, all-1 words, and n_0 = 1, 2
+         13 witnesses; route B never forms a matrix product and never uses chi_w
+
+==============================================================================
+2.2  THE IDENTITY, EXHAUSTIVELY
+==============================================================================
+  [PASS] 2.2.1  *** route A = route C ***  sum_e e^4 c_e = -2401 n_0^4 - 71148 G(w)
+         4095 words exhaustively, |w| <= 11
+  [PASS] 2.2.2  route B = route A: the independent path sum reproduces the Laurent fourth moment
+         255 words, |w| <= 7 (the path sum costs 2^n terms of symbolic series)
+  [PASS] 2.2.3  the GENERAL-RATE Taylor identity sum_e e^4 c_e = -a^4 n^4 - 12 a^2 b^2 G(w), for six rate pairs including a = b
+         6 pairs x 6 words, via the path sum.  NOTE: for general real a, b this is a TAYLOR-COEFFICIENT identity for chi(exp(ix)); the rational LAURENT-POLYNOMIAL statement requires the stipulated INTEGER exponents, where chi lies in Q[T,1/T].
+
+==============================================================================
+2.3  THE DERIVATION, STEP BY STEP
+==============================================================================
+   CONVENTION, derived rather than assumed.  With P_(x,+-) = (I +- sigma_x)/2,
+       W_0(e^(ix)) = P_(x,+) + e^(iax) P_(x,-) = e^(iax/2) [cos(ax/2) I - i sin(ax/2) sigma_x],
+       W_1(e^(ix)) = diag(1, e^(ibx))         = e^(ibx/2) [cos(bx/2) I - i sin(bx/2) sigma_z].
+   So M_w = e^(i(a n + b m)x/2) U_w with U_w a product of SU(2) rotations, and the global
+   phase cancels in chi_w = 2|V_(w,1)|^2 - 1.  Write A_w = <e_1| U_w |e_2>; then
+   chi_w(e^(ix)) = 2|A_w(x)|^2 - 1 and the phase convention is fixed, not chosen.
+
+   PATH SUM.  Expanding each exchange factor as cos(ax/2) I - i sin(ax/2) sigma_x splits it
+   into "no flip" and "flip"; the local factors are diagonal.  Reaching |e_1> from |e_2>
+   needs an ODD number of flips.  A 1-pulse contributes e^(+ibx/2) when the walker sits in
+   |e_2> and e^(-ibx/2) when it sits in |e_1>, so with s = sin(ax/2), c = cos(ax/2),
+       A_w(x) = sum over ODD F of  c^(n-|F|) (-i s)^|F| exp(i (bx/2) signed(F)).
+   ONE-FLIP paths give  -i s c^(n-1) sum_j exp(i b x (ell_j - m/2)),  whose m/2 part is a
+   further global phase.  Removing it defines Atilde_w with |Atilde_w| = |A_w|.
+
+   LOW ORDERS.  With alpha_k the x^k coefficient of Atilde_w:
+       alpha_1 = -i a n / 2
+       alpha_2 = (a b / 2) sum_j ell_j
+       alpha_3 = i [ (a b^2 / 4) sum_j ell_j^2  +  a^3 n^3 / 48 ]
+   The one-flip paths alone give a^3 (3 n^2 - 2 n)/48 in alpha_3; the THREE-FLIP paths
+   supply the missing a^3 n(n-1)(n-2)/48, since at this order each contributes
+   (-i s)^3 -> i a^3 x^3 / 8 and there are C(n,3) of them.  The two add to a^3 n^3 / 48,
+   which is why the cube appears.  The cases n = 0, 1, 2 are not special pleading: C(n,3)
+   is 0 there and alpha_3 reduces correctly, which 2.1 checks directly.
+
+   SECOND AND FOURTH ORDER.
+       |Atilde|^2 = |alpha_1|^2 x^2 + 2 Re(alpha_1 conj(alpha_2)) x^3
+                    + [ |alpha_2|^2 + 2 Re(alpha_1 conj(alpha_3)) ] x^4 + ...
+   alpha_1 conj(alpha_2) is purely imaginary, so the x^3 term vanishes, and
+       |alpha_2|^2 + 2 Re(alpha_1 conj(alpha_3))
+         = (a^2 b^2/4)(sum ell)^2 - (a^2 b^2 n/4) sum ell^2 - a^4 n^4/48
+         = -(a^2 b^2/4) G(w) - a^4 n^4/48.
+   Hence |A_w|^2 = a^2 n^2 x^2/4 - [a^4 n^4/48 + (a^2 b^2/4) G(w)] x^4 + O(x^6) and
+       chi_w(e^(ix)) = -1 + (a^2 n^2/2) x^2 - [a^4 n^4/24 + (a^2 b^2/2) G(w)] x^4 + O(x^6).
+   Matching chi_w(e^(ix)) = sum_e c_e e^(iex), whose x^4 coefficient is (sum_e e^4 c_e)/24,
+       sum_e e^4 c_e = -a^4 n^4 - 12 a^2 b^2 G(w).                                QED
+
+   WHY THE REMAINDER IS O(x^6) AND NOT O(x^5).  A cubic amplitude expansion does NOT by
+   itself license this.  The reason is a SYMMETRY: chi_w is self-reciprocal,
+   chi_w(1/T) = chi_w(T) (Campaign II, from M_w(1/T)^T M_w(T) = I), so x -> chi_w(exp(ix))
+   is EVEN and every odd Taylor coefficient vanishes identically.  2.3.4 checks this.
+  [PASS] 2.3.1  alpha_1 = -i a n / 2
+         255 words, |w| <= 7
+  [PASS] 2.3.2  alpha_2 = (a b / 2) sum_j ell_j
+         255 words
+  [PASS] 2.3.3  alpha_3 = i[(a b^2 / 4) sum_j ell_j^2 + a^3 n^3 / 48], so the three-flip paths are exactly what turns 3n^2 - 2n into n^3
+         255 words
+  [PASS] 2.3.4  chi_w is self-reciprocal, hence EVEN in x: every odd moment vanishes, which is what justifies the O(x^6) remainder
+         4095 words, odd moments 1, 3, 5
+
+==============================================================================
+2.4  THE INVARIANCES OF G
+==============================================================================
+   A LEADING 1-run adds 1 to EVERY ell_j, and G = sum_(i<j)(ell_i - ell_j)^2 is invariant
+   under a common shift.  A TRAILING 1-run changes no ell_j at all, every 1-pulse it adds
+   lying after the last 0-pulse.  REVERSAL sends the j-th 0-pulse to the (n+1-j)-th and
+   ell_j to m - ell_j, a reflection of the multiset, under which G is again invariant.
+   So G is a function of the stripped core up to reversal -- exactly the symmetry class of
+   chi_w itself, which it must be, since G is read off chi_w.
+  [PASS] 2.4.1  G is unchanged by a leading 1-run
+         2047 words x 3 run lengths
+  [PASS] 2.4.2  G is unchanged by a trailing 1-run
+         2047 words x 3 run lengths
+  [PASS] 2.4.3  G is unchanged by word reversal
+         2047 words
+  [PASS] 2.4.4  consequently G(w) = G(stripped core of w)
+         2047 words
+  [PASS] 2.4.5  G is NOT a function of the pulse counts: it genuinely adds ordering information
+         7 of 10 values of n_0 carry more than one value of G
+  [PASS] 2.4.6  G is NOT a complete invariant of the reversal class: distinct cores that are not reverses of one another share (n_0, n_1, G)
+         44 colliding (n_0,n_1,G) values among cores of length <= 10; the smallest witness is core length 7:  0000110  0001010  with (n_0,n_1,G) = (5, 2, 16).  ell = (0, 0, 0, 0, 2) and (0, 0, 0, 1, 2).
+  [PASS] 2.4.7  but those same cores have DIFFERENT chi, so higher orders do separate them: the incompleteness is of G, not of the Bell polynomial
+         checked for the first 20 colliding values; so fourth order records a STATISTIC of the ordering and the full polynomial records strictly more.  My first version of 2.4.6 quotiented by reversal incorrectly for groups larger than two and produced no witness at all.
+  [PASS] 2.4.8  the chain of what each order sees: order 2 -> n_0 alone; order 4 -> additionally G; the full polynomial -> the core up to reversal (conditionally, Task 6)
+         each step is strictly finer than the last, witnessed by 2.4.5 and 2.4.6
+
+
+  2  the fourth-moment identity: 20 assertions, 20 pass, 0 fail

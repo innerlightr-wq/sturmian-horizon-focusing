@@ -1,0 +1,29 @@
+INITIAL STATE RECORD -- read-only, before any change
+Date: 2026-12-08
+
+== Baseline: the audited quantum candidate ==
+  /home/elias/scratch/quantum-realizers-bell-readout-final-audit-2026-12-08
+  manuscript : 14 pages, title:
+               'Exact Pulse-History Identifiability and Bell-Readout Ambiguity in a Two-Qubit Model'
+  main.tex   : a65dc13691bd8a5a8540aa4b91cc55b5c945b6bc0cd2caadf4864b70aa6d4b5a
+  suite      : SUITE: ALL PASS (84/84 expected assertions, 6/6 scripts)
+  determinism: 6/6 result logs byte-identical
+  lean       : 16 theorems, 0 sorryAx
+  manifest   : 40 files, 0 mismatches
+  EVERY REPORTED BASELINE FACT WAS CONFIRMED against the files; no discrepancy found.
+
+== Consulted read-only for the comparison and bibliography ==
+  ou-quantum-reciprocal-observers-2026-12-08/docs/QUANTUM_COMPARISON_INSERT.md
+  ou-quantum-reciprocal-observers-2026-12-08/docs/PRIOR_ART.md
+  The OU manuscript and its revision workspace are NOT inputs and are left untouched.
+
+== Preserved, verified at the start of this campaign ==
+  quantum-realizers-bell-readout-final-audit-2026-12-08      0 manifest mismatches
+  ou-quantum-reciprocal-observers-2026-12-08                 0 manifest mismatches
+  ou-manuscript-revision-2026-12-08                          0 manifest mismatches
+  transcendental-quantum-realizers-consolidation-2026-12-07  0 manifest mismatches
+  quantum-symbolic-realizers-intrinsic-dynamics-2026-12-07   0 manifest mismatches
+  ou-threshold-lean: HEAD=bad61f6 branch=spectral-corridor-alignment dirty=1
+  sturmian-horizon-focusing: HEAD=ee338b2 dirty=0
+
+== Actions on external records: NONE, and none will be taken ==
