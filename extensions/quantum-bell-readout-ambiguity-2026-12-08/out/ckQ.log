@@ -1,0 +1,110 @@
+==============================================================================
+Q1  THE REVIEW'S COUNTEREXAMPLE IS CORRECT: anti-self-reciprocity does NOT force
+    every irreducible factor to be self-reciprocal
+==============================================================================
+  [PASS] Q1.1  f = (T-1)(T-2)(2T-1) satisfies T^3 f(1/T) = -f(T)
+         f = 2*T**3 - 7*T**2 + 7*T - 2; T^3 f(1/T) = -2*T**3 + 7*T**2 - 7*T + 2
+      factor T - 2      reciprocal 1 - 2*T      self-reciprocal up to sign: False
+      factor T - 1      reciprocal 1 - T        self-reciprocal up to sign: True
+      factor 2*T - 1    reciprocal 2 - T        self-reciprocal up to sign: False
+  [PASS] Q1.2  *** (T-2) and (2T-1) are DISTINCT irreducibles EXCHANGED by reciprocation ***
+         so the implication used in the manuscript's proof of the palindromic half is FALSE in general.  THE REVIEW IS RIGHT and prop:palhalf as printed is not a proof
+  [PASS] Q1.3  and the proof's closing appeal to 'the count' is CIRCULAR: the count of swapped pairs being 0 or 1 is exactly what (H-RSF) asserts
+         anti-self-reciprocity gives only that reciprocation PERMUTES the factor multiset, so non-self-reciprocal factors occur in pairs {g, ghat} with equal multiplicity; it does NOT bound the number of such pairs
+
+==============================================================================
+Q2  IS THE PALINDROMIC HALF STILL TRUE FOR THESE REALIZERS?
+==============================================================================
+      palindromic cores tested (length <= 14): 254
+      with a NON-self-reciprocal irreducible factor: 0
+  [PASS] Q2.1  the palindromic half of (H-RSF) HOLDS for every palindromic core of length <= 14
+         254 palindromic cores, all factors self-reciprocal up to a rational scalar.  So the STATEMENT survives as a verified claim; what fails is the PROOF.  It must be returned to hypothesis status, or proved from the realizers' own structure
+  [PASS] Q2.2  therefore the abstract's 'one of which we here reduce to its non-palindromic half' is UNSUPPORTED and must be withdrawn
+         the reduction rested on prop:palhalf, whose proof Q1 refutes
+
+==============================================================================
+Q3  THE SIGN IN THE REVERSAL RELATION
+==============================================================================
+  [PASS] Q3.1  *** V_{1,w^rev} = - hat(V_{1,w}) for every core of length <= 12: the relation carries a MINUS SIGN ***
+         2048 cores tested.  The manuscript's thm:cond proof writes 'hat(V_1,w) = V_1,w^rev' WITHOUT the sign, so THE REVIEW IS RIGHT; the normalized candidate set must be updated accordingly
+      e.g. core 0010:  V_1 = -T**32/4 + T**25/4 - T**21/4 - T**18/4 - T**14/4 + T**11/4 + T**7/4 + 1/4
+                       V_1 of reverse = -T**32/4 - T**25/4 - T**21/4 + T**18/4 + T**14/4 + T**11/4 - T**7/4 + 1/4
+                       hat(V_1)       = T**32/4 + T**25/4 + T**21/4 - T**18/4 - T**14/4 - T**11/4 + T**7/4 - 1/4
+
+==============================================================================
+Q4  LEMMA 8.1: THE STATEMENT IS TRUE, THE PRINTED PROOF IS NOT; AND INVERSION
+==============================================================================
+  [PASS] Q4.1  |M_12| = |M_21| for every M_w on the unit circle (M_w is unitary there)
+         4094 words; this gives a ONE-LINE correct proof of lem:rev, since chi = |M_12|^2 - |M_22|^2 and (M^T)_12 = M_21, (M^T)_22 = M_22
+  [PASS] Q4.2  *** chi IS INVARIANT UNDER M -> M^{-1} ***, so the manuscript's claim that inversion is 'not a symmetry of chi' is FALSE
+         4094 words.  (M^-1)_12 = conj(M_21) and (M^-1)_22 = conj(M_22) for unitary M, so chi(M^-1) = |M_21|^2 - |M_22|^2 = chi(M) by Q4.1.  THE REVIEW IS RIGHT; the sentence must be removed, keeping only the distinction between the three operations
+  [PASS] Q4.3  and chi(M^T) = chi(M), which is lem:rev itself
+
+==============================================================================
+Q5  INTERNAL-PULSE VISIBILITY HAS A GENERAL PROOF VIA THE DEGREE LAW
+==============================================================================
+  [PASS] Q5.1  the degree law deg_+ chi_c = 7 n_0 + 11 m holds for every nonempty core of length <= 13
+         16369 cores
+  [PASS] Q5.2  *** deleting an INTERNAL local pulse lowers deg_+ chi by EXACTLY 11 ***, so the two polynomials differ and visibility is PROVED for all finite cores, not merely censused
+         deleting an internal 1 leaves the word a core, fixes n_0 and lowers m by 1, so deg_+ drops by 11 /= 0.  THE REVIEW IS RIGHT: prop:which(ii) upgrades from an exhaustive census to a theorem, GIVEN the degree law
+
+==============================================================================
+Q6  THE CALIBRATION CONSTANT: 176 IS RECOVERABLE, SO MY 'UNSAFE' CLAIM WAS WRONG
+==============================================================================
+   My corrected chain was  |dS/dchi| <= 2p^2,  |dchi| <= 4|dV_1| <= 44N,  giving 88 p^2 N.
+   The review says a sharper bound on chi' restores 44.  It does, by CAUCHY-SCHWARZ:
+       chi = |V_1|^2 - |V_2|^2,  so  dchi/dx = 2 Re(conj(V_1) V_1') - 2 Re(conj(V_2) V_2'),
+       |dchi/dx| <= 2(|V_1||V_1'| + |V_2||V_2'|) <= 2 ||V|| . ||V'|| = 2 . 1 . ||V'|| <= 22 N,
+   using ||V|| = 1 (formal unitarity) instead of the cruder |V_1| <= 1 on one term only.
+   Then |dS/dx| <= 2p^2 . 22 N = 44 p^2 N and eps < delta_N/(176 p^2 N).  The ORIGINAL
+   constant was therefore CORRECT; only its derivation contained an invalid inequality.
+   My two errors cancelled: 2 -> 4 on dS/dchi, and 4 -> 2 on dchi.
+  [PASS] Q6.1  ||V|| = 1 exactly, ||V'|| <= 11N, and |dchi/dx| <= 2||V||.||V'||, for every word of length <= 10
+         2046 words; max observed |dchi/dx|/N = 6.8981481, within the bound 22
+  [PASS] Q6.2  *** so eps < delta_N/(176 p^2 N) IS a valid tolerance and my change to 352 was an unnecessary WEAKENING ***
+         the manuscript and the correction ledger must both be fixed: the ORIGINAL DERIVATION had an invalid inequality (|dS/dchi| <= p^2 is false), but the ORIGINAL CONSTANT was sound.  My claim that it 'licensed an epsilon twice as large as certified' is FALSE and is withdrawn
+
+==============================================================================
+Q7  AMBIGUITY AT FINITE PRECISION MUST USE THE REALIZER FAMILY, NOT DENSITY
+==============================================================================
+  [PASS] Q7.1  within the all-exchange family 0^n the terminal scores come arbitrarily close: the least consecutive gap falls from 0.0016787 over n < 100 to 7.23456e-5 at n = 3269 over n < 4000
+         The LIMIT 0 is PROVED by the irrational-rotation density argument of thm:instability, NOT by this search, which only exhibits the trend; no threshold is asserted.  The point is that for ANY fixed positive uncertainty some two words OF THIS FAMILY have indistinguishable scores -- an IN-FAMILY argument.  The manuscript's appeal to the density of arbitrary rational Laurent polynomials does NOT do this, because those polynomials need not be realizer polynomials.  THE REVIEW IS RIGHT
+
+==============================================================================
+Q8  THE PROTOCOL GAP, AND A PROVABLE REPAIR WITH FOUR CORRELATORS
+==============================================================================
+   THE GAP.  At step j the two candidates are u0 and u1 with u = w|_(j-1).  The optimal CHSH
+   settings differ between them, and the experimenter does not know which state is present,
+   so measuring 'the four correlators' is not yet defined, and the measured value is NOT an
+   estimate of S of the true prefix unless the settings happen to be the true state's own
+   optimal ones.  THE REVIEW IS RIGHT.
+   THE REPAIR (the review's second route, made precise).  Both candidate states are KNOWN,
+   and their scores satisfy |S_(u0) - S_u| >= delta_N by Definition of delta_N.  Let X be the
+   candidate with the LARGER predicted score and Y the other, and measure the four
+   correlators of X's OWN optimal Bell operator B_X.  Then
+       true state X  ==>  E[Shat] = <B_X>_X = S_X   (by definition of optimality for X)
+       true state Y  ==>  E[Shat] = <B_X>_Y <= S_Y <= S_X - delta_N,
+   because S_Y is the MAXIMUM over settings for Y.  So the two expected values are separated
+   by at least delta_N, and thresholding at S_X - delta_N/2 decides which candidate is
+   present whenever |Shat - E[Shat]| < delta_N/2.  Four correlators suffice, and no estimate
+   of an unknown optimized score is needed: this is a DISCRIMINATION between two known
+   states, not an estimation problem.
+  [PASS] Q8.1  the decision margin is delta_N (not delta_N/2 as in a difference of two noisy estimates), because one side is a PREDICTED number carrying no error
+         S_X and S_Y are computed from the model under (P1); only Shat is random
+  [PASS] Q8.2  four correlators, each within s, give |Shat - E| <= 4s, so 4s < delta_N/2 suffices; s = delta_N/9 works since 4/9 < 1/2
+  [PASS] Q8.3  Hoeffding over 4 correlators and N prefixes gives failure <= 8N exp(-m s^2/2), so m >= (162/delta_N^2) log(8N/delta) suffices
+         s = delta_N/9 gives s^2/2 = delta_N^2/162; solved m = log((8*N/delta)**(162/delta_N**2))
+      N = 13, delta = 0.01:  repaired m >= 4.92416e+15 (4 correlators, total 2.56056e+17), versus the withdrawn 2.43168e+16
+  [PASS] Q8.4  the repaired budget is SMALLER than the withdrawn one, because the margin is delta_N rather than delta_N/4
+         this is not an improvement in the physics: the withdrawn proposition was estimating the wrong quantity.  The obstruction delta_N -> 0 is unchanged, so the budget still diverges with the horizon
+
+==============================================================================
+Q9  TWO INTERPRETATION POINTS
+==============================================================================
+  [PASS] Q9.1  the vacuum-referenced states are NOT a 2-sphere: with the vacuum amplitude real positive and p fixed in (0,1), the state is determined by V_w(t) in C^2 with ||V|| = 1 and NO phase quotient, i.e. a 3-sphere
+         the global phase is pinned by the reference, so the Bloch-sphere quotient does not apply; the manuscript's 'two-dimensional Bloch sphere' understates the dimension.  THE REVIEW IS RIGHT
+  [PASS] Q9.2  optimizing settings from a known state is NOT forbidden in a Bell experiment; what fails here is DEVICE INDEPENDENCE, because the conclusion relies on the model being correct
+         choosing good settings for an expected state is routine; the manuscript's phrasing ('settings chosen without reference to the state') misstates the requirement and must be corrected to be about model-dependence of the CONCLUSION
+
+
+  Q  review claims, checked independently: 20 assertions, 20 pass, 0 fail

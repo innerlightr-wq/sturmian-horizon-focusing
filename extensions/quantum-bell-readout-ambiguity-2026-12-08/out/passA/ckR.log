@@ -1,0 +1,59 @@
+==============================================================================
+R1  THE DEGREE LAW AND LEADING COEFFICIENT ARE PROVABLE
+==============================================================================
+   The baseline ASSERTS deg_+ chi_c = 7 n_0 + 11 m and [T^deg_+] chi_c = -2^{-(2r+1)} inside
+   thm:invariances without proof.  Both follow from two 2x2 identities.
+   As T -> infinity,  W_0(T) ~ T^7 P_(x,-)  and  W_1(T) ~ T^11 E_22  with E_22 = diag(0,1).
+   As T -> 0,         W_0(0) = P_(x,+)      and  W_1(0) = E_11 = diag(1,0).
+   THE TWO IDENTITIES:
+       P_-  P_-  = P_- ,     P_- E_22^k P_-  = (1/2) P_-   for every k >= 1,
+       P_+  P_+  = P_+ ,     P_+ E_11^k P_+  = (1/2) P_+   for every k >= 1.
+   A nonempty core begins and ends with 0, so in M_c = W_(c_{N-1}) ... W_(c_0) the leftmost
+   and rightmost factors are W_0.  Collapsing each of the r internal 1-RUNS by the identity
+   contributes exactly one factor 1/2 each, and adjacent P_-'s collapse by idempotence:
+       M_c(T) = T^D . 2^{-r} P_-  +  (lower order),      D = 7 n_0 + 11 m,
+       M_c(0) =        2^{-r} P_+ .
+   Hence V_c = M_c e_2 has  lead(V_1) = -2^{-(r+1)},  lead(V_2) = +2^{-(r+1)},  and
+   V_1(0) = V_2(0) = +2^{-(r+1)}.  Since V_1(0) /= 0, the top coefficient of
+   V_1(T)V_1(1/T) is lead(V_1).V_1(0), so
+       [T^D] chi_c = lead(V_1)V_1(0) - lead(V_2)V_2(0) = -2^{-2(r+1)} - 2^{-2(r+1)}
+                   = -2^{-(2r+1)}  /=  0 ,
+   which proves BOTH the degree law and the leading coefficient.                    QED
+  [PASS] R1.1  P_- is idempotent and P_- E_22^k P_- = (1/2) P_- for k = 1..6
+         P_- E_22 P_- = [[1/4, -1/4], [-1/4, 1/4]] = (1/2) P_-
+  [PASS] R1.2  P_+ is idempotent and P_+ E_11^k P_+ = (1/2) P_+ for k = 1..6
+  [PASS] R1.3  P_- e_2 = (-1/2, 1/2) and P_+ e_2 = (1/2, 1/2), giving the four coefficients
+  [PASS] R1.4  the coefficient arithmetic: -2^{-2(r+1)} - 2^{-2(r+1)} = -2^{-(2r+1)}
+  [PASS] R1.5  *** all five consequences verified for every nonempty core of length <= 13 ***
+         4096 cores: deg_+ chi = 7n_0+11m; [T^D]chi = -2^(-(2r+1)); deg V_1 = D; lead(V_1) = -2^(-(r+1)); V_1(0) = +2^(-(r+1))
+   CONSEQUENCE FOR INTERNAL-PULSE VISIBILITY.  Deleting an internal local pulse from a core
+   leaves a core, fixes n_0 and lowers m by one, so D drops by exactly 11 while both leading
+   coefficients stay nonzero.  The two Bell polynomials therefore DIFFER.  This PROVES
+   prop:which(ii) for all finite cores and retires the exhaustive census as its sole support.
+   (The internal run count r may change; the argument does not use it.)
+  [PASS] R1.6  so prop:which(ii) is now a THEOREM, not a census
+         and thm:invariances no longer asserts the degree law and leading coefficient without proof
+
+==============================================================================
+R2  THE SIGN-CORRECTED CANDIDATE SET
+==============================================================================
+  [PASS] R2.1  V_{1,c^rev} = -hat(V_{1,c}), and of the four divisors {+-V_1, +-hat} exactly +V_1 and -hat have positive constant term
+         1024 cores.  So the realizer convention selects {V_(1,c), -hat(V_(1,c))} = {{V_(1,c), V_(1,c^rev)}}: the CONCLUSION of thm:cond is unchanged, but the derivation must carry the minus sign
+
+==============================================================================
+R3  THE REPAIRED PROTOCOL, RESTATED AS A DISCRIMINATION
+==============================================================================
+   One candidate's score is KNOWN EXACTLY in advance: S_(u1) = S_u, already measured at the
+   previous step.  So the step is not an estimation of an unknown optimized score but a
+   DISCRIMINATION between two fully known states, and the correct statistic is a single
+   measured Bell value compared to a predicted midpoint.
+  [PASS] R3.1  S_(u1) = S_u exactly, so at step j the two candidate scores are S_u (known from step j-1) and S_(u0), and they differ by at least delta_N
+         thm:decode gives the equality, Definition of delta_N gives the separation
+  [PASS] R3.2  measuring X's own optimal Bell operator gives expectation S_X if the state is X, and at most S_Y <= S_X - delta_N if it is Y, since S_Y is the MAXIMUM over settings for Y
+         so the midpoint S_X - delta_N/2 separates the two hypotheses with margin delta_N/2
+  [PASS] R3.3  four correlators suffice and the budget is m >= (162/delta_N^2) log(8N/delta)
+  [PASS] R3.4  and NO claim is made that this is optimal, nor that it is device-independent: the settings are computed from the model, so the conclusion is model-dependent
+         optimizing settings from a known state is ROUTINE in Bell experiments and is not forbidden; what is absent here is device independence
+
+
+  R  degree law, candidate set, repaired protocol: 11 assertions, 11 pass, 0 fail

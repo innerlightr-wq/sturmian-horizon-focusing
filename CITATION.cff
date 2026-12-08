@@ -48,6 +48,26 @@ identifiers:
 references:
   - type: article
     title: >-
+      Exact Pulse-History Identifiability and Bell-Readout Ambiguity in a
+      Two-Qubit Model
+    authors:
+      - family-names: "De Jesús"
+        given-names: "Elias"
+        orcid: "https://orcid.org/0009-0007-0190-9143"
+    year: 2026
+    doi: "10.5281/zenodo.24988947"
+    license: CC-BY-4.0
+    notes: >-
+      Preprint, not peer reviewed. Included in
+      extensions/quantum-bell-readout-ambiguity-2026-12-08/, with its own
+      CITATION.cff; cite that paper by its DOI rather than this repository.
+      Concept DOI 10.5281/zenodo.24988946, as recorded by Zenodo for the deposit.
+      Zenodo records the creator as "De Jesus, Elias"; the manuscript and this
+      repository spell it "De Jesús" (same ORCID). The complete classification of
+      the terminal-score fibre in that paper is CONDITIONAL on two stated open
+      hypotheses.
+  - type: article
+    title: >-
       Sharp Boundary Observational Ambiguity in Exact Relativistic Plane Waves:
       Ricci Focusing, Weyl Curvature, and Gravitational Memory
     authors:

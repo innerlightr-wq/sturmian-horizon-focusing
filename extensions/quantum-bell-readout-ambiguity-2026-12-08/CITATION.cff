@@ -1,0 +1,123 @@
+cff-version: 1.2.0
+title: >-
+  Exact Pulse-History Identifiability and Bell-Readout Ambiguity in a Two-Qubit
+  Model
+message: >-
+  If you cite this extension, please cite the preprint below. This file covers
+  THIS PAPER only; the repository-wide citation is the root CITATION.cff and is
+  unchanged.
+type: article
+authors:
+  - family-names: "De Jesús"
+    given-names: "Elias"
+    orcid: "https://orcid.org/0009-0007-0190-9143"
+    email: "dejesuselias10@gmail.com"
+year: 2026
+date-released: 2026-12-09
+doi: "10.5281/zenodo.24988947"
+url: "https://doi.org/10.5281/zenodo.24988947"
+repository-code: "https://github.com/innerlightr-wq/sturmian-horizon-focusing"
+license: CC-BY-4.0
+abstract: >-
+  Preprint, not peer reviewed. An exactly solvable two-qubit model in which a
+  binary pulse schedule -- an isotropic exchange pulse and a local z-rotation --
+  is encoded by a Laurent polynomial vector over the rationals and read out
+  through an optimized CHSH functional. Three unconditional results separate what
+  the readout identifies from how stably it does so. The second-order response
+  returns the number of exchange pulses and the fourth-order response returns in
+  addition a dispersion statistic of their positions. The sequence of optimized
+  scores at successive prefixes determines the schedule exactly in exact
+  arithmetic, with a sufficient finite-horizon error guarantee and a separate
+  gate-calibration tolerance. Along the all-exchange family the consecutive score
+  differences are nonzero at every finite length yet have infimum zero, while the
+  full two-qubit state moves by a fixed positive trace distance at every step, so
+  no uniform all-length noise margin exists. The terminal score alone is
+  invariant under leading and trailing runs of local pulses and under reversal of
+  the pulse order; the resulting complete classification of its fibre is stated
+  as a theorem CONDITIONAL on two explicitly labelled open hypotheses, both of
+  which remain open. Supporting materials give reproducible exact computations
+  and Lean formalizations of an arithmetic core only; the formal coverage does not
+  encompass the whole manuscript.
+keywords:
+  - quantum information
+  - two-qubit dynamics
+  - quantum control
+  - pulse-sequence identification
+  - CHSH inequality
+  - Bell correlations
+  - observational ambiguity
+  - identifiability
+  - inverse problems
+  - phase retrieval
+  - quantum signal processing
+  - Laurent polynomials
+  - finite-precision estimation
+  - robustness
+  - formal verification
+  - Lean 4
+  - reproducible research
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24988947"
+    description: >-
+      Exact Pulse-History Identifiability and Bell-Readout Ambiguity in a
+      Two-Qubit Model (record DOI for this deposit)
+  - type: doi
+    value: "10.5281/zenodo.24988946"
+    description: >-
+      Exact Pulse-History Identifiability and Bell-Readout Ambiguity in a
+      Two-Qubit Model (concept DOI, all versions, as recorded by Zenodo for this
+      deposit)
+references:
+  - type: article
+    title: >-
+      Product decomposition of periodic functions in quantum signal processing
+    authors:
+      - family-names: "Haah"
+        given-names: "Jeongwan"
+    year: 2019
+    doi: "10.22331/q-2019-10-07-190"
+    notes: >-
+      Theorem 2 supplies the full-matrix factorization uniqueness underlying the
+      vector decoder. Quoted, not reproved; no originality claimed for it.
+  - type: article
+    title: >-
+      Ambiguities in one-dimensional discrete phase retrieval from Fourier
+      magnitudes
+    authors:
+      - family-names: "Beinert"
+        given-names: "Robert"
+      - family-names: "Plonka"
+        given-names: "Gerlind"
+    year: 2015
+    doi: "10.1007/s00041-015-9405-2"
+    notes: >-
+      Supplies the ambiguity framework for the terminal observable. Their
+      unit-circle uniqueness criterion does NOT apply to this model.
+  - type: article
+    title: >-
+      Violating Bell inequality by mixed spin-1/2 states: necessary and
+      sufficient condition
+    authors:
+      - family-names: "Horodecki"
+        given-names: "Ryszard"
+      - family-names: "Horodecki"
+        given-names: "Pawel"
+      - family-names: "Horodecki"
+        given-names: "Michal"
+    year: 1995
+    doi: "10.1016/0375-9601(95)00214-N"
+    notes: "The optimized CHSH score formula used throughout."
+  - type: article
+    title: >-
+      Sharp Boundary Observational Ambiguity in Exact Relativistic Plane Waves:
+      Ricci Focusing, Weyl Curvature, and Gravitational Memory
+    authors:
+      - family-names: "De Jesús"
+        given-names: "Elias"
+        orcid: "https://orcid.org/0009-0007-0190-9143"
+    year: 2026
+    doi: "10.5281/zenodo.24950033"
+    notes: >-
+      The preceding extension in this repository, which asks the same
+      observational-ambiguity question of a geometric observable.

@@ -250,6 +250,46 @@ The transfer-matrix, rearrangement and inverse-spectral machinery is **classical
 attributed as such. No new result of gravitational physics is claimed, and no
 contradiction of Jacobson.
 
+## Extension: quantum Bell-readout ambiguity (2026-12-08)
+
+`extensions/quantum-bell-readout-ambiguity-2026-12-08/` carries
+*Exact Pulse-History Identifiability and Bell-Readout Ambiguity in a Two-Qubit Model*
+(26 pages), archived at
+[doi:10.5281/zenodo.24988947](https://doi.org/10.5281/zenodo.24988947).
+**Preprint — not peer reviewed.**
+
+It asks the repository's question — what an observer provably cannot recover — of a scalar
+*quantum* readout rather than a geometric one. A binary pulse schedule, one isotropic
+exchange pulse and one local `z`-rotation, drives a two-qubit single-excitation sector; the
+schedule is encoded by a Laurent polynomial vector over `Q` and read out through an optimized
+CHSH functional. Three unconditional results separate identification from stability: the
+second-order response returns the exchange-pulse count `sum_e e^2 c_e = -49 n_0(w)^2` and the
+fourth order returns in addition a dispersion statistic of their positions
+`sum_e e^4 c_e = -2401 n_0(w)^4 - 71148 G(w)`; the sequence of optimized scores at successive
+prefixes determines the schedule *exactly* in exact arithmetic, with a finite-horizon error
+guarantee and a gate-calibration tolerance; and along the all-exchange family the consecutive
+score differences are nonzero at every finite length yet have infimum zero, while the state
+moves by a fixed positive trace distance at every step — so exact identifiability coexists
+with the absence of any all-length noise margin.
+
+**The complete classification of the terminal score's fibre remains conditional** on two
+explicitly stated open hypotheses, (H-RSF) and (H-SCI); only the `<=` direction is
+unconditional, and *both* halves of (H-RSF) are open. Nothing in the paper is experimentally
+validated, and the Lean file covers an arithmetic core only, not the whole manuscript.
+
+Start at
+[`extensions/quantum-bell-readout-ambiguity-2026-12-08/README.md`](extensions/quantum-bell-readout-ambiguity-2026-12-08/README.md),
+or go straight to
+[`manuscript/main.pdf`](extensions/quantum-bell-readout-ambiguity-2026-12-08/manuscript/main.pdf).
+Citation metadata for this paper is in
+[`extensions/quantum-bell-readout-ambiguity-2026-12-08/CITATION.cff`](extensions/quantum-bell-readout-ambiguity-2026-12-08/CITATION.cff);
+the repository-wide citation below is unchanged.
+
+This extension is additive. It does not modify the original model or the
+`horizon-observational-blindness-2026-12-06` and
+`relativistic-observational-blindness-2026-12-07` extensions, and nothing in any of them is
+retracted.
+
 ## License and citation
 
 This notice covers only material owned by the author of this repository.
@@ -258,8 +298,8 @@ This notice covers only material owned by the author of this repository.
 |---|---|
 | source code and scripts — `predict.py`, `verify.py`, `figure.py`, `model.py`, `words.py`, `run_all.sh`, `.gitignore`, `CITATION.cff` | **MIT** (`LICENSE`) |
 | documentation, figures and tables — `README.md`, `figure.png`, `predictions.csv`, `comparison.csv`, `run.log` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
-| extension **source code** — everything under `extensions/horizon-observational-blindness-2026-12-06/code/` and `lean/`, and under `extensions/relativistic-observational-blindness-2026-12-07/code/` and `lean/` | **MIT** (`LICENSE`) |
-| extension **manuscript, documentation and author-owned research data** — `manuscript/`, `docs/`, `certificates/`, `out/`, `README.md`, `REPRODUCIBILITY.md`, `SHA256SUMS.txt` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
+| extension **source code** — everything under `extensions/horizon-observational-blindness-2026-12-06/code/` and `lean/`, under `extensions/relativistic-observational-blindness-2026-12-07/code/` and `lean/`, and under `extensions/quantum-bell-readout-ambiguity-2026-12-08/code/` and `lean/` (including its `run_all.sh`) | **MIT** (`LICENSE`) |
+| extension **manuscript, documentation and author-owned research data** — `manuscript/`, `docs/`, `certificates/`, `out/`, `inputs/`, `README.md`, `REPRODUCIBILITY.md`, `SHA256SUMS.txt`, `MANIFEST.sha256` | **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`) |
 
 Copyright © 2026 Elias De Jesús.
 
@@ -292,6 +332,14 @@ If you cite the convergent-parity theorem specifically, please also cite the two
 rests on: López–Stoll (2009) for the Christoffel form `1z0`, and De Jesús v3,
 [doi:10.5281/zenodo.23108370](https://doi.org/10.5281/zenodo.23108370), for the direct mismatch
 lemma.
+
+If you cite one of the **extension papers**, cite that paper by its own DOI rather than this
+repository: the relativistic extension at
+[doi:10.5281/zenodo.24950033](https://doi.org/10.5281/zenodo.24950033), and the quantum
+Bell-readout preprint at
+[doi:10.5281/zenodo.24988947](https://doi.org/10.5281/zenodo.24988947) (citation metadata in
+that extension's own `CITATION.cff`). The author's separately deposited papers keep the terms
+of their own deposits, as stated above.
 
 ## Sources
 

@@ -1,0 +1,33 @@
+==============================================================================
+P  FIVE NOTIONS OF EQUALITY, AND WHICH IS WHICH
+==============================================================================
+   (E5) HISTORY   w = v as words (the ordered control sequence).
+   (E3) STATE     rho_w(p) = rho_v(p)  (equivalently, for 0 < p < 1, V_w(t) = V_v(t)).
+   (E1) FORMAL    chi_w = chi_v in Q[T, 1/T].
+   (E2) EVALUATED chi_w(t)^2 = chi_v(t)^2 in R.
+   (E4) SCORE     S_w(1/10) = S_v(1/10).
+   The lattice is  E5 ==> E3 ==> E1 <==> E2 <==> E4,  every implication left to right,
+   and the two leftmost are STRICT.
+  [PASS] P.1  for 0 < p < 1, E3 is EQUIVALENT to V_w(t) = V_v(t): the vacuum amplitude sqrt(1-p) is real and positive, so the global phase is pinned and cannot absorb a difference
+         at p = 1 the vacuum vanishes, the global phase is free, and E3 only gives equality of V up to a phase -- a genuine difference at the endpoint, which is also the endpoint where the decoder's phase reference disappears
+  [PASS] P.2  E4 <==> E2: S is strictly decreasing in chi^2 for 0 < p <= 1
+  [PASS] P.3  E2 ==> E1: chi_w^2 - chi_v^2 is a Laurent polynomial over Q vanishing at the TRANSCENDENTAL point t = exp(i/10), hence identically zero; and chi_w(1) = chi_v(1) = -1 excludes the sign flip, giving chi_w = chi_v
+         e^{i/10} is transcendental by Lindemann-Weierstrass (i/10 is a nonzero algebraic number).  THIS IS WHERE TRANSCENDENCE ENTERS, and it is the only place it is needed: it upgrades ONE REAL NUMBER to the WHOLE POLYNOMIAL
+  [PASS] P.4  *** E3 ==> E1 is STRICT ***: appending a local pulse leaves chi unchanged but MOVES THE STATE, since V_(u1) = (V_(u,1), t^11 V_(u,2))
+         2046 prefixes of length <= 10 tested; e.g. w = 0, v = 01 differ in the second component by 0.981996 while chi, and hence the score, are identical.  So the score-level fibre is strictly coarser than the state: this is the same mechanism as the instability theorem
+  [PASS] P.5  E5 ==> E3: no two distinct words of length <= 12 share a state, so no collision at state level was found and NONE IS CLAIMED
+         8191 distinct states among 8191 words.  We do NOT assert that E5 ==> E3 is strict, and we do not assert it is an equivalence either: absence of a collision in a finite search is not a proof of injectivity
+  [PASS] P.6  and every score-level collision among words of length <= 11 is accounted for by trimming and reversal, as thm:cond asserts conditionally
+         20437 colliding ordered pairs, all explained; this is CONSISTENT with the two hypotheses but does not prove them
+
+   TAGGING RULE for the manuscript.  Every injectivity or blindness statement must name the
+   notion it concerns:
+     'the terminal score is blind to leading/trailing local runs and to reversal'   -> E4
+     'the terminal score determines n_0, m, r and G'                                -> E4 ==> E1,
+          via transcendence, and NOT a statement about the state
+     'the prefix sequence determines the word'                                      -> E5
+     'the state moves while the score does not'                                     -> E3 vs E4
+     'V_1 is not injective on words, only possibly on stripped cores'               -> formal V
+
+
+  P  the equality lattice: 6 assertions, 6 pass, 0 fail
